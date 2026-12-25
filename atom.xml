@@ -6,7 +6,7 @@
   <link href="https://onefly.top/atom.xml" rel="self"/>
   
   <link href="https://onefly.top/"/>
-  <updated>2026-12-25T14:27:18.260Z</updated>
+  <updated>2026-12-25T14:39:12.864Z</updated>
   <id>https://onefly.top/</id>
   
   <author>
@@ -21,7 +21,7 @@
     <link href="https://onefly.top/posts/ai-infra-06-kubernetes-for-llm-inference.html"/>
     <id>https://onefly.top/posts/ai-infra-06-kubernetes-for-llm-inference.html</id>
     <published>2026-12-25T14:20:00.000Z</published>
-    <updated>2026-12-25T14:27:18.260Z</updated>
+    <updated>2026-12-25T14:39:12.864Z</updated>
     
     
     <summary type="html">「一周一课」AI Infra 06 期学习笔记：大模型推理 Infra 系列第二讲，从容器底层三件套、Kubernetes 核心组件与调度逻辑，讲到控制器对账模式、CRD 扩展与 GPU 调度的适配问题。</summary>
@@ -44,7 +44,7 @@
     <link href="https://onefly.top/posts/ai-infra-05-edge-vla-architecture.html"/>
     <id>https://onefly.top/posts/ai-infra-05-edge-vla-architecture.html</id>
     <published>2026-12-25T14:15:00.000Z</published>
-    <updated>2026-12-25T14:27:18.252Z</updated>
+    <updated>2026-12-25T14:39:12.862Z</updated>
     
     
     <summary type="html">「一周一课」AI Infra 05 期学习笔记：拆解端侧 VLM/VLA 的选型逻辑、两段式过渡架构的缺陷、理想 VLA 的五大核心特性，以及规模化落地的三大挑战与智驾行业竞争逻辑。</summary>
@@ -67,7 +67,7 @@
     <link href="https://onefly.top/posts/ai-agent-06-production-sales-agent-design.html"/>
     <id>https://onefly.top/posts/ai-agent-06-production-sales-agent-design.html</id>
     <published>2026-12-25T14:10:00.000Z</published>
-    <updated>2026-12-25T14:27:18.250Z</updated>
+    <updated>2026-12-25T14:39:12.852Z</updated>
     
     
     <summary type="html">「一周一课」AI Agent 06 期学习笔记：以智能销售 Agent 为例，整理生产级 Agent 的需求澄清、单 Agent 与多 Agent 选型、时延优化、工具调用异常处理、记忆分层与降级容灾方案。</summary>
@@ -90,7 +90,7 @@
     <link href="https://onefly.top/posts/ai-agent-05-business-logic-notes.html"/>
     <id>https://onefly.top/posts/ai-agent-05-business-logic-notes.html</id>
     <published>2026-12-25T14:05:00.000Z</published>
-    <updated>2026-12-25T14:27:18.241Z</updated>
+    <updated>2026-12-25T14:39:12.850Z</updated>
     
     
     <summary type="html">「一周一课」AI Agent 05 期学习笔记：从咖啡店 AI 营销案例出发，整理 AI 产品的商业闭环、内容廉价化之后的稀缺要素、三种产品形态与按结果付费的交付模式。</summary>

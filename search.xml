@@ -22855,7 +22855,7 @@ API key for this endpoint: （输入该网关的 Key）<span aria-hidden="true" 
   <entry>
     <title>AI Agent 05 期笔记：AI 产品的商业逻辑</title>
     <url>/posts/ai-agent-05-business-logic-notes.html</url>
-    <content><![CDATA[<h1 id="AI-Agent-05-期笔记：AI-产品的商业逻辑"><a href="#AI-Agent-05-期笔记：AI-产品的商业逻辑" class="headerlink" title="AI Agent 05 期笔记：AI 产品的商业逻辑"></a>AI Agent 05 期笔记：AI 产品的商业逻辑</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225222645368-568802223.jpg" style="zoom:33%;" alt="AI Agent 05 期笔记：AI 产品的商业逻辑封面图"></p>
+    <content><![CDATA[<h1 id="AI-Agent-05-期笔记：AI-产品的商业逻辑"><a href="#AI-Agent-05-期笔记：AI-产品的商业逻辑" class="headerlink" title="AI Agent 05 期笔记：AI 产品的商业逻辑"></a>AI Agent 05 期笔记：AI 产品的商业逻辑</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225223838388-1168478286.png" style="zoom:33%;" alt="AI Agent 05 期笔记：AI 产品的商业逻辑封面图"></p>
 <blockquote>
 <p>本文是「一周一课」AI Agent 05 期（2026 年 9 月 20 日）的学习笔记。这一期主讲人 Ace 是一位 AI 领域资深从业者，主题不是技术，而是面向在校学生的 AI 商业逻辑与职业发展。内容由课程智能纪要整理、重组，观点归主讲人所有，个别表述有删改。</p>
 </blockquote>
@@ -22896,7 +22896,7 @@ API key for this endpoint: （输入该网关的 Key）<span aria-hidden="true" 
   <entry>
     <title>AI Agent 06 期笔记：生产级智能销售 Agent 的系统设计</title>
     <url>/posts/ai-agent-06-production-sales-agent-design.html</url>
-    <content><![CDATA[<h1 id="AI-Agent-06-期笔记：生产级智能销售-Agent-的系统设计"><a href="#AI-Agent-06-期笔记：生产级智能销售-Agent-的系统设计" class="headerlink" title="AI Agent 06 期笔记：生产级智能销售 Agent 的系统设计"></a>AI Agent 06 期笔记：生产级智能销售 Agent 的系统设计</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225222656659-842369728.jpg" style="zoom:33%;" alt="AI Agent 06 期笔记：生产级智能销售 Agent 的系统设计封面图"></p>
+    <content><![CDATA[<h1 id="AI-Agent-06-期笔记：生产级智能销售-Agent-的系统设计"><a href="#AI-Agent-06-期笔记：生产级智能销售-Agent-的系统设计" class="headerlink" title="AI Agent 06 期笔记：生产级智能销售 Agent 的系统设计"></a>AI Agent 06 期笔记：生产级智能销售 Agent 的系统设计</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225223848223-260091806.png" style="zoom:33%;" alt="AI Agent 06 期笔记：生产级智能销售 Agent 的系统设计封面图"></p>
 <blockquote>
 <p>本文是「一周一课」AI Agent 06 期（2026 年 9 月 28 日）的学习笔记。这一期以一个生产级智能销售 Agent 为完整案例，讲系统设计、落地挑战与工程优化，内容同时覆盖了 Agent 方向面试的答题思路。整理自课程智能纪要，数据与方案均来自课程分享。</p>
 </blockquote>
@@ -22936,7 +22936,7 @@ API key for this endpoint: （输入该网关的 Key）<span aria-hidden="true" 
   <entry>
     <title>AI Infra 06 期笔记：大模型推理为什么需要 Kubernetes</title>
     <url>/posts/ai-infra-06-kubernetes-for-llm-inference.html</url>
-    <content><![CDATA[<h1 id="AI-Infra-06-期笔记：大模型推理为什么需要-Kubernetes"><a href="#AI-Infra-06-期笔记：大模型推理为什么需要-Kubernetes" class="headerlink" title="AI Infra 06 期笔记：大模型推理为什么需要 Kubernetes"></a>AI Infra 06 期笔记：大模型推理为什么需要 Kubernetes</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225222713417-345184039.jpg" style="zoom:33%;" alt="AI Infra 06 期笔记：大模型推理为什么需要 Kubernetes 封面图"></p>
+    <content><![CDATA[<h1 id="AI-Infra-06-期笔记：大模型推理为什么需要-Kubernetes"><a href="#AI-Infra-06-期笔记：大模型推理为什么需要-Kubernetes" class="headerlink" title="AI Infra 06 期笔记：大模型推理为什么需要 Kubernetes"></a>AI Infra 06 期笔记：大模型推理为什么需要 Kubernetes</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225223908838-1240826180.png" style="zoom:33%;" alt="AI Infra 06 期笔记：大模型推理为什么需要 Kubernetes 封面图"></p>
 <blockquote>
 <p>本文是「一周一课」AI Infra 06 期（2026 年 9 月 27 日）的学习笔记，也是大模型推理 Infra 系列的第二讲（第一讲是三层架构概述，第三讲讲推理网关层）。这一讲不按零散知识点讲 Kubernetes，而是用系统思维搭一张能力地图：容器底层原理、核心组件、调度逻辑、资源抽象、自定义扩展、服务发现，六块内容一次讲清。整理自课程智能纪要。</p>
 </blockquote>
@@ -22983,7 +22983,7 @@ API key for this endpoint: （输入该网关的 Key）<span aria-hidden="true" 
   <entry>
     <title>AI Infra 05 期笔记：端侧 VLA 的理想架构与落地挑战</title>
     <url>/posts/ai-infra-05-edge-vla-architecture.html</url>
-    <content><![CDATA[<h1 id="AI-Infra-05-期笔记：端侧-VLA-的理想架构与落地挑战"><a href="#AI-Infra-05-期笔记：端侧-VLA-的理想架构与落地挑战" class="headerlink" title="AI Infra 05 期笔记：端侧 VLA 的理想架构与落地挑战"></a>AI Infra 05 期笔记：端侧 VLA 的理想架构与落地挑战</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225222706399-755590412.jpg" style="zoom:33%;" alt="AI Infra 05 期笔记：端侧 VLA 的理想架构与落地挑战封面图"></p>
+    <content><![CDATA[<h1 id="AI-Infra-05-期笔记：端侧-VLA-的理想架构与落地挑战"><a href="#AI-Infra-05-期笔记：端侧-VLA-的理想架构与落地挑战" class="headerlink" title="AI Infra 05 期笔记：端侧 VLA 的理想架构与落地挑战"></a>AI Infra 05 期笔记：端侧 VLA 的理想架构与落地挑战</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225223858524-1099030779.png" style="zoom:33%;" alt="AI Infra 05 期笔记：端侧 VLA 的理想架构与落地挑战封面图"></p>
 <blockquote>
 <p>本文是「一周一课」AI Infra 05 期（2026 年 9 月 26 日）的学习笔记，主题是端侧 VLM/VLA 与世界模型：为什么端侧 infra 值得做、智驾场景的模型如何选型、理想中的 VLA 架构长什么样、离规模化落地还差什么。整理自课程智能纪要，案例与指标来自课程分享。</p>
 </blockquote>

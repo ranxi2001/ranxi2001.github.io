@@ -17,12 +17,12 @@
     <meta property="og:description" content="从机器人与自动驾驶的实时约束出发，拆解 VLM 端侧推理时延，系统梳理视觉 Token 裁剪、跨帧 KV Cache 复用、量化、异构切分、流水线并行与端云协同。">
     <meta property="og:url" content="https://onefly.top/posts/edge-ai-infra-vlm-inference-optimization.html">
     <meta property="og:site_name" content="孤飞的博客">
-    <meta property="og:image" content="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225213310159-256913300.jpg">
+    <meta property="og:image" content="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211853317-879009094.jpg">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="端侧 AI Infra：VLM 推理优化与软硬件协同 | 孤飞的博客">
     <meta name="twitter:description" content="从机器人与自动驾驶的实时约束出发，拆解 VLM 端侧推理时延，系统梳理视觉 Token 裁剪、跨帧 KV Cache 复用、量化、异构切分、流水线并行与端云协同。">
     
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"端侧 AI Infra：VLM 推理优化与软硬件协同","description":"从机器人与自动驾驶的实时约束出发，拆解 VLM 端侧推理时延，系统梳理视觉 Token 裁剪、跨帧 KV Cache 复用、量化、异构切分、流水线并行与端云协同。","url":"https://onefly.top/posts/edge-ai-infra-vlm-inference-optimization.html","mainEntityOfPage":"https://onefly.top/posts/edge-ai-infra-vlm-inference-optimization.html","datePublished":"2026-09-08T01:00:00.000Z","dateModified":"2026-12-25T13:34:45.536Z","inLanguage":"zh-CN","image":"https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225213310159-256913300.jpg","author":{"@type":"Person","name":"Onefly","url":"https://onefly.top/about/"},"publisher":{"@type":"Person","name":"Onefly","url":"https://onefly.top/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"端侧 AI Infra：VLM 推理优化与软硬件协同","description":"从机器人与自动驾驶的实时约束出发，拆解 VLM 端侧推理时延，系统梳理视觉 Token 裁剪、跨帧 KV Cache 复用、量化、异构切分、流水线并行与端云协同。","url":"https://onefly.top/posts/edge-ai-infra-vlm-inference-optimization.html","mainEntityOfPage":"https://onefly.top/posts/edge-ai-infra-vlm-inference-optimization.html","datePublished":"2026-09-08T01:00:00.000Z","dateModified":"2026-12-25T13:51:40.896Z","inLanguage":"zh-CN","image":"https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211853317-879009094.jpg","author":{"@type":"Person","name":"Onefly","url":"https://onefly.top/about/"},"publisher":{"@type":"Person","name":"Onefly","url":"https://onefly.top/"}}</script>
     
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
@@ -347,7 +347,7 @@
 
 <picture class="post-cover-image">
     
-    <img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225213310159-256913300.jpg" alt="" fetchpriority="high">
+    <img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211853317-879009094.jpg" alt="" fetchpriority="high">
 </picture>
 
 
@@ -633,7 +633,7 @@
 
         <div class="card-content article-card-content">
             <div id="articleContent">
-                <h1 id="端侧-AI-Infra：VLM-推理优化与软硬件协同"><a href="#端侧-AI-Infra：VLM-推理优化与软硬件协同" class="headerlink" title="端侧 AI Infra：VLM 推理优化与软硬件协同"></a>端侧 AI Infra：VLM 推理优化与软硬件协同</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225213310159-256913300.jpg" style="zoom:33%;" alt="端侧 AI Infra：VLM 推理优化与软硬件协同封面图"></p>
+                <h1 id="端侧-AI-Infra：VLM-推理优化与软硬件协同"><a href="#端侧-AI-Infra：VLM-推理优化与软硬件协同" class="headerlink" title="端侧 AI Infra：VLM 推理优化与软硬件协同"></a>端侧 AI Infra：VLM 推理优化与软硬件协同</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211853317-879009094.jpg" style="zoom:33%;" alt="端侧 AI Infra：VLM 推理优化与软硬件协同封面图"></p>
 <p>在机器人、自动驾驶和无人机系统中，多模态模型的价值不只取决于回答是否准确，还取决于它能否在规定时间内稳定地产生动作。一个模型即使离线评测很好，如果首 Token 延迟过高、设备持续运行后降频，或者一次异常会沿着规划链路扩散，仍然很难成为可用的产品能力。</p>
 <p>端侧 AI Infra 的核心工作，就是把模型、运行时、芯片、数据搬运和业务安全约束放到同一个系统里分析。本文以一次面向端侧推理的技术分享为基础，整理一套可迁移的分析框架；其中的时间和收益数字是典型示例，不能直接视为所有硬件和模型的固定结论。</p>
 <h2 id="一、先定义目标：端到端时延，而不是单点速度"><a href="#一、先定义目标：端到端时延，而不是单点速度" class="headerlink" title="一、先定义目标：端到端时延，而不是单点速度"></a>一、先定义目标：端到端时延，而不是单点速度</h2><p>机器人控制通常以固定频率接收和处理输入。假设系统需要以 10 Hz 工作，那么从图像采集、预处理、模型推理到动作下发的端到端时间就需要控制在约 100 毫秒以内。更高频的控制回路还会提出更严格的要求。</p>
@@ -1284,7 +1284,7 @@
 <picture>
     
     <img class="responsive-img" alt="上下文工程：Agent 长程任务的缓存、压缩与回放" loading="lazy" decoding="async"
-         src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225213301079-239054423.jpg">
+         src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211856216-693313268.jpg">
 </picture>
 
 

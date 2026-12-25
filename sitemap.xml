@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
-    <loc>https://onefly.top/posts/huawei-interview-roadmap.html</loc>
+    <loc>https://onefly.top/posts/saily-us-number-whatsapp-registration.html</loc>
     
     <lastmod>2026-12-25</lastmod>
     
@@ -11,7 +11,52 @@
   </url>
   
   <url>
-    <loc>https://onefly.top/posts/codex-vs-claude-code-month.html</loc>
+    <loc>https://onefly.top/posts/edge-ai-infra-vlm-inference-optimization.html</loc>
+    
+    <lastmod>2026-12-25</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://onefly.top/posts/llm-inference-infra-system-design.html</loc>
+    
+    <lastmod>2026-12-25</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://onefly.top/posts/agent-context-engineering-cache-compaction.html</loc>
+    
+    <lastmod>2026-12-25</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://onefly.top/posts/looprec-mac-interview-audio-recorder.html</loc>
+    
+    <lastmod>2026-12-25</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://onefly.top/posts/agent-production-evidence-loop.html</loc>
+    
+    <lastmod>2026-12-25</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://onefly.top/posts/huawei-interview-roadmap.html</loc>
     
     <lastmod>2026-12-25</lastmod>
     
@@ -38,7 +83,7 @@
   </url>
   
   <url>
-    <loc>https://onefly.top/posts/25920.html</loc>
+    <loc>https://onefly.top/posts/codex-vs-claude-code-month.html</loc>
     
     <lastmod>2026-12-25</lastmod>
     
@@ -65,52 +110,7 @@
   </url>
   
   <url>
-    <loc>https://onefly.top/posts/edge-ai-infra-vlm-inference-optimization.html</loc>
-    
-    <lastmod>2026-12-25</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://onefly.top/posts/saily-us-number-whatsapp-registration.html</loc>
-    
-    <lastmod>2026-12-25</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://onefly.top/posts/looprec-mac-interview-audio-recorder.html</loc>
-    
-    <lastmod>2026-12-25</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://onefly.top/posts/agent-context-engineering-cache-compaction.html</loc>
-    
-    <lastmod>2026-12-25</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://onefly.top/posts/llm-inference-infra-system-design.html</loc>
-    
-    <lastmod>2026-12-25</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://onefly.top/posts/agent-production-evidence-loop.html</loc>
+    <loc>https://onefly.top/posts/25920.html</loc>
     
     <lastmod>2026-12-25</lastmod>
     

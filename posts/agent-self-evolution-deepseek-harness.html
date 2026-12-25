@@ -1,0 +1,1897 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+
+<head>
+    <meta name="referrer" content="no-referrer-when-downgrade" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="baidu-site-verification" content="code-PFkiVLKA3Q" />
+    <meta name="msvalidate.01" content="F21521900A0ACFC5D4A1AEB36379B98F" />
+    <meta charset="utf-8">
+    <meta name="keywords" content="Agent自进化, DeepSeek Harness, Agent脚手架, 上下文管理, 插件化架构, 执行轨迹, Agent评测, AI工程">
+    <meta name="description" content="从 DeepSeek Harness 的设计思路出发，梳理 Agent 自进化的任务集、轨迹分析、插件化脚手架、上下文追加和安全回滚机制，并给出可落地的工程闭环。">
+    <link rel="canonical" href="https://onefly.top/posts/agent-self-evolution-deepseek-harness.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Agent自进化：从DeepSeek Harness看可回滚的脚手架工程 | 孤飞的博客">
+    <meta property="og:description" content="从 DeepSeek Harness 的设计思路出发，梳理 Agent 自进化的任务集、轨迹分析、插件化脚手架、上下文追加和安全回滚机制，并给出可落地的工程闭环。">
+    <meta property="og:url" content="https://onefly.top/posts/agent-self-evolution-deepseek-harness.html">
+    <meta property="og:site_name" content="孤飞的博客">
+    <meta property="og:image" content="https://img2024.cnblogs.com/blog/2910984/202608/2910984-20260821012605162-1626644516.jpg">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Agent自进化：从DeepSeek Harness看可回滚的脚手架工程 | 孤飞的博客">
+    <meta name="twitter:description" content="从 DeepSeek Harness 的设计思路出发，梳理 Agent 自进化的任务集、轨迹分析、插件化脚手架、上下文追加和安全回滚机制，并给出可落地的工程闭环。">
+    
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Agent自进化：从DeepSeek Harness看可回滚的脚手架工程","description":"从 DeepSeek Harness 的设计思路出发，梳理 Agent 自进化的任务集、轨迹分析、插件化脚手架、上下文追加和安全回滚机制，并给出可落地的工程闭环。","url":"https://onefly.top/posts/agent-self-evolution-deepseek-harness.html","mainEntityOfPage":"https://onefly.top/posts/agent-self-evolution-deepseek-harness.html","datePublished":"2026-08-20T12:00:00.000Z","dateModified":"2026-12-23T18:54:26.727Z","inLanguage":"zh-CN","image":"https://img2024.cnblogs.com/blog/2910984/202608/2910984-20260821012605162-1626644516.jpg","author":{"@type":"Person","name":"Onefly","url":"https://onefly.top/about/"},"publisher":{"@type":"Person","name":"Onefly","url":"https://onefly.top/"}}</script>
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>Agent自进化：从DeepSeek Harness看可回滚的脚手架工程 | 孤飞的博客</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    
+    <link rel="stylesheet" type="text/css" href="/css/matery.css?v=c3bb9d00b67c">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <link rel="stylesheet" href="/css/journal-theme.css?v=069b453ebc82">
+    
+    
+    <link rel="stylesheet" type="text/css" href="/css/sidebar.css?v=e382c6b9d774">
+    
+
+    
+    <script src="/libs/jquery/jquery.min.js"></script>
+    
+
+<meta name="generator" content="Hexo 6.3.0"><link rel="alternate" href="/atom.xml" title="孤飞的博客" type="application/atom+xml">
+
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+</head>
+
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">孤飞的博客</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    
+    <a href="/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    
+    <a href="/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    
+    <a href="/categories" class="waves-effect waves-light">
+      
+      <i class="fas fa-bookmark" style="zoom: 0.6;"></i>
+      
+      <span>分类</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    
+    <a href="/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    
+    <a href="/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    
+    <a href="https://www.cnblogs.com/ranxi169" class="waves-effect waves-light" target="_blank" rel="noopener noreferrer">
+      
+      <i class="fab fa-blogger" style="zoom: 0.6;"></i>
+      
+      <span>博客园</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    
+    <a href="https://tosky.io/" class="waves-effect waves-light" target="_blank" rel="noopener noreferrer">
+      
+      <i class="fas fa-robot" style="zoom: 0.6;"></i>
+      
+      <span>AI</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    
+    <a href="https://tosky.top/" class="waves-effect waves-light" target="_blank" rel="noopener noreferrer">
+      
+      <i class="fab fa-bitcoin" style="zoom: 0.6;"></i>
+      
+      <span>Web3</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    
+    <a href="/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">孤飞的博客</div>
+        <div class="logo-desc">
+            
+            孤飞（Onefly）的技术博客：专注 AI Agent、Agent Infra、量化交易与 Web3，分享大模型应用、云原生基础设施与加密货币量化风控的实战经验。
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li class="m-nav-item">
+	  
+		
+		<a href="/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-home"></i>
+			
+			首页
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		
+		<a href="/tags" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-tags"></i>
+			
+			标签
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		
+		<a href="/categories" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-bookmark"></i>
+			
+			分类
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		
+		<a href="/archives" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-archive"></i>
+			
+			归档
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		
+		<a href="/about" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-user-circle"></i>
+			
+			关于
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		
+		<a href="https://www.cnblogs.com/ranxi169" class="waves-effect waves-light" target="_blank" rel="noopener noreferrer">
+			
+			    <i class="fa-fw fab fa-blogger"></i>
+			
+			博客园
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		
+		<a href="https://tosky.io/" class="waves-effect waves-light" target="_blank" rel="noopener noreferrer">
+			
+			    <i class="fa-fw fas fa-robot"></i>
+			
+			AI
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		
+		<a href="https://tosky.top/" class="waves-effect waves-light" target="_blank" rel="noopener noreferrer">
+			
+			    <i class="fa-fw fab fa-bitcoin"></i>
+			
+			Web3
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		
+		<a href="/friends" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-address-book"></i>
+			
+			友情链接
+		</a>
+          
+        </li>
+        
+        
+    </ul>
+</div>
+
+
+        </div>
+
+        
+    </nav>
+
+</header>
+
+    
+
+<header class="journal-post-header">
+    <div class="journal-frame journal-post-lead">
+        <div class="journal-post-heading">
+            <a class="journal-signature" href="/">孤飞研究手记</a>
+            <h1>Agent自进化：从DeepSeek Harness看可回滚的脚手架工程</h1>
+        </div>
+        
+
+<picture class="post-cover-image">
+    <source type="image/webp" srcset="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261223003800148-1250712295.webp 480w, https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261223003801072-1679748299.webp 960w" sizes="(max-width: 640px) 90vw, (min-width: 1300px) 420px, 32vw">
+    <img src="https://img2024.cnblogs.com/blog/2910984/202608/2910984-20260821012605162-1626644516.jpg" alt="" fetchpriority="high">
+</picture>
+
+
+    </div>
+</header>
+
+
+
+
+<main class="post-container content">
+
+    
+    <style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-widget {
+        width: 100%;
+        box-sizing: border-box;
+        padding-left: 20px;
+        background-color: var(--surface);
+        border: 1px solid var(--rule);
+        border-radius: 3px;
+    }
+
+    .toc-widget .toc-title {
+        padding: 35px 0 15px 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        padding-bottom: 30px;
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: var(--link);
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+    }
+
+    #toc-content .is-active-link {
+        color: var(--link);
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+
+    #article-content {
+        width: 100%;
+        box-sizing: border-box;
+    }
+    @media screen and (min-width: 768px) {
+        #article-content {
+            padding: 5px 0px;
+        }
+    }
+    @media screen and (max-width: 767px) {
+        #article-content {
+            padding: 0 3.5vw;
+        }
+    }
+</style>
+
+<div class="page-layout page-layout--post">
+
+    <!-- 左侧广告栏（≥1700px 显示） -->
+    <div class="page-layout__sidebar">
+        <aside class="sidebar">
+    <div class="profile">
+
+        <!-- 头部：头像 + 昵称 + 二维码 -->
+        <div class="profile_avatar">
+            <img class="sidebar-avatar" loading="lazy" decoding="async"
+                 src="https://img2023.cnblogs.com/blog/2910984/202410/2910984-20241010193501717-1045925197.jpg"
+                 alt="头像">
+            <div class="name-block">
+                <h3>孤飞</h3>
+                <span class="tagline">Web3 · AI · 加密研究</span>
+            </div>
+            <div class="qr-wrap">
+                <img class="qr-img" loading="lazy" decoding="async"
+                     src="https://img2024.cnblogs.com/blog/2910984/202604/2910984-20260420175154561-726807901.png"
+                     alt="扫码加群二维码"
+                     title="扫码加入Web3新人交流群">
+                <span class="qr-label">扫码加群</span>
+            </div>
+        </div>
+
+        <!-- 加群 CTA -->
+        <a class="join-group-btn"
+           href="https://vlink.cc/tosky?s=C5vWZIpho7"
+           target="_blank">
+            💬 加入 Web3 新人交流群
+            <span class="badge-hongbao">送¥100红包</span>
+        </a>
+
+        <!-- AI 中转站 CTA -->
+        <a class="ai-relay-btn"
+           href="https://tosky.io/"
+           target="_blank" rel="noopener noreferrer">
+            ⚡ AI 中转站 · Claude/GPT
+            <span class="badge-ai">Codex·Code</span>
+        </a>
+
+        <!-- 比特币教程 CTA -->
+        <a class="btc-guide-btn"
+           href="https://onefly.top/posts/okx-bitcoin-trading-guide.html"
+           target="_blank">
+            🪙 比特币购买入门教程
+            <span class="badge-btc">新手必看</span>
+        </a>
+
+        <!-- Onefly Shop 闪卡 CTA -->
+        <a class="gpt-shop-btn"
+           href="https://shop.tosky.io/"
+           target="_blank"
+           rel="noopener noreferrer">
+            <span class="gpt-shop-icon">✦</span>
+            <span>速刷 GPT 账号购买</span>
+            <span class="badge-shop">Onefly Shop</span>
+        </a>
+
+        <hr class="sidebar-divider">
+
+        <!-- 快捷链接 -->
+        <ul class="sidebar-links">
+            <li>
+                <a href="https://tosky.top/okx" target="_blank">
+                    <span class="link-icon">🇨🇳</span>
+                    <span class="link-text">OKX 注册 · 国内 IP</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.okx.com/zh-hans/join/45175356" target="_blank">
+                    <span class="link-icon">🌐</span>
+                    <span class="link-text">OKX 注册 · 国外 IP</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://hy.huoyuan.xyz/a/b/c///" target="_blank">
+                    <span class="link-icon">🎬</span>
+                    <span class="link-text">视频会员 · 自媒体涨粉</span>
+                </a>
+            </li>
+        </ul>
+
+    </div>
+</aside>
+
+    </div>
+
+    <!-- 正文 -->
+    <div class="page-layout__main">
+        <div id="article-content">
+            <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/Agent%E5%B7%A5%E7%A8%8B/">
+                                <span class="chip bg-color">Agent工程</span>
+                            </a>
+                        
+                            <a href="/tags/Harness/">
+                                <span class="chip bg-color">Harness</span>
+                            </a>
+                        
+                            <a href="/tags/%E4%B8%8A%E4%B8%8B%E6%96%87/">
+                                <span class="chip bg-color">上下文</span>
+                            </a>
+                        
+                            <a href="/tags/AI%E5%B7%A5%E7%A8%8B/">
+                                <span class="chip bg-color">AI工程</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/Agent%E5%B7%A5%E7%A8%8B/" class="post-category">
+                                Agent工程
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-08-20
+                </div>
+                
+
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    4.4k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    15 分
+                </div>
+                
+
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+        <!-- 是否加载使用自带的 prismjs. -->
+        <link rel="stylesheet" href="/libs/prism/prism.css">
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p><img src="https://img2024.cnblogs.com/blog/2910984/202608/2910984-20260821012605162-1626644516.jpg" style="zoom:33%;" alt="Agent自进化：从DeepSeek Harness看可回滚的脚手架工程封面图"></p>
+<h1 id="Agent自进化：从DeepSeek-Harness看可回滚的脚手架工程"><a href="#Agent自进化：从DeepSeek-Harness看可回滚的脚手架工程" class="headerlink" title="Agent自进化：从DeepSeek Harness看可回滚的脚手架工程"></a>Agent自进化：从DeepSeek Harness看可回滚的脚手架工程</h1><p>Agent 的能力提升，未必首先意味着重新训练一个更大的模型。很多时候，真正影响结果的是模型周围的脚手架：上下文如何组织，工具如何调用，规则如何执行，失败如何恢复，以及一次改动能不能被准确评估和安全撤销。</p>
+<p>一场围绕 DeepSeek Harness 的技术分享，讨论了 Agent 自进化的难点、脚手架优化路径和工程落地方法。本文将会议内容重新整理为一套更适合工程实践的框架，重点关注一个核心问题：<strong>如何让 Agent 持续改进，同时不把线上服务变成不可控的实验场。</strong></p>
+<blockquote>
+<p>文中关于具体项目版本、实验效果和业界方案的描述，主要来自分享中的会议纪要。部分结论属于经验总结或方案解读，不应视为项目官方文档或确定的生产承诺。</p>
+</blockquote>
+<h2 id="一、Agent-自进化，究竟在进化什么"><a href="#一、Agent-自进化，究竟在进化什么" class="headerlink" title="一、Agent 自进化，究竟在进化什么"></a>一、Agent 自进化，究竟在进化什么</h2><p>“自进化”容易被理解成模型自己训练自己，但在 Agent 系统中，至少存在三种不同的进化对象：</p>
+<ol>
+<li><strong>模型权重</strong>：通过监督微调、强化学习或其他训练方法改变模型本身；</li>
+<li><strong>脚手架配置</strong>：修改 Prompt、工具说明、路由规则、上下文模板和流程约束；</li>
+<li><strong>运行时状态</strong>：在任务执行过程中积累经验、调整上下文或选择不同工具路径。</li>
+</ol>
+<p>工程实践中，第二类通常更容易快速验证，也更适合做受控迭代。它不需要每次都重新训练大模型，但依然可能显著影响 Agent 的执行质量。</p>
+<pre class="mermaid">flowchart TD
+    A[用户任务] --&gt; B[Agent脚手架]
+    B --&gt; C[模型推理]
+    C --&gt; D[工具调用与环境交互]
+    D --&gt; E[执行轨迹]
+    E --&gt; F[评测与问题定位]
+    F --&gt; G[修改Prompt、工具说明或规则]
+    G --&gt; H{离线验证通过?}
+    H --&gt;|否| I[保留旧版本并分析失败样本]
+    H --&gt;|是| J[小流量线上实验]
+    J --&gt; K{业务指标改善?}
+    K --&gt;|否| I
+    K --&gt;|是| L[发布新版本]</pre>
+
+<p>这里的关键不是“让 Agent 自动修改自己”这句口号，而是建立一个可观测、可验证、可回滚的变更系统。</p>
+<h2 id="二、自进化为什么比普通-Prompt-优化难"><a href="#二、自进化为什么比普通-Prompt-优化难" class="headerlink" title="二、自进化为什么比普通 Prompt 优化难"></a>二、自进化为什么比普通 Prompt 优化难</h2><h3 id="1-任务集必须足够大且覆盖均匀"><a href="#1-任务集必须足够大且覆盖均匀" class="headerlink" title="1. 任务集必须足够大且覆盖均匀"></a>1. 任务集必须足够大且覆盖均匀</h3><p>如果只用少量任务验证一次改动，Agent 很容易在局部样本上变好，却在其他场景中退化。理想的评测集需要覆盖：</p>
+<ul>
+<li>Agent 支持的主要任务类型；</li>
+<li>不同难度和输入分布；</li>
+<li>常见成功路径与异常路径；</li>
+<li>工具调用、文件操作、网络访问等不同能力；</li>
+<li>真实用户任务和人工构造任务。</li>
+</ul>
+<p>任务规模越大，评估成本越高；任务分布越复杂，越难判断一次提升究竟来自真正的能力改进，还是来自对评测样本的过拟合。</p>
+<h3 id="2-低质量-Query-会污染优化方向"><a href="#2-低质量-Query-会污染优化方向" class="headerlink" title="2. 低质量 Query 会污染优化方向"></a>2. 低质量 Query 会污染优化方向</h3><p>真实用户提交的 Query 并不天然适合训练或评测。有些请求缺少上下文，有些只包含模糊意图，还有些无法判断结果是否正确。</p>
+<p>如果把这些数据不加筛选地投入自进化流程，可能导致：</p>
+<ul>
+<li>Agent 过度适应低信息量输入；</li>
+<li>评测结果噪声增大；</li>
+<li>优化方向被偶然样本带偏；</li>
+<li>规则越来越多，但整体能力没有提升；</li>
+<li>某些场景变好后，其他场景出现退化。</li>
+</ul>
+<p>因此，数据治理本身就是 Agent 自进化系统的一部分。至少应保留任务来源、任务类型、可验证目标、执行轨迹和最终评价，而不是只保存一条自然语言 Query。</p>
+<h3 id="3-Reward-很难覆盖完整执行过程"><a href="#3-Reward-很难覆盖完整执行过程" class="headerlink" title="3. Reward 很难覆盖完整执行过程"></a>3. Reward 很难覆盖完整执行过程</h3><p>Agent 的结果通常不是一步生成的，而是经历理解任务、规划、调用工具、读取结果、修正策略和提交答案等多个阶段。</p>
+<p>如果只奖励最终文本，系统可能无法区分：</p>
+<ul>
+<li>过程正确但最终输出格式错误；</li>
+<li>结果碰巧正确但执行路径危险；</li>
+<li>使用了过高权限工具；</li>
+<li>修改了不该修改的文件；</li>
+<li>花费大量 Token 和时间后才得到结果。</li>
+</ul>
+<p>这使得 Agentic RL 的 Reward 设计难度很高。奖励函数不仅要衡量最终结果，还要考虑过程质量、安全边界、资源成本和可复现性。</p>
+<h2 id="三、Agent-自进化的两条主路径"><a href="#三、Agent-自进化的两条主路径" class="headerlink" title="三、Agent 自进化的两条主路径"></a>三、Agent 自进化的两条主路径</h2><h3 id="路径一：Agentic-RL"><a href="#路径一：Agentic-RL" class="headerlink" title="路径一：Agentic RL"></a>路径一：Agentic RL</h3><p>Agentic RL 通过强化学习训练模型，使其在 Agent 环境中获得更好的任务表现。它的理论上限较高，但工程门槛也更高：</p>
+<ul>
+<li>需要大量高质量任务和环境；</li>
+<li>需要设计覆盖执行过程的奖励函数；</li>
+<li>需要控制训练成本和样本效率；</li>
+<li>需要防止模型为了奖励投机取巧；</li>
+<li>需要验证新能力是否损害旧能力。</li>
+</ul>
+<p>它更像是一项完整的训练系统工程，不适合作为所有团队的第一步。</p>
+<h3 id="路径二：脚手架分析与迭代"><a href="#路径二：脚手架分析与迭代" class="headerlink" title="路径二：脚手架分析与迭代"></a>路径二：脚手架分析与迭代</h3><p>另一条路径是直接分析 Agent 的执行轨迹，从失败样本中归纳问题，再修改：</p>
+<ul>
+<li>System Prompt；</li>
+<li>工具描述；</li>
+<li>任务路由规则；</li>
+<li>上下文拼接方式；</li>
+<li>计划与执行流程；</li>
+<li>错误处理和重试策略。</li>
+</ul>
+<p>这条路径的优点是反馈快、改动可解释、上线成本相对低。缺点是容易陷入局部最优：针对某一批失败样本不断加规则，最终得到一个越来越复杂却不一定更强的脚手架。</p>
+<p>因此，脚手架迭代必须配合固定验证集、回归测试和版本化管理，不能只看单个 Case 是否修好。</p>
+<h2 id="四、DeepSeek-Harness-的设计启发"><a href="#四、DeepSeek-Harness-的设计启发" class="headerlink" title="四、DeepSeek Harness 的设计启发"></a>四、DeepSeek Harness 的设计启发</h2><p>根据分享内容，DeepSeek Harness 的定位并不是已经实现完整的 Agent 自进化，而是为“安全修改 Agent 脚手架”提供一个标准化底座。</p>
+<p>它的核心思路可以概括为：<strong>把容易变化的部分从极简内核中拆出来，把每次变更变成可登记、可追踪、可撤销的插件操作。</strong></p>
+<h3 id="1-极简内核与插件分离"><a href="#1-极简内核与插件分离" class="headerlink" title="1. 极简内核与插件分离"></a>1. 极简内核与插件分离</h3><p>内核只保留 Agent 运行所必需的基础能力，其他上下文管理、规则逻辑和策略模块都以插件形式实现。</p>
+<pre class="mermaid">flowchart LR
+    A[极简内核] --&gt; B[插件调度]
+    B --&gt; C[上下文插件]
+    B --&gt; D[工具规则插件]
+    B --&gt; E[任务路由插件]
+    B --&gt; F[错误处理插件]
+    C --&gt; G[追加式事件日志]
+    D --&gt; G
+    E --&gt; G
+    F --&gt; G
+    G --&gt; H[评测、审计与回滚]</pre>
+
+<p>这样做的直接收益是：</p>
+<ul>
+<li>优化某个规则时不必修改内核；</li>
+<li>不同插件可以独立测试和版本管理；</li>
+<li>变更影响范围更容易界定；</li>
+<li>可以针对不同任务组合不同插件；</li>
+<li>出现问题时能定位到具体插件版本。</li>
+</ul>
+<p>插件化并不自动带来安全性。真正重要的是插件边界、权限模型、依赖关系和生命周期都必须被明确描述。</p>
+<h3 id="2-强制登记撤销方法"><a href="#2-强制登记撤销方法" class="headerlink" title="2. 强制登记撤销方法"></a>2. 强制登记撤销方法</h3><p>一个很有价值的设计是：<strong>每个插件修改必须同时登记对应的撤销方法。</strong></p>
+<p>可以把一次变更抽象为：</p>
+<pre class="line-numbers language-text" data-language="text"><code class="language-text">Change = {
+  target: 被修改的插件或规则,
+  apply: 如何应用变更,
+  undo: 如何撤销变更,
+  metadata: 变更原因、版本、评测结果和操作者
+}<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>如果只有 <code>apply</code> 没有 <code>undo</code>，系统就无法保证快速恢复。强制撤销登记相当于把“可回滚”从运维承诺变成上线前的结构化约束。</p>
+<p>在实际系统中，撤销方法还需要满足几个条件：</p>
+<ul>
+<li>能够幂等执行；</li>
+<li>不依赖已经被新版本删除的数据；</li>
+<li>回滚后状态可被验证；</li>
+<li>能恢复配置、路由、工具权限和上下文策略；</li>
+<li>能关联到具体的变更版本和实验批次。</li>
+</ul>
+<h3 id="3-上下文只追加，不原地修改"><a href="#3-上下文只追加，不原地修改" class="headerlink" title="3. 上下文只追加，不原地修改"></a>3. 上下文只追加，不原地修改</h3><p>如果 Agent 的历史上下文可以被任意覆盖，问题发生后很难回答：当时 Agent 看到了什么？哪个插件追加了哪段信息？哪一次修改改变了决策？</p>
+<p>追加式上下文的基本思想是：</p>
+<ul>
+<li>原始事件只写入，不覆盖；</li>
+<li>新信息以新事件或新版本追加；</li>
+<li>当前视图由事件重放或投影得到；</li>
+<li>历史记录可用于审计、回放和问题定位。</li>
+</ul>
+<pre class="mermaid">sequenceDiagram
+    participant U as 用户
+    participant R as Agent运行时
+    participant P as 插件
+    participant L as 事件日志
+    U-&gt;&gt;R: 提交任务
+    R-&gt;&gt;L: 追加用户输入
+    R-&gt;&gt;P: 触发插件
+    P-&gt;&gt;L: 追加上下文事件
+    P-&gt;&gt;L: 追加工具调用事件
+    L--&gt;&gt;R: 重放当前上下文视图
+    R-&gt;&gt;U: 返回结果
+    Note over L: 历史事件不覆盖，变更可审计</pre>
+
+<p>这与传统“直接修改一份上下文对象”的方式不同。它会增加存储和投影复杂度，但换来了更强的可追溯性。</p>
+<h3 id="4-Waterfall-式事件接力"><a href="#4-Waterfall-式事件接力" class="headerlink" title="4. Waterfall 式事件接力"></a>4. Waterfall 式事件接力</h3><p>插件按照明确顺序接力执行，每个阶段消费前一阶段的结果，并生成新的事件或状态。</p>
+<p>这类 Waterfall 机制适合强调：</p>
+<ul>
+<li>执行顺序；</li>
+<li>阶段边界；</li>
+<li>输入输出契约；</li>
+<li>依赖关系；</li>
+<li>全链路观测。</li>
+</ul>
+<p>它不一定适合所有 Agent。对于需要并行探索的任务，可能还需要并行分支、合并节点和超时控制。但即使采用并行执行，也应保留清晰的事件关系，而不是让插件之间互相读写共享状态。</p>
+<h3 id="5-状态与处理逻辑隔离"><a href="#5-状态与处理逻辑隔离" class="headerlink" title="5. 状态与处理逻辑隔离"></a>5. 状态与处理逻辑隔离</h3><p>会话状态统一存储在独立日志层，插件主要负责读取和处理数据，不直接修改底层历史状态。</p>
+<p>这可以降低几类风险：</p>
+<ul>
+<li>插件误删上下文；</li>
+<li>不同插件互相覆盖结果；</li>
+<li>回滚时无法恢复原始状态；</li>
+<li>一个任务的临时修改泄漏到其他任务。</li>
+</ul>
+<p>真正落地时，还需要进一步设计租户、会话和任务级隔离，不能只依靠插件开发者自觉遵守约定。</p>
+<h2 id="五、线上自进化必须先解决控制问题"><a href="#五、线上自进化必须先解决控制问题" class="headerlink" title="五、线上自进化必须先解决控制问题"></a>五、线上自进化必须先解决控制问题</h2><p>在线自进化的吸引力在于：Agent 可以边服务边学习，甚至在单个任务执行过程中动态调整策略。但它也带来更高风险。</p>
+<p>至少要同时解决三件事：</p>
+<ol>
+<li><strong>服务可用性</strong>：优化过程不能阻塞或破坏正常请求；</li>
+<li><strong>变更可回滚</strong>：出现退化时能快速恢复稳定版本；</li>
+<li><strong>任务互不干扰</strong>：一个会话的实验状态不能污染其他会话。</li>
+</ol>
+<p>因此，线上自进化不应直接修改全局生产配置。更稳妥的流程是：</p>
+<pre class="mermaid">flowchart TD
+    A[线上执行轨迹] --&gt; B[脱敏与质量筛选]
+    B --&gt; C[离线问题归因]
+    C --&gt; D[生成候选脚手架变更]
+    D --&gt; E[固定评测集回归]
+    E --&gt; F{是否出现能力退化?}
+    F --&gt;|是| G[拒绝候选变更]
+    F --&gt;|否| H[沙箱或小流量实验]
+    H --&gt; I{线上指标是否改善?}
+    I --&gt;|否| J[撤销并记录原因]
+    I --&gt;|是| K[扩大流量并保留回滚点]</pre>
+
+<p>“在线”更适合指数据和反馈在线产生，而不是允许 Agent 不经审核地在线修改所有生产行为。</p>
+<h2 id="六、从执行轨迹到可落地闭环"><a href="#六、从执行轨迹到可落地闭环" class="headerlink" title="六、从执行轨迹到可落地闭环"></a>六、从执行轨迹到可落地闭环</h2><p>一个可运行的 Agent 优化系统，至少需要以下数据链路：</p>
+<h3 id="1-采集完整执行轨迹"><a href="#1-采集完整执行轨迹" class="headerlink" title="1. 采集完整执行轨迹"></a>1. 采集完整执行轨迹</h3><p>只保存最终答案是不够的。应尽量记录：</p>
+<ul>
+<li>用户任务和任务类型；</li>
+<li>每一步模型输入输出；</li>
+<li>工具调用参数和返回值；</li>
+<li>上下文版本和插件版本；</li>
+<li>延迟、Token、资源消耗；</li>
+<li>错误、重试和中断原因；</li>
+<li>最终结果与评价。</li>
+</ul>
+<p>采集时要注意隐私、权限和敏感数据脱敏，不能为了可观测性无限制保留原始用户内容。</p>
+<h3 id="2-自动归因，而不是只统计成功率"><a href="#2-自动归因，而不是只统计成功率" class="headerlink" title="2. 自动归因，而不是只统计成功率"></a>2. 自动归因，而不是只统计成功率</h3><p>成功率只能告诉你结果是否变好，不能说明为什么变好或变坏。可以按以下维度对失败轨迹分类：</p>
+<ul>
+<li>任务理解错误；</li>
+<li>计划不完整；</li>
+<li>工具选择错误；</li>
+<li>参数或权限错误；</li>
+<li>上下文缺失；</li>
+<li>中间结果未验证；</li>
+<li>重试失控；</li>
+<li>最终输出不符合验收标准。</li>
+</ul>
+<p>归因之后，才能判断应该改 Prompt、工具描述、上下文结构还是验证器。</p>
+<h3 id="3-固定集与线上-A-B-双重验证"><a href="#3-固定集与线上-A-B-双重验证" class="headerlink" title="3. 固定集与线上 A/B 双重验证"></a>3. 固定集与线上 A/B 双重验证</h3><p>AI 生成的优化方案不能直接全量发布。建议至少经过：</p>
+<ol>
+<li>固定验证集回归；</li>
+<li>关键场景和历史失败样本复测；</li>
+<li>沙箱或小流量 A/B 实验；</li>
+<li>线上业务指标对比；</li>
+<li>版本冻结和回滚点保留。</li>
+</ol>
+<p>线上指标也不应只看任务成功率，还可以观察 P95 延迟、Token 成本、工具错误率、人工接管率和安全告警数。</p>
+<h2 id="七、当前方法的边界"><a href="#七、当前方法的边界" class="headerlink" title="七、当前方法的边界"></a>七、当前方法的边界</h2><h3 id="1-从低水位到中水位更容易"><a href="#1-从低水位到中水位更容易" class="headerlink" title="1. 从低水位到中水位更容易"></a>1. 从低水位到中水位更容易</h3><p>当 Agent 还有明显的基础缺陷时，修复工具调用、上下文缺失或流程遗漏，往往能带来较明显的提升。但当系统已经达到较高准确率后，剩余错误通常更分散、更难归因。</p>
+<p>从 90% 提升到 95%，不只是多修几个 Bug，可能意味着需要更细的任务分层、更可靠的验证器和更严格的数据治理。</p>
+<h3 id="2-经验优化不等于全局最优"><a href="#2-经验优化不等于全局最优" class="headerlink" title="2. 经验优化不等于全局最优"></a>2. 经验优化不等于全局最优</h3><p>当前的脚手架进化，大多是从轨迹中发现问题，再尝试一组修改。这是一种有效的工程迭代方式，但并不能证明已经找到全局最优方案。</p>
+<p>因此，工程团队应保留：</p>
+<ul>
+<li>改动假设；</li>
+<li>对照实验；</li>
+<li>未生效的尝试；</li>
+<li>适用范围和副作用；</li>
+<li>仍未解决的失败样本。</li>
+</ul>
+<p>把一次优化写成可复盘的实验，而不是只保留“最终版本”，有助于避免系统不断重复无效尝试。</p>
+<h3 id="3-插件化也会引入复杂度"><a href="#3-插件化也会引入复杂度" class="headerlink" title="3. 插件化也会引入复杂度"></a>3. 插件化也会引入复杂度</h3><p>插件拆分可以降低单点修改风险，但插件数量增加后，也会出现：</p>
+<ul>
+<li>插件依赖关系复杂；</li>
+<li>新增和删除插件需要大量配套配置；</li>
+<li>调试链路变长；</li>
+<li>多 Agent 之间的隔离更难；</li>
+<li>版本组合数量快速增长。</li>
+</ul>
+<p>因此，插件化的目标不是把所有逻辑都拆成插件，而是把变化频繁、边界清晰、值得独立验证的部分拆出来。</p>
+<h2 id="八、给-Agent-工程师的实践建议"><a href="#八、给-Agent-工程师的实践建议" class="headerlink" title="八、给 Agent 工程师的实践建议"></a>八、给 Agent 工程师的实践建议</h2><h3 id="1-先把单-Agent-的基本链路做扎实"><a href="#1-先把单-Agent-的基本链路做扎实" class="headerlink" title="1. 先把单 Agent 的基本链路做扎实"></a>1. 先把单 Agent 的基本链路做扎实</h3><p>不需要一开始就追逐多 Agent、动态工作流等复杂范式。更值得先理解：</p>
+<ul>
+<li>上下文如何构建；</li>
+<li>工具如何注册和调用；</li>
+<li>任务如何规划和执行；</li>
+<li>错误如何反馈给模型；</li>
+<li>结果如何验证；</li>
+<li>日志如何记录和回放。</li>
+</ul>
+<p>当单 Agent 的执行链路和失败边界足够清楚后，再讨论多 Agent 协作，才不会把问题隐藏在更复杂的编排中。</p>
+<h3 id="2-做一个可回放的最小-Harness"><a href="#2-做一个可回放的最小-Harness" class="headerlink" title="2. 做一个可回放的最小 Harness"></a>2. 做一个可回放的最小 Harness</h3><p>个人练习可以从一个小型 Harness 开始，至少具备：</p>
+<ul>
+<li>一个明确的任务集合；</li>
+<li>一个版本化的 Prompt 和工具描述；</li>
+<li>一份追加式执行日志；</li>
+<li>一个固定验证集；</li>
+<li>一个简单的插件加载机制；</li>
+<li>一个可执行的撤销操作；</li>
+<li>一份变更前后的对比报告。</li>
+</ul>
+<p>即使只支持本地文件分析或代码测试，也足以训练 Agent 工程所需的系统思维。</p>
+<h3 id="3-面试中不要只讲“用了什么模型”"><a href="#3-面试中不要只讲“用了什么模型”" class="headerlink" title="3. 面试中不要只讲“用了什么模型”"></a>3. 面试中不要只讲“用了什么模型”</h3><p>更有价值的项目表达方式是：</p>
+<blockquote>
+<p>我遇到了什么问题？如何通过轨迹和指标定位？修改了哪个环节？为什么选择这个方案？结果如何验证？有没有引入新的风险？</p>
+</blockquote>
+<p>即使负责的不是核心模块，也可以从模块边界、接口设计、失败处理和业务价值出发，把自己的工作讲清楚。</p>
+<h2 id="结语"><a href="#结语" class="headerlink" title="结语"></a>结语</h2><p>Agent 自进化真正困难的地方，不是让模型生成一段“自我优化”的代码，而是让每一次变化都具备可观测性、可验证性和可逆性。</p>
+<p>DeepSeek Harness 带来的重要启发，是把 Agent 脚手架当成一个可以版本化、插件化和审计的系统：</p>
+<ul>
+<li>内核保持稳定，变化放进边界清晰的插件；</li>
+<li>上下文只追加，原始事件可回放；</li>
+<li>每个变更都登记撤销方法；</li>
+<li>离线评测和线上实验分层进行；</li>
+<li>任何自动优化都必须保留回滚点。</li>
+</ul>
+<p>当这些基础设施建立起来后，Agent 的“自进化”才不会停留在概念演示，而会逐步变成一种可以被团队管理、被数据验证、也能在出现问题时及时收回的工程能力。</p>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">Onefly</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://onefly.top/posts/agent-self-evolution-deepseek-harness.html">https://onefly.top/posts/agent-self-evolution-deepseek-harness.html</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">Onefly</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/Agent%E5%B7%A5%E7%A8%8B/">
+                                    <span class="chip bg-color">Agent工程</span>
+                                </a>
+                            
+                                <a href="/tags/Harness/">
+                                    <span class="chip bg-color">Harness</span>
+                                </a>
+                            
+                                <a href="/tags/%E4%B8%8A%E4%B8%8B%E6%96%87/">
+                                    <span class="chip bg-color">上下文</span>
+                                </a>
+                            
+                                <a href="/tags/AI%E5%B7%A5%E7%A8%8B/">
+                                    <span class="chip bg-color">AI工程</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+                <style>
+    #reward {
+        margin: 40px 0;
+        text-align: center;
+    }
+
+    #reward .reward-link {
+        font-size: 1.4rem;
+        line-height: 38px;
+    }
+
+    #reward .btn-floating:hover {
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    #rewardModal {
+        width: 320px;
+        height: 350px;
+    }
+
+    #rewardModal .reward-title {
+        margin: 15px auto;
+        padding-bottom: 5px;
+    }
+
+    #rewardModal .modal-content {
+        padding: 10px;
+    }
+
+    #rewardModal .close {
+        position: absolute;
+        right: 15px;
+        top: 15px;
+        color: rgba(0, 0, 0, 0.5);
+        font-size: 1.3rem;
+        line-height: 20px;
+        cursor: pointer;
+    }
+
+    #rewardModal .close:hover {
+        color: var(--link);
+        transform: scale(1.3);
+        -moz-transform:scale(1.3);
+        -webkit-transform:scale(1.3);
+        -o-transform:scale(1.3);
+    }
+
+    #rewardModal .reward-tabs {
+        margin: 0 auto;
+        width: 210px;
+    }
+
+    .reward-tabs .tabs {
+        height: 38px;
+        margin: 10px auto;
+        padding-left: 0;
+    }
+
+    .reward-content ul {
+        padding-left: 0 !important;
+    }
+
+    .reward-tabs .tabs .tab {
+        height: 38px;
+        line-height: 38px;
+    }
+
+    .reward-tabs .tab a {
+        color: #fff;
+        background-color: #ccc;
+    }
+
+    .reward-tabs .tab a:hover {
+        background-color: #ccc;
+        color: #fff;
+    }
+
+    .reward-tabs .wechat-tab .active {
+        color: #fff !important;
+        background-color: var(--link) !important;
+    }
+
+    .reward-tabs .alipay-tab .active {
+        color: #fff !important;
+        background-color: var(--link) !important;
+    }
+
+    .reward-tabs .reward-img {
+        width: 210px;
+        height: 210px;
+    }
+</style>
+
+<div id="reward">
+    <a href="#rewardModal" class="reward-link modal-trigger btn-floating btn-medium waves-effect waves-light">赏</a>
+
+    <!-- Modal Structure -->
+    <div id="rewardModal" class="modal">
+        <div class="modal-content">
+            <a class="close modal-close"><i class="fas fa-times"></i></a>
+            <h4 class="reward-title">你的赏识是我前进的动力</h4>
+            <div class="reward-content">
+                <div class="reward-tabs">
+                    <ul class="tabs row">
+                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#alipay">支付宝</a></li>
+                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#wechat">微 信</a></li>
+                    </ul>
+                    <div id="alipay">
+                        <img src="/medias/reward/alipay.png" class="reward-img" loading="lazy" alt="支付宝打赏二维码">
+                    </div>
+                    <div id="wechat">
+                        <img src="/medias/reward/wechat.jpg" class="reward-img" loading="lazy" alt="微信打赏二维码">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $('.tabs').tabs();
+    });
+</script>
+
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+        <style>
+    .valine-card {
+        margin: 1.5rem auto;
+    }
+
+    .valine-card .card-content {
+        padding: 20px 20px 5px 20px;
+    }
+
+    #vcomments textarea {
+        box-sizing: border-box;
+        background: url("/medias/comment_bg.png") 100% 100% no-repeat;
+    }
+
+    #vcomments p {
+        margin: 2px 2px 10px;
+        font-size: 1.05rem;
+        line-height: 1.78rem;
+    }
+
+    #vcomments blockquote p {
+        text-indent: 0.2rem;
+    }
+
+    #vcomments a {
+        padding: 0 2px;
+        color: var(--link);
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    #vcomments img {
+        max-width: 100%;
+        height: auto;
+        cursor: pointer;
+    }
+
+    #vcomments ol li {
+        list-style-type: decimal;
+    }
+
+    #vcomments ol,
+    ul {
+        display: block;
+        padding-left: 2em;
+        word-spacing: 0.05rem;
+    }
+
+    #vcomments ul li,
+    ol li {
+        display: list-item;
+        line-height: 1.8rem;
+        font-size: 1rem;
+    }
+
+    #vcomments ul li {
+        list-style-type: disc;
+    }
+
+    #vcomments ul ul li {
+        list-style-type: circle;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    #vcomments table, th, td {
+        border: 0;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments h1 {
+        font-size: 1.85rem;
+        font-weight: bold;
+        line-height: 2.2rem;
+    }
+
+    #vcomments h2 {
+        font-size: 1.65rem;
+        font-weight: bold;
+        line-height: 1.9rem;
+    }
+
+    #vcomments h3 {
+        font-size: 1.45rem;
+        font-weight: bold;
+        line-height: 1.7rem;
+    }
+
+    #vcomments h4 {
+        font-size: 1.25rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    #vcomments h5 {
+        font-size: 1.1rem;
+        font-weight: bold;
+        line-height: 1.4rem;
+    }
+
+    #vcomments h6 {
+        font-size: 1rem;
+        line-height: 1.3rem;
+    }
+
+    #vcomments p {
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+
+    #vcomments hr {
+        margin: 12px 0;
+        border: 0;
+        border-top: 1px solid #ccc;
+    }
+
+    #vcomments blockquote {
+        margin: 15px 0;
+        border-left: 5px solid var(--gold);
+        padding: 1rem 0.8rem 0.3rem 0.8rem;
+        color: #666;
+        background-color: var(--wash);
+    }
+
+    #vcomments pre {
+        font-family: monospace, monospace;
+        padding: 1.2em;
+        margin: .5em 0;
+        background: #272822;
+        overflow: auto;
+        border-radius: 0.3em;
+        tab-size: 4;
+    }
+
+    #vcomments code {
+        font-family: monospace, monospace;
+        padding: 1px 3px;
+        font-size: 0.92rem;
+        color: #e96900;
+        background-color: #f8f8f8;
+        border-radius: 2px;
+    }
+
+    #vcomments pre code {
+        font-family: monospace, monospace;
+        padding: 0;
+        color: #e8eaf6;
+        background-color: #272822;
+    }
+
+    #vcomments pre[class*="language-"] {
+        padding: 1.2em;
+        margin: .5em 0;
+    }
+
+    #vcomments code[class*="language-"],
+    pre[class*="language-"] {
+        color: #e8eaf6;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+
+    #vcomments b,
+    strong {
+        font-weight: bold;
+    }
+
+    #vcomments dfn {
+        font-style: italic;
+    }
+
+    #vcomments small {
+        font-size: 85%;
+    }
+
+    #vcomments cite {
+        font-style: normal;
+    }
+
+    #vcomments mark {
+        background-color: #fcf8e3;
+        padding: .2em;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+</style>
+
+<div class="card valine-card" data-aos="fade-up">
+    <div class="comment_headling" style="font-size: 20px; font-weight: 700; position: relative; padding-left: 20px; top: 15px; padding-bottom: 5px;">
+        <i class="fas fa-comments fa-fw" aria-hidden="true"></i>
+        <span>评论</span>
+    </div>
+    <div id="vcomments" class="card-content" style="display: grid">
+        <button type="button" class="btn-flat" id="loadComments">加载评论</button>
+    </div>
+</div>
+
+<script>
+    (() => {
+        const container = document.getElementById('vcomments');
+        const button = document.getElementById('loadComments');
+        let observer;
+        async function loadComments() {
+            if (button.disabled) return;
+            if (observer) observer.disconnect();
+            button.disabled = true;
+            button.textContent = '正在加载评论…';
+            try {
+                if (!window.AV) {
+                    await $.ajax({url: '/libs/valine/av-min.js', dataType: 'script', cache: true});
+                }
+                if (!window.Valine) {
+                    await $.ajax({url: '/libs/valine/Valine.min.js', dataType: 'script', cache: true});
+                }
+                new Valine({"el":"#vcomments","appId":"pDQ5iW74wijtQhA35XBdXuZI-gzGzoHsz","appKey":"5qy6KjfBgC81tIiBFKauC39R","notify":false,"verify":true,"avatar":"hide","pageSize":10,"lang":"zh-cn","placeholder":"说点什么吧！"});
+                button.remove();
+            } catch {
+                button.disabled = false;
+                button.textContent = '重新加载评论';
+            }
+        }
+        button.addEventListener('click', loadComments);
+        if ('IntersectionObserver' in window) {
+            observer = new IntersectionObserver(entries => {
+                if (entries.some(entry => entry.isIntersecting)) loadComments();
+            }, {rootMargin: '300px'});
+            observer.observe(container);
+        }
+    })();
+</script>
+
+    
+
+    
+
+    
+
+    <article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/posts/vlm-in-robotics-edge-ai-infra.html">
+                    <div class="card-image">
+                        
+
+<picture>
+    <source type="image/webp" srcset="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261223003802294-2114394407.webp 480w, https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261223003803371-2101074897.webp 960w" sizes="(max-width: 600px) 100vw, 50vw">
+    <img class="responsive-img" alt="VLM in Robotics：端侧 AI 的工程挑战与职业机会" loading="lazy" decoding="async"
+         width="480" height="270"src="https://img2024.cnblogs.com/blog/2910984/202608/2910984-20260829184709110-720193833.png">
+</picture>
+
+
+                        <span class="card-title">VLM in Robotics：端侧 AI 的工程挑战与职业机会</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-08-29
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" class="post-category">
+                                    人工智能
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E7%AB%AF%E4%BE%A7AI/">
+                        <span class="chip bg-color">端侧AI</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA/">
+                        <span class="chip bg-color">机器人</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%A8%A1%E5%9E%8B%E9%83%A8%E7%BD%B2/">
+                        <span class="chip bg-color">模型部署</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/">
+                        <span class="chip bg-color">推理优化</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/posts/ant-ai-coding-interview-guide.html">
+                    <div class="card-image">
+                        
+
+<picture>
+    <source type="image/webp" srcset="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261223003756312-409812718.webp 480w, https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261223003757301-2053511838.webp 960w" sizes="(max-width: 600px) 100vw, 50vw">
+    <img class="responsive-img" alt="蚂蚁 AI Coding 笔试经验：3道题与通用 AI Harness Prompt" loading="lazy" decoding="async"
+         width="480" height="268"src="https://img2024.cnblogs.com/blog/2910984/202608/2910984-20260820162645301-2002010257.jpg">
+</picture>
+
+
+                        <span class="card-title">蚂蚁 AI Coding 笔试经验：3道题与通用 AI Harness Prompt</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-08-20
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E6%B1%82%E8%81%8C%E7%AC%94%E8%AF%95/" class="post-category">
+                                    求职笔试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/Agent/">
+                        <span class="chip bg-color">Agent</span>
+                    </a>
+                    
+                    <a href="/tags/%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">面试</span>
+                    </a>
+                    
+                    <a href="/tags/AI%E7%AC%94%E8%AF%95/">
+                        <span class="chip bg-color">AI笔试</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeShrink.js"></script>
+
+
+        </div>
+    </div>
+
+    <!-- 右侧 TOC 目录（≥768px 显示） -->
+    <div class="page-layout__toc" id="toc-aside">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <button type="button" class="btn-floating btn-large bg-color" aria-label="切换文章目录" aria-controls="toc-aside">
+        <i class="fas fa-list-ul"></i>
+    </button>
+</div>
+
+
+<link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<!-- TOC 目录脚本. -->
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('.page-layout__main');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+            } else {
+                $tocAside.addClass(expandedClass).show();
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+    
+    <footer class="page-footer journal-footer">
+    
+        <style>
+    .fixed-music-button {
+        position: fixed;
+        left: 0;
+        bottom: 0;
+        z-index: 998;
+    }
+    .aplayer .aplayer-lrc p {
+        
+        display: none;
+        
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 16px !important;
+    }
+
+    .aplayer .aplayer-lrc p.aplayer-lrc-current {
+        
+        display: none;
+        
+        font-size: 15px;
+        color: #a56818;
+    }
+
+    
+    .aplayer.aplayer-fixed.aplayer-narrow .aplayer-body {
+        left: -66px !important;
+    }
+
+    .aplayer.aplayer-fixed.aplayer-narrow .aplayer-body:hover {
+        left: 0px !important;
+    }
+
+    
+</style>
+<div class="">
+    
+    <div class="row">
+        <button id="loadMusic" type="button" class="btn-small fixed-music-button">打开音乐播放器</button>
+        <template id="musicPlayer">
+        <meting-js class="col l8 offset-l2 m10 offset-m1 s12"
+                   server="netease"
+                   type="playlist"
+                   id="503838841"
+                   fixed='true'
+                   autoplay='false'
+                   theme='#a56818'
+                   loop='all'
+                   order='random'
+                   preload='none'
+                   volume='0.7'
+                   list-folded='true'
+        >
+        </meting-js>
+        </template>
+    </div>
+</div>
+
+<script>
+    (() => {
+        const button = document.getElementById('loadMusic');
+        async function openPlayer() {
+            button.disabled = true;
+            button.textContent = '正在加载播放器…';
+            try {
+                if (!document.getElementById('aplayer-style')) {
+                    const link = document.createElement('link');
+                    link.id = 'aplayer-style';
+                    link.rel = 'stylesheet';
+                    link.href = '/libs/aplayer/APlayer.min.css';
+                    document.head.append(link);
+                }
+                if (!window.APlayer) {
+                    await $.ajax({url: '/libs/aplayer/APlayer.min.js', dataType: 'script', cache: true});
+                }
+                if (!customElements.get('meting-js')) {
+                    await $.ajax({url: 'https://cdn.jsdelivr.net/npm/meting@2/dist/Meting.min.js', dataType: 'script', cache: true});
+                }
+                button.replaceWith(document.getElementById('musicPlayer').content.cloneNode(true));
+            } catch {
+                button.disabled = false;
+                button.textContent = '重新加载播放器';
+            }
+        }
+        button.addEventListener('click', openPlayer);
+        
+    })();
+</script>
+
+    
+    <div class="journal-frame journal-footer-inner">
+        <div class="copy-right">
+            &copy;
+            
+                <span id="year">2022-2026</span>
+            
+            <!-- <span id="year">2022</span> -->
+            <a href="/about" target="_blank">Onefly</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/ranxi2001" target="_blank">Matery</a>
+            
+            
+            
+            
+            
+            
+            
+        </div>
+        <div class="social-link ">
+
+
+    <a href="mailto:ranxi169@gmail.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal" data-index="/search.xml">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+<script defer src="/js/search.js?v=55670d935faa"></script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!" aria-label="回到顶部">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <button type="button" id="golden-puppy" hidden aria-label="摸摸小金毛" title="摸摸小金毛"
+        data-preview="/medias/golden-puppy/rest.webp?v=e9037fced215"
+        data-model="/medias/golden-puppy/puppy.model3.json?v=c5623d29a86d"
+        data-rig="/medias/golden-puppy/puppy.moc3?v=f97f4fa2ea22"
+        data-core="/libs/cubism/live2dcubismcore.min.js?v=25ae938cb4fe">
+    <img alt="" width="536" height="430"><canvas aria-hidden="true" hidden></canvas>
+</button>
+<script defer src="/js/golden-puppy.js?v=b987570108b8"></script>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    
+    <script src="/js/matery.js?v=e993271fb6c0"></script>
+    
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    <script src="/libs/others/clicklove.js" async="async"></script>
+    
+    
+
+    
+
+    
+
+	
+    
+
+    
+
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+    <!-- Mermaid chart support -->
+    
+    
+    <script src='https://unpkg.com/mermaid@11.4.1/dist/mermaid.min.js'></script>
+    <script>
+        if (window.mermaid) {
+            mermaid.initialize({"theme":"default","startOnLoad":true});
+        }
+    </script>
+    
+
+    <!-- MathJax support for Hexo-rendered LaTeX formulas -->
+    
+    
+
+</body>
+
+</html>

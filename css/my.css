@@ -1,0 +1,54 @@
+/* Here is your custom css styles. */
+
+/* 文章卡片封面图：不再用黑色渐变遮罩（压灰封面），标题改为纸色半透明底条 + 深色字，
+   在浅色封面与照片封面上都清晰、干净 */
+.card .card-image::after {
+    content: none;
+}
+
+/* 确保 card-image 是定位容器 */
+.card .card-image {
+    position: relative;
+    overflow: hidden;
+}
+
+/* 列表页卡片：标题已移入文字区（模板 .post-card-title），封面保持纯图 */
+.post-card-title {
+    margin: 2px 0 8px;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.post-card-title a {
+    color: #1f2430;
+}
+
+.post-card-title a:hover {
+    color: #d6602f;
+}
+
+/* 标题容器：绝对定位贴底，纸色毛玻璃底条，深色字左对齐 */
+.card .card-image .card-title {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    padding: 8px 14px;
+    margin: 0;
+    text-align: left;
+    background: rgba(250, 247, 240, 0.88);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    border-top: 1px solid rgba(31, 36, 48, 0.08);
+    color: #1f2430;
+    text-shadow: none;
+    font-weight: 500;
+    font-size: 17px;
+    line-height: 1.45;
+    max-height: calc(1.45em * 2 + 16px);
+    overflow: hidden;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}

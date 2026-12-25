@@ -1,0 +1,1769 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+
+<head>
+    <meta name="referrer" content="no-referrer-when-downgrade" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="baidu-site-verification" content="code-PFkiVLKA3Q" />
+    <meta name="msvalidate.01" content="F21521900A0ACFC5D4A1AEB36379B98F" />
+    <meta charset="utf-8">
+    <meta name="keywords" content="FreshBench, 2026高考数学, 大模型评测, Agent评测, 数学推理, LLM Benchmark, 数据污染, 时间戳基准, 开源数据集">
+    <meta name="description" content="2026 高考数学刚公开后，我整理了 FreshBench-GaokaoMath-2026：一个带时间戳、Schema、JSONL 和评测脚本的开源新题基准，用来观察大模型与 Agent 在真实新题上的数学推理能力。">
+    <link rel="canonical" href="https://onefly.top/posts/freshbench-gaokao-math-2026.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="FreshBench：我把 2026 高考数学做成了开源评测基准 | 孤飞的博客">
+    <meta property="og:description" content="2026 高考数学刚公开后，我整理了 FreshBench-GaokaoMath-2026：一个带时间戳、Schema、JSONL 和评测脚本的开源新题基准，用来观察大模型与 Agent 在真实新题上的数学推理能力。">
+    <meta property="og:url" content="https://onefly.top/posts/freshbench-gaokao-math-2026.html">
+    <meta property="og:site_name" content="孤飞的博客">
+    <meta property="og:image" content="https://img2024.cnblogs.com/blog/2910984/202606/2910984-20260619173217790-128537880.jpg">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="FreshBench：我把 2026 高考数学做成了开源评测基准 | 孤飞的博客">
+    <meta name="twitter:description" content="2026 高考数学刚公开后，我整理了 FreshBench-GaokaoMath-2026：一个带时间戳、Schema、JSONL 和评测脚本的开源新题基准，用来观察大模型与 Agent 在真实新题上的数学推理能力。">
+    
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"FreshBench：我把 2026 高考数学做成了开源评测基准","description":"2026 高考数学刚公开后，我整理了 FreshBench-GaokaoMath-2026：一个带时间戳、Schema、JSONL 和评测脚本的开源新题基准，用来观察大模型与 Agent 在真实新题上的数学推理能力。","url":"https://onefly.top/posts/freshbench-gaokao-math-2026.html","mainEntityOfPage":"https://onefly.top/posts/freshbench-gaokao-math-2026.html","datePublished":"2026-06-12T03:25:40.000Z","dateModified":"2026-12-23T18:54:26.723Z","inLanguage":"zh-CN","image":"https://img2024.cnblogs.com/blog/2910984/202606/2910984-20260619173217790-128537880.jpg","author":{"@type":"Person","name":"Onefly","url":"https://onefly.top/about/"},"publisher":{"@type":"Person","name":"Onefly","url":"https://onefly.top/"}}</script>
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>FreshBench：我把 2026 高考数学做成了开源评测基准 | 孤飞的博客</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    
+    <link rel="stylesheet" type="text/css" href="/css/matery.css?v=c3bb9d00b67c">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <link rel="stylesheet" href="/css/journal-theme.css?v=069b453ebc82">
+    
+    
+    <link rel="stylesheet" type="text/css" href="/css/sidebar.css?v=e382c6b9d774">
+    
+
+    
+    <script src="/libs/jquery/jquery.min.js"></script>
+    
+
+<meta name="generator" content="Hexo 6.3.0"><link rel="alternate" href="/atom.xml" title="孤飞的博客" type="application/atom+xml">
+
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+</head>
+
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">孤飞的博客</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    
+    <a href="/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    
+    <a href="/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    
+    <a href="/categories" class="waves-effect waves-light">
+      
+      <i class="fas fa-bookmark" style="zoom: 0.6;"></i>
+      
+      <span>分类</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    
+    <a href="/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    
+    <a href="/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    
+    <a href="https://www.cnblogs.com/ranxi169" class="waves-effect waves-light" target="_blank" rel="noopener noreferrer">
+      
+      <i class="fab fa-blogger" style="zoom: 0.6;"></i>
+      
+      <span>博客园</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    
+    <a href="https://tosky.io/" class="waves-effect waves-light" target="_blank" rel="noopener noreferrer">
+      
+      <i class="fas fa-robot" style="zoom: 0.6;"></i>
+      
+      <span>AI</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    
+    <a href="https://tosky.top/" class="waves-effect waves-light" target="_blank" rel="noopener noreferrer">
+      
+      <i class="fab fa-bitcoin" style="zoom: 0.6;"></i>
+      
+      <span>Web3</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    
+    <a href="/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">孤飞的博客</div>
+        <div class="logo-desc">
+            
+            孤飞（Onefly）的技术博客：专注 AI Agent、Agent Infra、量化交易与 Web3，分享大模型应用、云原生基础设施与加密货币量化风控的实战经验。
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li class="m-nav-item">
+	  
+		
+		<a href="/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-home"></i>
+			
+			首页
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		
+		<a href="/tags" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-tags"></i>
+			
+			标签
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		
+		<a href="/categories" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-bookmark"></i>
+			
+			分类
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		
+		<a href="/archives" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-archive"></i>
+			
+			归档
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		
+		<a href="/about" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-user-circle"></i>
+			
+			关于
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		
+		<a href="https://www.cnblogs.com/ranxi169" class="waves-effect waves-light" target="_blank" rel="noopener noreferrer">
+			
+			    <i class="fa-fw fab fa-blogger"></i>
+			
+			博客园
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		
+		<a href="https://tosky.io/" class="waves-effect waves-light" target="_blank" rel="noopener noreferrer">
+			
+			    <i class="fa-fw fas fa-robot"></i>
+			
+			AI
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		
+		<a href="https://tosky.top/" class="waves-effect waves-light" target="_blank" rel="noopener noreferrer">
+			
+			    <i class="fa-fw fab fa-bitcoin"></i>
+			
+			Web3
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		
+		<a href="/friends" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-address-book"></i>
+			
+			友情链接
+		</a>
+          
+        </li>
+        
+        
+    </ul>
+</div>
+
+
+        </div>
+
+        
+    </nav>
+
+</header>
+
+    
+
+<header class="journal-post-header">
+    <div class="journal-frame journal-post-lead">
+        <div class="journal-post-heading">
+            <a class="journal-signature" href="/">孤飞研究手记</a>
+            <h1>FreshBench：我把 2026 高考数学做成了开源评测基准</h1>
+        </div>
+        
+
+<picture class="post-cover-image">
+    
+    <img src="https://img2024.cnblogs.com/blog/2910984/202606/2910984-20260619173217790-128537880.jpg" alt="" fetchpriority="high">
+</picture>
+
+
+    </div>
+</header>
+
+
+
+
+<main class="post-container content">
+
+    
+    <style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-widget {
+        width: 100%;
+        box-sizing: border-box;
+        padding-left: 20px;
+        background-color: var(--surface);
+        border: 1px solid var(--rule);
+        border-radius: 3px;
+    }
+
+    .toc-widget .toc-title {
+        padding: 35px 0 15px 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        padding-bottom: 30px;
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: var(--link);
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+    }
+
+    #toc-content .is-active-link {
+        color: var(--link);
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+
+    #article-content {
+        width: 100%;
+        box-sizing: border-box;
+    }
+    @media screen and (min-width: 768px) {
+        #article-content {
+            padding: 5px 0px;
+        }
+    }
+    @media screen and (max-width: 767px) {
+        #article-content {
+            padding: 0 3.5vw;
+        }
+    }
+</style>
+
+<div class="page-layout page-layout--post">
+
+    <!-- 左侧广告栏（≥1700px 显示） -->
+    <div class="page-layout__sidebar">
+        <aside class="sidebar">
+    <div class="profile">
+
+        <!-- 头部：头像 + 昵称 + 二维码 -->
+        <div class="profile_avatar">
+            <img class="sidebar-avatar" loading="lazy" decoding="async"
+                 src="https://img2023.cnblogs.com/blog/2910984/202410/2910984-20241010193501717-1045925197.jpg"
+                 alt="头像">
+            <div class="name-block">
+                <h3>孤飞</h3>
+                <span class="tagline">Web3 · AI · 加密研究</span>
+            </div>
+            <div class="qr-wrap">
+                <img class="qr-img" loading="lazy" decoding="async"
+                     src="https://img2024.cnblogs.com/blog/2910984/202604/2910984-20260420175154561-726807901.png"
+                     alt="扫码加群二维码"
+                     title="扫码加入Web3新人交流群">
+                <span class="qr-label">扫码加群</span>
+            </div>
+        </div>
+
+        <!-- 加群 CTA -->
+        <a class="join-group-btn"
+           href="https://vlink.cc/tosky?s=C5vWZIpho7"
+           target="_blank">
+            💬 加入 Web3 新人交流群
+            <span class="badge-hongbao">送¥100红包</span>
+        </a>
+
+        <!-- AI 中转站 CTA -->
+        <a class="ai-relay-btn"
+           href="https://tosky.io/"
+           target="_blank" rel="noopener noreferrer">
+            ⚡ AI 中转站 · Claude/GPT
+            <span class="badge-ai">Codex·Code</span>
+        </a>
+
+        <!-- 比特币教程 CTA -->
+        <a class="btc-guide-btn"
+           href="https://onefly.top/posts/okx-bitcoin-trading-guide.html"
+           target="_blank">
+            🪙 比特币购买入门教程
+            <span class="badge-btc">新手必看</span>
+        </a>
+
+        <!-- Onefly Shop 闪卡 CTA -->
+        <a class="gpt-shop-btn"
+           href="https://shop.tosky.io/"
+           target="_blank"
+           rel="noopener noreferrer">
+            <span class="gpt-shop-icon">✦</span>
+            <span>速刷 GPT 账号购买</span>
+            <span class="badge-shop">Onefly Shop</span>
+        </a>
+
+        <hr class="sidebar-divider">
+
+        <!-- 快捷链接 -->
+        <ul class="sidebar-links">
+            <li>
+                <a href="https://tosky.top/okx" target="_blank">
+                    <span class="link-icon">🇨🇳</span>
+                    <span class="link-text">OKX 注册 · 国内 IP</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.okx.com/zh-hans/join/45175356" target="_blank">
+                    <span class="link-icon">🌐</span>
+                    <span class="link-text">OKX 注册 · 国外 IP</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://hy.huoyuan.xyz/a/b/c///" target="_blank">
+                    <span class="link-icon">🎬</span>
+                    <span class="link-text">视频会员 · 自媒体涨粉</span>
+                </a>
+            </li>
+        </ul>
+
+    </div>
+</aside>
+
+    </div>
+
+    <!-- 正文 -->
+    <div class="page-layout__main">
+        <div id="article-content">
+            <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/Agent/">
+                                <span class="chip bg-color">Agent</span>
+                            </a>
+                        
+                            <a href="/tags/%E8%AF%84%E6%B5%8B/">
+                                <span class="chip bg-color">评测</span>
+                            </a>
+                        
+                            <a href="/tags/%E9%AB%98%E8%80%83%E6%95%B0%E5%AD%A6/">
+                                <span class="chip bg-color">高考数学</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/AI%E5%B7%A5%E5%85%B7/" class="post-category">
+                                AI工具
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-06-12
+                </div>
+                
+
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    2k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    7 分
+                </div>
+                
+
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+        <!-- 是否加载使用自带的 prismjs. -->
+        <link rel="stylesheet" href="/libs/prism/prism.css">
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p><img src="https://img2024.cnblogs.com/blog/2910984/202606/2910984-20260619173217790-128537880.jpg" style="zoom:33%;" alt="FreshBench 2026 高考数学开源评测基准封面图"></p>
+<h1 id="FreshBench：我把-2026-高考数学做成了开源评测基准"><a href="#FreshBench：我把-2026-高考数学做成了开源评测基准" class="headerlink" title="FreshBench：我把 2026 高考数学做成了开源评测基准"></a>FreshBench：我把 2026 高考数学做成了开源评测基准</h1><p>这两天我找了一圈，发现一个挺有意思的空白：<strong>2026 高考数学试卷已经有很多讨论，但几乎没人把它整理成可复用、可校验、可跑评测的数据集。</strong></p>
+<p>所以我顺手做了一个开源项目：</p>
+<p><a href="https://github.com/ranxi2001/freshbench">FreshBench: A Time-Stamped Benchmark for Newly Released Tasks</a></p>
+<p>首个数据集是：<strong>FreshBench-GaokaoMath-2026</strong>。</p>
+<p>它不是单纯把题目复制进 Markdown，而是把“刚发布的新题”整理成一个适合大模型和 Agent 评测的基准：有原始 Markdown，有结构化 JSONL，有 JSON Schema，有校验脚本，也有简单的预测评估脚本。</p>
+<h2 id="为什么要做这个？"><a href="#为什么要做这个？" class="headerlink" title="为什么要做这个？"></a>为什么要做这个？</h2><p>现在做大模型数学评测，最大的问题之一不是“题够不够难”，而是：</p>
+<p><strong>这些题模型到底有没有提前见过？</strong></p>
+<p>很多经典 Benchmark 已经在互联网上存在多年。模型训练语料、指令微调数据、网页缓存、代码仓库、题库站点，都可能把题目和答案混进去。最后你看到的高分，可能既有推理能力，也有记忆能力，还可能有数据污染。</p>
+<p>高考数学这种刚公开、发布时间明确、社会关注度高的题目，正好适合做一类“新题评测”：</p>
+<ul>
+<li>发布时间相对清楚；</li>
+<li>题目有标准答案和解题过程；</li>
+<li>难度覆盖基础题、综合题、证明题；</li>
+<li>模型如果能稳定解出，至少更接近真实推理；</li>
+<li>如果不同时间窗口测出来差异明显，也能观察模型对新题的吸收速度。</li>
+</ul>
+<p>这就是 FreshBench 想做的事：<strong>把“新近发布、来源可追溯、整理时间明确”的任务，变成可持续更新的评测基准。</strong></p>
+<h2 id="FreshBench-GaokaoMath-2026-现在有什么？"><a href="#FreshBench-GaokaoMath-2026-现在有什么？" class="headerlink" title="FreshBench-GaokaoMath-2026 现在有什么？"></a>FreshBench-GaokaoMath-2026 现在有什么？</h2><p>当前项目里已经整理了一个初始版本：</p>
+<ul>
+<li><strong>19 道 2026 高考数学题目</strong>；</li>
+<li><strong>19 份对应答案 / 解答记录</strong>；</li>
+<li>题型覆盖单选、多选、填空、解答、计算、证明；</li>
+<li>每道题保留题号、题型、答案、来源、采集时间、核验状态和标签；</li>
+<li>数据集状态明确标记为 <code>draft_unverified</code>，不伪装成最终权威版；</li>
+<li>提供 JSON Schema 校验，避免字段混乱和 ID 冲突；</li>
+<li>提供预测文件格式和简易评估脚本，方便模型跑分。</li>
+</ul>
+<p>题型分布大致如下：</p>
+<ul>
+<li>单选题：8 道</li>
+<li>多选题：3 道</li>
+<li>填空题：3 道</li>
+<li>解答题：1 道</li>
+<li>计算题：2 道</li>
+<li>证明题：2 道</li>
+</ul>
+<p>项目结构是这样的：</p>
+<pre class="line-numbers language-text" data-language="text"><code class="language-text">freshbench/
+  data/gaokao_math_2026/
+    metadata.json
+    problems.jsonl
+    solutions.jsonl
+    assets/
+  raw-data/
+    2026-gaokao-math.md
+    2026-gaokao-math-questions.md
+  schemas/
+    problem.schema.json
+    solution.schema.json
+  scripts/
+    validate_dataset.py
+    evaluate_predictions.py
+  examples/
+    sample_predictions.jsonl
+  DATASET_CARD.md
+  CITATION.cff<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>我比较在意的一点是：<strong>它不是“发一份题目”，而是“发一个基准项目”。</strong></p>
+<p>题面只是第一步，更重要的是后面的格式约束、版本记录、来源核验、预测提交和评估流程。</p>
+<h2 id="数据格式：让模型评测可以真正跑起来"><a href="#数据格式：让模型评测可以真正跑起来" class="headerlink" title="数据格式：让模型评测可以真正跑起来"></a>数据格式：让模型评测可以真正跑起来</h2><p>每道题会被整理成一条 JSONL 记录。核心字段包括：</p>
+<ul>
+<li><code>id</code>：稳定题目 ID；</li>
+<li><code>dataset</code>：数据集名称；</li>
+<li><code>exam</code> / <code>year</code> / <code>subject</code>：考试元信息；</li>
+<li><code>question_number</code>：题号；</li>
+<li><code>question_type</code>：题型；</li>
+<li><code>question</code>：题面；</li>
+<li><code>options</code>：选项；</li>
+<li><code>answer</code>：标准答案；</li>
+<li><code>source</code>：来源信息；</li>
+<li><code>collected_at</code>：采集时间；</li>
+<li><code>verification_status</code>：核验状态；</li>
+<li><code>tags</code>：标签。</li>
+</ul>
+<p>模型预测文件也很简单，每行一条：</p>
+<pre class="line-numbers language-json" data-language="json"><code class="language-json"><span class="token punctuation">{</span><span class="token property">"id"</span><span class="token operator">:</span><span class="token string">"fb-gm2026-national-unified-001"</span><span class="token punctuation">,</span><span class="token property">"answer"</span><span class="token operator">:</span><span class="token string">"A"</span><span class="token punctuation">,</span><span class="token property">"reasoning"</span><span class="token operator">:</span><span class="token string">"可选的模型推理过程。"</span><span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>然后可以用项目里的脚本做基础评估：</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">git</span> clone https://github.com/ranxi2001/freshbench.git
+<span class="token builtin class-name">cd</span> freshbench
+python <span class="token parameter variable">-m</span> pip <span class="token function">install</span> <span class="token parameter variable">-e</span> <span class="token builtin class-name">.</span>
+python scripts/validate_dataset.py data/gaokao_math_2026
+python scripts/evaluate_predictions.py <span class="token punctuation">\</span>
+  <span class="token parameter variable">--problems</span> data/gaokao_math_2026/problems.jsonl <span class="token punctuation">\</span>
+  <span class="token parameter variable">--predictions</span> examples/sample_predictions.jsonl<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>如果安装了 <code>jsonschema</code>，校验脚本会执行完整 JSON Schema 校验；没安装时，也会检查 JSONL 解析、必填字段、重复 ID 和解答引用关系。</p>
+<p>这听起来不复杂，但对一个 Benchmark 来说很关键：<strong>格式稳定，别人才能复现实验；字段明确，后续才能持续追加数据。</strong></p>
+<h2 id="我希望它解决的不是“刷分”，而是“新题能力观测”"><a href="#我希望它解决的不是“刷分”，而是“新题能力观测”" class="headerlink" title="我希望它解决的不是“刷分”，而是“新题能力观测”"></a>我希望它解决的不是“刷分”，而是“新题能力观测”</h2><p>FreshBench 的定位不是再造一个很大的数学题库。</p>
+<p>我更想把它做成一个“时间戳基准”：每一批题都有明确发布时间、整理时间、来源核验状态和版本记录。这样它能服务几个具体问题：</p>
+<pre class="mermaid">flowchart TD
+    A[新近公开题目] --&gt; B[人工整理与结构化]
+    B --&gt; C[记录来源和采集时间]
+    C --&gt; D[Schema 校验]
+    D --&gt; E[模型 / Agent 作答]
+    E --&gt; F[答案评估与错误分析]
+    F --&gt; G[观察真实新题推理能力]</pre>
+
+<p>比如：</p>
+<ol>
+<li><strong>同一个模型，在题目刚发布后表现如何？</strong></li>
+<li><strong>过几天、几周后再测，分数是否明显提高？</strong></li>
+<li><strong>联网 Agent 和纯 LLM 的差距在哪里？</strong></li>
+<li><strong>模型是能完整推理，还是只会猜选择题？</strong></li>
+<li><strong>不同模型在证明题、计算题、填空题上的错误模式有什么差异？</strong></li>
+</ol>
+<p>这些问题，比单纯比较总分更有意思。</p>
+<p>尤其是 Agent 评测。高考数学题不只是答案匹配，还涉及读题、图形理解、公式推导、工具使用、长链路计算和自我校验。它天然适合观察 Agent 在真实任务里的失败点。</p>
+<h2 id="但我也不想把它包装得太满"><a href="#但我也不想把它包装得太满" class="headerlink" title="但我也不想把它包装得太满"></a>但我也不想把它包装得太满</h2><p>当前版本仍然是初始草稿，项目里已经明确写了：<code>draft_unverified</code>。</p>
+<p>这意味着：</p>
+<ul>
+<li>题面和答案还需要逐题核对；</li>
+<li>公开来源 URL 还需要补充；</li>
+<li>部分图形题需要更细致地管理图片资源；</li>
+<li>不同公开来源之间可能存在排版、答案记法或勘误差异；</li>
+<li>原始考试材料的版权和再分发边界需要尊重。</li>
+</ul>
+<p>我不想把一个还在核验中的数据集说成“权威版本”。这对评测没有好处，对开源协作也没有好处。</p>
+<p>所以 FreshBench 里每条题目都有 <code>verification_status</code>，当前统一标记为 <code>needs_public_source_verification</code>。这不是缺点，而是我希望项目保持透明的地方：<strong>可信评测首先要承认数据还需要被核验。</strong></p>
+<h2 id="欢迎一起把它补完整"><a href="#欢迎一起把它补完整" class="headerlink" title="欢迎一起把它补完整"></a>欢迎一起把它补完整</h2><p>如果你也关心大模型数学推理、Agent 评测、数据污染、时间戳 Benchmark，欢迎来一起完善：</p>
+<p><a href="https://github.com/ranxi2001/freshbench">https://github.com/ranxi2001/freshbench</a></p>
+<p>目前最需要的贡献包括：</p>
+<ul>
+<li>补充可公开访问、可核验的题目来源；</li>
+<li>校对题面、公式、选项和答案；</li>
+<li>修正解析过程里的瑕疵；</li>
+<li>补充几何图、函数图、统计图等资源文件；</li>
+<li>跑不同模型的预测结果；</li>
+<li>提交更好的评估脚本，比如支持数值答案、LaTeX 等价、步骤评分；</li>
+<li>扩展更多“刚发布”的任务数据集。</li>
+</ul>
+<p>我理想中的 FreshBench，不是一个一次性项目，而是一套可以持续增长的新题评测框架：</p>
+<pre class="mermaid">graph LR
+    A[高考数学] --&gt; F[FreshBench]
+    B[竞赛题] --&gt; F
+    C[新论文任务] --&gt; F
+    D[真实工具任务] --&gt; F
+    E[多模态新题] --&gt; F
+    F --&gt; G[时间戳评测]
+    F --&gt; H[Agent 能力分析]
+    F --&gt; I[数据污染研究]</pre>
+
+<p>2026 高考数学只是第一步。</p>
+<h2 id="结语"><a href="#结语" class="headerlink" title="结语"></a>结语</h2><p>大模型评测不缺榜单，但缺少足够干净、足够新、足够可追溯的任务。</p>
+<p>FreshBench 想做的事情很朴素：<strong>把新发布的真实题目整理好，把时间戳和来源记录清楚，把格式做成别人能复现的样子。</strong></p>
+<p>如果这个项目对你有用，欢迎 Star、提 Issue、交 PR，或者直接拿去测你关心的模型。</p>
+<p>项目地址：</p>
+<p><a href="https://github.com/ranxi2001/freshbench">https://github.com/ranxi2001/freshbench</a></p>
+<p>也欢迎把你的模型结果发出来。我们一起看看，2026 年的新高考数学题，今天的大模型到底会不会做。</p>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">Onefly</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://onefly.top/posts/freshbench-gaokao-math-2026.html">https://onefly.top/posts/freshbench-gaokao-math-2026.html</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">Onefly</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/Agent/">
+                                    <span class="chip bg-color">Agent</span>
+                                </a>
+                            
+                                <a href="/tags/%E8%AF%84%E6%B5%8B/">
+                                    <span class="chip bg-color">评测</span>
+                                </a>
+                            
+                                <a href="/tags/%E9%AB%98%E8%80%83%E6%95%B0%E5%AD%A6/">
+                                    <span class="chip bg-color">高考数学</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+                <style>
+    #reward {
+        margin: 40px 0;
+        text-align: center;
+    }
+
+    #reward .reward-link {
+        font-size: 1.4rem;
+        line-height: 38px;
+    }
+
+    #reward .btn-floating:hover {
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    #rewardModal {
+        width: 320px;
+        height: 350px;
+    }
+
+    #rewardModal .reward-title {
+        margin: 15px auto;
+        padding-bottom: 5px;
+    }
+
+    #rewardModal .modal-content {
+        padding: 10px;
+    }
+
+    #rewardModal .close {
+        position: absolute;
+        right: 15px;
+        top: 15px;
+        color: rgba(0, 0, 0, 0.5);
+        font-size: 1.3rem;
+        line-height: 20px;
+        cursor: pointer;
+    }
+
+    #rewardModal .close:hover {
+        color: var(--link);
+        transform: scale(1.3);
+        -moz-transform:scale(1.3);
+        -webkit-transform:scale(1.3);
+        -o-transform:scale(1.3);
+    }
+
+    #rewardModal .reward-tabs {
+        margin: 0 auto;
+        width: 210px;
+    }
+
+    .reward-tabs .tabs {
+        height: 38px;
+        margin: 10px auto;
+        padding-left: 0;
+    }
+
+    .reward-content ul {
+        padding-left: 0 !important;
+    }
+
+    .reward-tabs .tabs .tab {
+        height: 38px;
+        line-height: 38px;
+    }
+
+    .reward-tabs .tab a {
+        color: #fff;
+        background-color: #ccc;
+    }
+
+    .reward-tabs .tab a:hover {
+        background-color: #ccc;
+        color: #fff;
+    }
+
+    .reward-tabs .wechat-tab .active {
+        color: #fff !important;
+        background-color: var(--link) !important;
+    }
+
+    .reward-tabs .alipay-tab .active {
+        color: #fff !important;
+        background-color: var(--link) !important;
+    }
+
+    .reward-tabs .reward-img {
+        width: 210px;
+        height: 210px;
+    }
+</style>
+
+<div id="reward">
+    <a href="#rewardModal" class="reward-link modal-trigger btn-floating btn-medium waves-effect waves-light">赏</a>
+
+    <!-- Modal Structure -->
+    <div id="rewardModal" class="modal">
+        <div class="modal-content">
+            <a class="close modal-close"><i class="fas fa-times"></i></a>
+            <h4 class="reward-title">你的赏识是我前进的动力</h4>
+            <div class="reward-content">
+                <div class="reward-tabs">
+                    <ul class="tabs row">
+                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#alipay">支付宝</a></li>
+                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#wechat">微 信</a></li>
+                    </ul>
+                    <div id="alipay">
+                        <img src="/medias/reward/alipay.png" class="reward-img" loading="lazy" alt="支付宝打赏二维码">
+                    </div>
+                    <div id="wechat">
+                        <img src="/medias/reward/wechat.jpg" class="reward-img" loading="lazy" alt="微信打赏二维码">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $('.tabs').tabs();
+    });
+</script>
+
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+        <style>
+    .valine-card {
+        margin: 1.5rem auto;
+    }
+
+    .valine-card .card-content {
+        padding: 20px 20px 5px 20px;
+    }
+
+    #vcomments textarea {
+        box-sizing: border-box;
+        background: url("/medias/comment_bg.png") 100% 100% no-repeat;
+    }
+
+    #vcomments p {
+        margin: 2px 2px 10px;
+        font-size: 1.05rem;
+        line-height: 1.78rem;
+    }
+
+    #vcomments blockquote p {
+        text-indent: 0.2rem;
+    }
+
+    #vcomments a {
+        padding: 0 2px;
+        color: var(--link);
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    #vcomments img {
+        max-width: 100%;
+        height: auto;
+        cursor: pointer;
+    }
+
+    #vcomments ol li {
+        list-style-type: decimal;
+    }
+
+    #vcomments ol,
+    ul {
+        display: block;
+        padding-left: 2em;
+        word-spacing: 0.05rem;
+    }
+
+    #vcomments ul li,
+    ol li {
+        display: list-item;
+        line-height: 1.8rem;
+        font-size: 1rem;
+    }
+
+    #vcomments ul li {
+        list-style-type: disc;
+    }
+
+    #vcomments ul ul li {
+        list-style-type: circle;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    #vcomments table, th, td {
+        border: 0;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments h1 {
+        font-size: 1.85rem;
+        font-weight: bold;
+        line-height: 2.2rem;
+    }
+
+    #vcomments h2 {
+        font-size: 1.65rem;
+        font-weight: bold;
+        line-height: 1.9rem;
+    }
+
+    #vcomments h3 {
+        font-size: 1.45rem;
+        font-weight: bold;
+        line-height: 1.7rem;
+    }
+
+    #vcomments h4 {
+        font-size: 1.25rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    #vcomments h5 {
+        font-size: 1.1rem;
+        font-weight: bold;
+        line-height: 1.4rem;
+    }
+
+    #vcomments h6 {
+        font-size: 1rem;
+        line-height: 1.3rem;
+    }
+
+    #vcomments p {
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+
+    #vcomments hr {
+        margin: 12px 0;
+        border: 0;
+        border-top: 1px solid #ccc;
+    }
+
+    #vcomments blockquote {
+        margin: 15px 0;
+        border-left: 5px solid var(--gold);
+        padding: 1rem 0.8rem 0.3rem 0.8rem;
+        color: #666;
+        background-color: var(--wash);
+    }
+
+    #vcomments pre {
+        font-family: monospace, monospace;
+        padding: 1.2em;
+        margin: .5em 0;
+        background: #272822;
+        overflow: auto;
+        border-radius: 0.3em;
+        tab-size: 4;
+    }
+
+    #vcomments code {
+        font-family: monospace, monospace;
+        padding: 1px 3px;
+        font-size: 0.92rem;
+        color: #e96900;
+        background-color: #f8f8f8;
+        border-radius: 2px;
+    }
+
+    #vcomments pre code {
+        font-family: monospace, monospace;
+        padding: 0;
+        color: #e8eaf6;
+        background-color: #272822;
+    }
+
+    #vcomments pre[class*="language-"] {
+        padding: 1.2em;
+        margin: .5em 0;
+    }
+
+    #vcomments code[class*="language-"],
+    pre[class*="language-"] {
+        color: #e8eaf6;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+
+    #vcomments b,
+    strong {
+        font-weight: bold;
+    }
+
+    #vcomments dfn {
+        font-style: italic;
+    }
+
+    #vcomments small {
+        font-size: 85%;
+    }
+
+    #vcomments cite {
+        font-style: normal;
+    }
+
+    #vcomments mark {
+        background-color: #fcf8e3;
+        padding: .2em;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+</style>
+
+<div class="card valine-card" data-aos="fade-up">
+    <div class="comment_headling" style="font-size: 20px; font-weight: 700; position: relative; padding-left: 20px; top: 15px; padding-bottom: 5px;">
+        <i class="fas fa-comments fa-fw" aria-hidden="true"></i>
+        <span>评论</span>
+    </div>
+    <div id="vcomments" class="card-content" style="display: grid">
+        <button type="button" class="btn-flat" id="loadComments">加载评论</button>
+    </div>
+</div>
+
+<script>
+    (() => {
+        const container = document.getElementById('vcomments');
+        const button = document.getElementById('loadComments');
+        let observer;
+        async function loadComments() {
+            if (button.disabled) return;
+            if (observer) observer.disconnect();
+            button.disabled = true;
+            button.textContent = '正在加载评论…';
+            try {
+                if (!window.AV) {
+                    await $.ajax({url: '/libs/valine/av-min.js', dataType: 'script', cache: true});
+                }
+                if (!window.Valine) {
+                    await $.ajax({url: '/libs/valine/Valine.min.js', dataType: 'script', cache: true});
+                }
+                new Valine({"el":"#vcomments","appId":"pDQ5iW74wijtQhA35XBdXuZI-gzGzoHsz","appKey":"5qy6KjfBgC81tIiBFKauC39R","notify":false,"verify":true,"avatar":"hide","pageSize":10,"lang":"zh-cn","placeholder":"说点什么吧！"});
+                button.remove();
+            } catch {
+                button.disabled = false;
+                button.textContent = '重新加载评论';
+            }
+        }
+        button.addEventListener('click', loadComments);
+        if ('IntersectionObserver' in window) {
+            observer = new IntersectionObserver(entries => {
+                if (entries.some(entry => entry.isIntersecting)) loadComments();
+            }, {rootMargin: '300px'});
+            observer.observe(container);
+        }
+    })();
+</script>
+
+    
+
+    
+
+    
+
+    <article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/posts/agent-harness-engineering-architecture.html">
+                    <div class="card-image">
+                        
+
+<picture>
+    
+    <img class="responsive-img" alt="Agent Harness：从 Demo 到工程系统的 10 层架构" loading="lazy" decoding="async"
+         src="https://img2024.cnblogs.com/blog/2910984/202606/2910984-20260613135557666-283571046.jpg">
+</picture>
+
+
+                        <span class="card-title">Agent Harness：从 Demo 到工程系统的 10 层架构</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-06-13
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/AI%E5%B7%A5%E5%85%B7/" class="post-category">
+                                    AI工具
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/Agent/">
+                        <span class="chip bg-color">Agent</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%9E%B6%E6%9E%84/">
+                        <span class="chip bg-color">架构</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%B7%A5%E7%A8%8B/">
+                        <span class="chip bg-color">工程</span>
+                    </a>
+                    
+                    <a href="/tags/LLM/">
+                        <span class="chip bg-color">LLM</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/posts/factor-half-life-quant-strategy-decay.html">
+                    <div class="card-image">
+                        
+
+<picture>
+    
+    <img class="responsive-img" alt="因子的半衰期：量化策略真正的慢性失效" loading="lazy" decoding="async"
+         src="https://img2024.cnblogs.com/blog/2910984/202606/2910984-20260609022018372-1855847483.jpg">
+</picture>
+
+
+                        <span class="card-title">因子的半衰期：量化策略真正的慢性失效</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-06-09
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E9%87%8F%E5%8C%96%E4%BA%A4%E6%98%93/" class="post-category">
+                                    量化交易
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E9%A3%8E%E6%8E%A7/">
+                        <span class="chip bg-color">风控</span>
+                    </a>
+                    
+                    <a href="/tags/%E9%87%8F%E5%8C%96/">
+                        <span class="chip bg-color">量化</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%9B%A0%E5%AD%90/">
+                        <span class="chip bg-color">因子</span>
+                    </a>
+                    
+                    <a href="/tags/%E7%AD%96%E7%95%A5/">
+                        <span class="chip bg-color">策略</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeShrink.js"></script>
+
+
+        </div>
+    </div>
+
+    <!-- 右侧 TOC 目录（≥768px 显示） -->
+    <div class="page-layout__toc" id="toc-aside">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <button type="button" class="btn-floating btn-large bg-color" aria-label="切换文章目录" aria-controls="toc-aside">
+        <i class="fas fa-list-ul"></i>
+    </button>
+</div>
+
+
+<link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<!-- TOC 目录脚本. -->
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('.page-layout__main');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+            } else {
+                $tocAside.addClass(expandedClass).show();
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+    
+    <footer class="page-footer journal-footer">
+    
+        <style>
+    .fixed-music-button {
+        position: fixed;
+        left: 0;
+        bottom: 0;
+        z-index: 998;
+    }
+    .aplayer .aplayer-lrc p {
+        
+        display: none;
+        
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 16px !important;
+    }
+
+    .aplayer .aplayer-lrc p.aplayer-lrc-current {
+        
+        display: none;
+        
+        font-size: 15px;
+        color: #a56818;
+    }
+
+    
+    .aplayer.aplayer-fixed.aplayer-narrow .aplayer-body {
+        left: -66px !important;
+    }
+
+    .aplayer.aplayer-fixed.aplayer-narrow .aplayer-body:hover {
+        left: 0px !important;
+    }
+
+    
+</style>
+<div class="">
+    
+    <div class="row">
+        <button id="loadMusic" type="button" class="btn-small fixed-music-button">打开音乐播放器</button>
+        <template id="musicPlayer">
+        <meting-js class="col l8 offset-l2 m10 offset-m1 s12"
+                   server="netease"
+                   type="playlist"
+                   id="503838841"
+                   fixed='true'
+                   autoplay='false'
+                   theme='#a56818'
+                   loop='all'
+                   order='random'
+                   preload='none'
+                   volume='0.7'
+                   list-folded='true'
+        >
+        </meting-js>
+        </template>
+    </div>
+</div>
+
+<script>
+    (() => {
+        const button = document.getElementById('loadMusic');
+        async function openPlayer() {
+            button.disabled = true;
+            button.textContent = '正在加载播放器…';
+            try {
+                if (!document.getElementById('aplayer-style')) {
+                    const link = document.createElement('link');
+                    link.id = 'aplayer-style';
+                    link.rel = 'stylesheet';
+                    link.href = '/libs/aplayer/APlayer.min.css';
+                    document.head.append(link);
+                }
+                if (!window.APlayer) {
+                    await $.ajax({url: '/libs/aplayer/APlayer.min.js', dataType: 'script', cache: true});
+                }
+                if (!customElements.get('meting-js')) {
+                    await $.ajax({url: 'https://cdn.jsdelivr.net/npm/meting@2/dist/Meting.min.js', dataType: 'script', cache: true});
+                }
+                button.replaceWith(document.getElementById('musicPlayer').content.cloneNode(true));
+            } catch {
+                button.disabled = false;
+                button.textContent = '重新加载播放器';
+            }
+        }
+        button.addEventListener('click', openPlayer);
+        
+    })();
+</script>
+
+    
+    <div class="journal-frame journal-footer-inner">
+        <div class="copy-right">
+            &copy;
+            
+                <span id="year">2022-2026</span>
+            
+            <!-- <span id="year">2022</span> -->
+            <a href="/about" target="_blank">Onefly</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/ranxi2001" target="_blank">Matery</a>
+            
+            
+            
+            
+            
+            
+            
+        </div>
+        <div class="social-link ">
+
+
+    <a href="mailto:ranxi169@gmail.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal" data-index="/search.xml">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+<script defer src="/js/search.js?v=55670d935faa"></script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!" aria-label="回到顶部">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <button type="button" id="golden-puppy" hidden aria-label="摸摸小金毛" title="摸摸小金毛"
+        data-preview="/medias/golden-puppy/rest.webp?v=e9037fced215"
+        data-model="/medias/golden-puppy/puppy.model3.json?v=c5623d29a86d"
+        data-rig="/medias/golden-puppy/puppy.moc3?v=f97f4fa2ea22"
+        data-core="/libs/cubism/live2dcubismcore.min.js?v=25ae938cb4fe">
+    <img alt="" width="536" height="430"><canvas aria-hidden="true" hidden></canvas>
+</button>
+<script defer src="/js/golden-puppy.js?v=b987570108b8"></script>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    
+    <script src="/js/matery.js?v=e993271fb6c0"></script>
+    
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    <script src="/libs/others/clicklove.js" async="async"></script>
+    
+    
+
+    
+
+    
+
+	
+    
+
+    
+
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+    <!-- Mermaid chart support -->
+    
+    
+    <script src='https://unpkg.com/mermaid@11.4.1/dist/mermaid.min.js'></script>
+    <script>
+        if (window.mermaid) {
+            mermaid.initialize({"theme":"default","startOnLoad":true});
+        }
+    </script>
+    
+
+    <!-- MathJax support for Hexo-rendered LaTeX formulas -->
+    
+    
+
+</body>
+
+</html>

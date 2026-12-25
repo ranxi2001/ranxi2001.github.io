@@ -1,0 +1,182 @@
+/* Shared surfaces and typography for the journal. */
+:root {
+    --paper: #f5f2e9;
+    --surface: #fcfaf4;
+    --ink: #242720;
+    --muted: #5c6056;
+    --rule: #c8c6b9;
+    --gold: #a56818;
+    --link: #825315;
+    --wash: #eee8db;
+    --serif: 'STIX Two Text', 'Songti SC', 'Noto Serif CJK SC', SimSun, serif;
+}
+body { background: var(--paper); color: var(--ink); }
+#headNav, #headNav.nav-transparent {
+    background: var(--paper) !important;
+    border-bottom: 1px solid var(--rule);
+    box-shadow: none;
+}
+#navContainer { width: min(90%, 1200px); max-width: none; margin-inline: auto; }
+#headNav .brand-logo a, #headNav .nav-menu > li > a,
+#headNav .sidenav-trigger { color: var(--ink); }
+#headNav .brand-logo .logo-img { display: none; }
+#headNav .brand-logo .logo-span { font: 700 22px/1.3 'Songti SC', SimSun, serif; }
+#headNav .nav-menu > li > a { padding-inline: clamp(6px, .7vw, 13px); }
+#headNav .nav-menu > li > a:hover { background: #e9e5d8; }
+#headNav .nav-menu > li.hide-on-med-and-down > a > i { display: none; }
+
+
+.journal-frame { width: min(90%, 1200px); margin-inline: auto; }
+.journal-section, .journal-post-header { padding: clamp(24px, 4vw, 56px) 0; }
+.journal-section .journal-frame, .journal-post-lead { border-bottom: 1px solid var(--rule); padding-bottom: clamp(22px, 3vw, 40px); }
+.journal-signature { display: inline-flex; align-items: center; gap: 10px; color: var(--link); font-size: 13px; font-weight: 600; }
+.journal-signature::before { content: ''; width: 30px; height: 2px; background: var(--gold); }
+.journal-section h1, .journal-post-heading h1 { color: var(--ink); font: 700 clamp(30px, 4.3vw, 62px)/1.2 var(--serif); margin: 16px 0 0; overflow-wrap: anywhere; }
+.journal-post-lead { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: center; gap: clamp(22px, 5vw, 70px); }
+.journal-post-header .post-cover-image, .journal-post-header .post-cover-image img { position: static; display: block; width: 100%; height: auto; }
+.journal-post-header .post-cover-image img { aspect-ratio: 16/9; object-fit: cover; border-radius: 2px; }
+.journal-error { min-height: 60vh; }
+.journal-error a, #artDetail .post-cate a, #artDetail .reprint a { color: var(--link); }
+.content :is(.chip-container, .archive-calendar, .friends-container, .about-container), #artDetail { margin-top: 0; }
+#aboutme .profile .avatar-img { transform: none; }
+#aboutme .profile .author { margin-top: 12px; }
+
+/* Controls use ink for actions and amber for focus or selection. */
+.bg-color, .btn, .btn-small, .btn-floating, .top-scroll .btn-floating, #aboutme .social-link a { background: var(--ink); color: var(--paper); }
+.btn:hover, .btn-small:hover, .btn-floating:hover, #backTop a:hover { background: var(--link); }
+.text-color { color: var(--link) !important; }
+:where(a, button, input, textarea):focus-visible, #articleContent a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+#mobile-nav { background: var(--surface); }
+#mobile-nav .mobile-head { background: var(--ink); color: var(--paper); }
+#mobile-nav .mobile-menu-list a, #mobile-nav .mobile-menu-list a i { color: var(--ink) !important; }
+#mobile-nav .social-link a { color: var(--link); }
+.modal { background: var(--surface); border-radius: 3px; }
+#searchModal { max-width: 720px; min-height: min(400px, 60vh); }
+#searchModal #searchInput:focus { border-bottom-color: var(--gold); box-shadow: 0 1px 0 var(--gold); }
+.search-result-list .search-result-title, #articleContent a, .post-statis .statis .count a, article a:hover { color: var(--link); }
+.search-result-list .search-keyword { background: var(--wash); color: var(--link); }
+
+/* Cards, tags and archives */
+.content .card, #artDetail .card { background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; box-shadow: none !important; }
+.card .tag-title, .content .card .title { color: var(--ink); font-family: var(--serif); }
+article .card .card-image img { border-radius: 0; object-fit: cover; }
+.content .card .card-image .card-title { text-align: left; padding: 10px 15px; font-family: var(--serif); }
+.article-tag .chip.bg-color, #artDetail .article-tag .chip, .chip-container .chip-default, .other-skills .chip { color: var(--ink); background: var(--wash); border: 1px solid var(--rule); box-shadow: none; }
+.chip-container .chip { margin: 4px; border-radius: 4px; }
+.chip-container .chip:hover, .chip-container .chip-active, .other-skills .chip:hover { background: var(--ink) !important; color: var(--paper) !important; border-color: var(--ink); }
+#artDetail .tag_share .article-tag .chip:hover, .article-tag a:hover .chip.bg-color { background: var(--link); color: white; }
+#cd-timeline::before { width: 2px; background: var(--rule); }
+#cd-timeline .year { background: var(--ink); }
+#cd-timeline .month { background: var(--link); }
+#cd-timeline .day { background: var(--wash); color: var(--ink); }
+#tag-wordcloud span a { color: var(--link); }
+#tag-wordcloud span:nth-child(3n) a { color: var(--ink); }
+.my-skills .skillbar-title { background: var(--link); }
+#aboutme .social-link a { border-color: var(--ink); box-shadow: none; }
+
+/* Article text, metadata and the reading rail */
+#articleContent { color: var(--ink); max-width: 82ch; margin-inline: auto; }
+#articleContent :is(h1, h2, h3, h4, h5, h6) { font-family: var(--serif); color: var(--ink); line-height: 1.4; margin-inline: 0; }
+#articleContent h2 { border-top: 1px solid var(--rule); padding-top: .65em; }
+#articleContent p, #articleContent li { line-height: 1.85; }
+#articleContent a { text-underline-offset: 3px; }
+#articleContent blockquote { border-left: 3px solid var(--gold); background: var(--wash); color: var(--ink); }
+#articleContent :not(pre) > code { color: var(--link); background: var(--wash); }
+#articleContent table th { background: var(--wash); color: var(--ink); }
+#articleContent table :is(th,td) { border-color: var(--rule); }
+#articleContent table tr:nth-child(even) { background: #f5f2ea; }
+#artDetail .post-info, #artDetail .post-info .post-date, #artDetail .post-info .post-category { color: var(--muted); }
+#artDetail .reprint { background: var(--wash); border: 0; border-left: 2px solid var(--gold); }
+#toc-aside .toc-title { font-family: var(--serif); color: var(--ink); }
+#toc-content a.is-active-link::before { background: var(--gold); }
+#floating-toc-btn .btn-floating, #backTop .btn-floating { border-radius: 4px; box-shadow: none; }
+
+/* Resource pages */
+.friends-container .friend-card { padding: 18px; }
+.friend-all { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 15px; }
+.friend-all::after { display: none; }
+.friend-all .col.friend-div { float: none; width: auto; min-width: 0; margin: 0; padding: 0; }
+.friend-all .friend-card { height: 100%; margin: 0; }
+.frind-ship .title { display: flex; align-items: center; gap: 12px; }
+.frind-ship img { width: 52px; height: 52px; object-fit: cover; border-radius: 50%; }
+.frind-ship h3 { margin: 0; font: 700 22px/1.3 var(--serif); }
+.frind-ship p { margin: 6px 0; color: var(--muted); }
+.friend-button { border-top: 1px solid var(--rule); margin-top: 14px; padding-top: 9px; }
+.friend-link { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Colophon, fixed music launcher and reading progress */
+.page-footer.journal-footer { color: var(--muted); background: var(--paper); margin-top: 30px; padding: 0; }
+.journal-footer .row { margin-bottom: 0; }
+.journal-footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0 60px; border-top: 1px solid var(--rule); }
+.journal-footer .copy-right { color: var(--muted); font-size: 14px; }
+.journal-footer a, .journal-footer .white-color { color: var(--ink); }
+.journal-footer a:hover { color: var(--link); }
+.journal-footer .social-link { display: flex; flex-wrap: wrap; align-items: center; }
+.journal-footer .social-link a { padding: 6px 10px; }
+#loadMusic.fixed-music-button { left: 10px; bottom: 10px; background: var(--surface); border: 1px solid var(--rule); color: var(--ink); box-shadow: none; }
+#loadMusic.fixed-music-button:hover { border-color: var(--gold); }
+.progress-bar { height: 2px; background: var(--gold); pointer-events: none; }
+
+#golden-puppy {
+    position: fixed; z-index: 200; left: 8px; bottom: 52px;
+    width: clamp(100px, 9vw, 142px); aspect-ratio: 536 / 430;
+    background: transparent; padding: 0; border: 0; cursor: pointer; touch-action: manipulation;
+}
+#golden-puppy img, #golden-puppy canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#golden-puppy[hidden], #golden-puppy [hidden] { display: none; }
+
+@media (max-width: 640px) {
+    .journal-post-lead { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .journal-post-header .post-cover-image img { aspect-ratio: 2.5; }
+    .journal-footer-inner { flex-direction: column; align-items: flex-start; gap: 5px; }
+    .journal-footer .social-link a:first-child { padding-left: 0; }
+}
+
+/* === 2026-12-25 卡片网格对齐与标题修正（覆盖 my.css 之后的主题样式） === */
+.articles .article-row {
+    display: flex;
+    flex-wrap: wrap;
+}
+.articles .article {
+    display: flex;
+    float: none;
+}
+.articles .article .card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+.articles .card .card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+}
+.articles .card .publish-info {
+    margin-top: auto;
+}
+.articles .post-card-title {
+    font-size: 19px;
+    line-height: 1.5;
+    min-height: 3em;
+    max-height: 3em;
+    overflow: hidden;
+    margin: 2px 0 8px;
+}
+.articles .post-card-title a {
+    color: #1f2430 !important;
+    font-weight: 600;
+    text-decoration: none;
+}
+.articles .post-card-title a:hover {
+    color: #d6602f !important;
+}
+.articles .summary.block-with-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    max-height: none;
+}
+.articles .summary.block-with-text::after {
+    content: none;
+}

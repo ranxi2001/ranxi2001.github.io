@@ -1,0 +1,505 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>孤飞的博客</title>
+  
+  <subtitle>Onefly&#39;s Blog</subtitle>
+  <link href="https://onefly.top/atom.xml" rel="self"/>
+  
+  <link href="https://onefly.top/"/>
+  <updated>2026-12-25T13:19:01.247Z</updated>
+  <id>https://onefly.top/</id>
+  
+  <author>
+    <name>Onefly</name>
+    
+  </author>
+  
+  <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>再也不用找 Adobe 破解版了：Rust 开源全家桶 Craft 系列盘点</title>
+    <link href="https://onefly.top/posts/rust-craft-suite-adobe.html"/>
+    <id>https://onefly.top/posts/rust-craft-suite-adobe.html</id>
+    <published>2026-12-25T12:40:00.000Z</published>
+    <updated>2026-12-25T13:19:01.247Z</updated>
+    
+    
+    <summary type="html">搜「Photoshop 破解版」「Acrobat 破解版」的人，真正想要的是免费、能用、来路干净的工具。storytold 团队用纯 Rust 从零重写了一整条 Adobe 对位产品线：PhotoCraft、PdfCraft、FilmCraft……本文逐个盘点成色：哪些今天就能换，哪些还得再等等。</summary>
+    
+    
+    
+    <category term="开源工具" scheme="https://onefly.top/categories/%E5%BC%80%E6%BA%90%E5%B7%A5%E5%85%B7/"/>
+    
+    
+    <category term="开源软件" scheme="https://onefly.top/tags/%E5%BC%80%E6%BA%90%E8%BD%AF%E4%BB%B6/"/>
+    
+    <category term="Adobe替代" scheme="https://onefly.top/tags/Adobe%E6%9B%BF%E4%BB%A3/"/>
+    
+    <category term="免费工具" scheme="https://onefly.top/tags/%E5%85%8D%E8%B4%B9%E5%B7%A5%E5%85%B7/"/>
+    
+    <category term="Rust" scheme="https://onefly.top/tags/Rust/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>AI 编程账单复盘：钱都花在哪了</title>
+    <link href="https://onefly.top/posts/ai-coding-bill-review.html"/>
+    <id>https://onefly.top/posts/ai-coding-bill-review.html</id>
+    <published>2026-12-24T15:18:00.000Z</published>
+    <updated>2026-12-25T13:19:01.236Z</updated>
+    
+    
+    <summary type="html">一个重度 AI 编程用户的月度账单复盘：按工具和任务类型拆开成本结构，讲清模型分级、Prompt 缓存与订阅和按量的临界点，附一份可直接照着做的月度复盘模板。</summary>
+    
+    
+    
+    <category term="AI编程" scheme="https://onefly.top/categories/AI%E7%BC%96%E7%A8%8B/"/>
+    
+    
+    <category term="账单复盘" scheme="https://onefly.top/tags/%E8%B4%A6%E5%8D%95%E5%A4%8D%E7%9B%98/"/>
+    
+    <category term="模型分级" scheme="https://onefly.top/tags/%E6%A8%A1%E5%9E%8B%E5%88%86%E7%BA%A7/"/>
+    
+    <category term="缓存" scheme="https://onefly.top/tags/%E7%BC%93%E5%AD%98/"/>
+    
+    <category term="成本" scheme="https://onefly.top/tags/%E6%88%90%E6%9C%AC/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>让 Claude Code 跑 DeepSeek：我开源了 claude-deepseek</title>
+    <link href="https://onefly.top/posts/claude-deepseek-launch.html"/>
+    <id>https://onefly.top/posts/claude-deepseek-launch.html</id>
+    <published>2026-12-24T15:16:00.000Z</published>
+    <updated>2026-12-25T13:19:01.227Z</updated>
+    
+    
+    <summary type="html">Claude Code 的壳，DeepSeek 的芯：claude-deepseek 用隔离配置目录加显式 --settings，一条命令让 Claude Code 接入 DeepSeek 官方接口或任意兼容网关，绕开 settings.json 静默覆盖环境变量这个坑。</summary>
+    
+    
+    
+    <category term="AI工程" scheme="https://onefly.top/categories/AI%E5%B7%A5%E7%A8%8B/"/>
+    
+    
+    <category term="开源工具" scheme="https://onefly.top/tags/%E5%BC%80%E6%BA%90%E5%B7%A5%E5%85%B7/"/>
+    
+    <category term="成本优化" scheme="https://onefly.top/tags/%E6%88%90%E6%9C%AC%E4%BC%98%E5%8C%96/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>Codex vs Claude Code：双持一个月的分工实录</title>
+    <link href="https://onefly.top/posts/codex-vs-claude-code-month.html"/>
+    <id>https://onefly.top/posts/codex-vs-claude-code-month.html</id>
+    <published>2026-12-24T15:14:00.000Z</published>
+    <updated>2026-12-25T13:19:01.238Z</updated>
+    
+    
+    <summary type="html">同时订阅 Codex 与 Claude Code 一个月后的真实分工记录：从产品形态、推理风格、长任务工作流、代码库理解、成本与生态逐项对比，给出我的双持分工表和选择决策树。结论不是二选一，而是按任务类型分工。</summary>
+    
+    
+    
+    <category term="AI工程" scheme="https://onefly.top/categories/AI%E5%B7%A5%E7%A8%8B/"/>
+    
+    
+    <category term="AI编程" scheme="https://onefly.top/tags/AI%E7%BC%96%E7%A8%8B/"/>
+    
+    <category term="Agent" scheme="https://onefly.top/tags/Agent/"/>
+    
+    <category term="Claude Code" scheme="https://onefly.top/tags/Claude-Code/"/>
+    
+    <category term="Codex" scheme="https://onefly.top/tags/Codex/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>华为面试通关路线图：手撕、真题与基础的备考顺序</title>
+    <link href="https://onefly.top/posts/huawei-interview-roadmap.html"/>
+    <id>https://onefly.top/posts/huawei-interview-roadmap.html</id>
+    <published>2026-12-24T15:12:00.000Z</published>
+    <updated>2026-12-25T13:19:01.244Z</updated>
+    
+    
+    <summary type="html">华为面试的失分点往往不在难度，而在顺序：基础没补齐就刷难题、手撕没限时练过、机考环境没提前适应。这篇文章把备考拆成基础补齐、手撕专项、真题模拟三个阶段，给出时间配比、过关标准和按岗位拆分的差异化建议。</summary>
+    
+    
+    
+    <category term="求职面试" scheme="https://onefly.top/categories/%E6%B1%82%E8%81%8C%E9%9D%A2%E8%AF%95/"/>
+    
+    
+    <category term="求职面试" scheme="https://onefly.top/tags/%E6%B1%82%E8%81%8C%E9%9D%A2%E8%AF%95/"/>
+    
+    <category term="手撕代码" scheme="https://onefly.top/tags/%E6%89%8B%E6%92%95%E4%BB%A3%E7%A0%81/"/>
+    
+    <category term="华为" scheme="https://onefly.top/tags/%E5%8D%8E%E4%B8%BA/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>LLM 掺水检测：我开源了 llm-watercheck</title>
+    <link href="https://onefly.top/posts/llm-watercheck-launch.html"/>
+    <id>https://onefly.top/posts/llm-watercheck-launch.html</id>
+    <published>2026-12-24T15:10:00.000Z</published>
+    <updated>2026-12-25T13:19:01.234Z</updated>
+    
+    
+    <summary type="html">用 reasoning token 密度筛查 API 中转渠道的隐形降智：答案全对也藏不住推理中位数贴地板的降档签名。附开源工具 llm-watercheck 的方法设计、匿名实测对照与适用边界。</summary>
+    
+    
+    
+    <category term="AI工程" scheme="https://onefly.top/categories/AI%E5%B7%A5%E7%A8%8B/"/>
+    
+    
+    <category term="开源工具" scheme="https://onefly.top/tags/%E5%BC%80%E6%BA%90%E5%B7%A5%E5%85%B7/"/>
+    
+    <category term="推理模型" scheme="https://onefly.top/tags/%E6%8E%A8%E7%90%86%E6%A8%A1%E5%9E%8B/"/>
+    
+    <category term="掺水检测" scheme="https://onefly.top/tags/%E6%8E%BA%E6%B0%B4%E6%A3%80%E6%B5%8B/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>用 Saily 美国号码注册 WhatsApp 的实测记录</title>
+    <link href="https://onefly.top/posts/saily-us-number-whatsapp-registration.html"/>
+    <id>https://onefly.top/posts/saily-us-number-whatsapp-registration.html</id>
+    <published>2026-12-22T17:12:00.000Z</published>
+    <updated>2026-12-25T13:19:01.222Z</updated>
+    
+    
+    <summary type="html">用 Saily 美国号码在国行 iPhone 上成功注册 WhatsApp 的一次实测。附购买与激活截图，核对首年价格、次年续费、中国证件要求和境外 eSIM 的安装条件。</summary>
+    
+    
+    
+    <category term="技术教程" scheme="https://onefly.top/categories/%E6%8A%80%E6%9C%AF%E6%95%99%E7%A8%8B/"/>
+    
+    
+    <category term="Saily" scheme="https://onefly.top/tags/Saily/"/>
+    
+    <category term="eSIM" scheme="https://onefly.top/tags/eSIM/"/>
+    
+    <category term="美国号码" scheme="https://onefly.top/tags/%E7%BE%8E%E5%9B%BD%E5%8F%B7%E7%A0%81/"/>
+    
+    <category term="WhatsApp" scheme="https://onefly.top/tags/WhatsApp/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>推理 Infra：从计算特征推导系统架构</title>
+    <link href="https://onefly.top/posts/llm-inference-infra-system-design.html"/>
+    <id>https://onefly.top/posts/llm-inference-infra-system-design.html</id>
+    <published>2026-09-15T07:45:03.000Z</published>
+    <updated>2026-12-25T13:19:01.202Z</updated>
+    
+    
+    <summary type="html">从自回归推理的计算与访存特征出发，推导推理引擎、Kubernetes 资源调度和流量网关的职责，分析 KV 缓存与 PD 分离的跨层取舍，并给出面向 Go 与云原生工程的最小实验路径。</summary>
+    
+    
+    
+    <category term="AI工程" scheme="https://onefly.top/categories/AI%E5%B7%A5%E7%A8%8B/"/>
+    
+    
+    <category term="云原生" scheme="https://onefly.top/tags/%E4%BA%91%E5%8E%9F%E7%94%9F/"/>
+    
+    <category term="推理引擎" scheme="https://onefly.top/tags/%E6%8E%A8%E7%90%86%E5%BC%95%E6%93%8E/"/>
+    
+    <category term="KV缓存" scheme="https://onefly.top/tags/KV%E7%BC%93%E5%AD%98/"/>
+    
+    <category term="调度" scheme="https://onefly.top/tags/%E8%B0%83%E5%BA%A6/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>Agent 走向生产：从任务完成到证据闭环</title>
+    <link href="https://onefly.top/posts/agent-production-evidence-loop.html"/>
+    <id>https://onefly.top/posts/agent-production-evidence-loop.html</id>
+    <published>2026-09-15T07:45:01.000Z</published>
+    <updated>2026-12-25T13:19:01.181Z</updated>
+    
+    
+    <summary type="html">以风险事件抽取为例，分析 Agent 从任务完成走向生产可信的工程路径，覆盖业务语义、上下文隔离、错误恢复、幂等提交，以及 Test、Trace、Eval 与持续评估组成的证据闭环。</summary>
+    
+    
+    
+    <category term="AI工程" scheme="https://onefly.top/categories/AI%E5%B7%A5%E7%A8%8B/"/>
+    
+    
+    <category term="Agent" scheme="https://onefly.top/tags/Agent/"/>
+    
+    <category term="错误控制" scheme="https://onefly.top/tags/%E9%94%99%E8%AF%AF%E6%8E%A7%E5%88%B6/"/>
+    
+    <category term="可观测" scheme="https://onefly.top/tags/%E5%8F%AF%E8%A7%82%E6%B5%8B/"/>
+    
+    <category term="评估集" scheme="https://onefly.top/tags/%E8%AF%84%E4%BC%B0%E9%9B%86/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>LoopRec：戴耳机也能录下面试的 Mac 音频复盘工具</title>
+    <link href="https://onefly.top/posts/looprec-mac-interview-audio-recorder.html"/>
+    <id>https://onefly.top/posts/looprec-mac-interview-audio-recorder.html</id>
+    <published>2026-09-08T04:36:00.000Z</published>
+    <updated>2026-12-25T13:19:01.187Z</updated>
+    
+    
+    <summary type="html">LoopRec 是一款原生 macOS 15+ 音频录制工具，可同时录制 Mac 系统声音与麦克风。戴耳机参加面试或线上会议时，将双方声音保存为本地 M4A，方便复盘与导入飞书妙记；免费版每次 40 分钟，现已全球上架 Mac App Store。</summary>
+    
+    
+    
+    <category term="Mac应用" scheme="https://onefly.top/categories/Mac%E5%BA%94%E7%94%A8/"/>
+    
+    
+    <category term="Mac应用" scheme="https://onefly.top/tags/Mac%E5%BA%94%E7%94%A8/"/>
+    
+    <category term="音频工具" scheme="https://onefly.top/tags/%E9%9F%B3%E9%A2%91%E5%B7%A5%E5%85%B7/"/>
+    
+    <category term="面试复盘" scheme="https://onefly.top/tags/%E9%9D%A2%E8%AF%95%E5%A4%8D%E7%9B%98/"/>
+    
+    <category term="macOS" scheme="https://onefly.top/tags/macOS/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>上下文工程：Agent 长程任务的缓存、压缩与回放</title>
+    <link href="https://onefly.top/posts/agent-context-engineering-cache-compaction.html"/>
+    <id>https://onefly.top/posts/agent-context-engineering-cache-compaction.html</id>
+    <published>2026-09-08T01:00:00.000Z</published>
+    <updated>2026-12-25T13:19:01.194Z</updated>
+    
+    
+    <summary type="html">上下文是 Agent 与大模型之间的核心桥梁。本文从 KV Cache 命中率出发，整理上下文装配、压缩、长程任务稳定性、事件日志与回放机制的工程方法。</summary>
+    
+    
+    
+    <category term="Agent工程" scheme="https://onefly.top/categories/Agent%E5%B7%A5%E7%A8%8B/"/>
+    
+    
+    <category term="Agent工程" scheme="https://onefly.top/tags/Agent%E5%B7%A5%E7%A8%8B/"/>
+    
+    <category term="Harness" scheme="https://onefly.top/tags/Harness/"/>
+    
+    <category term="上下文" scheme="https://onefly.top/tags/%E4%B8%8A%E4%B8%8B%E6%96%87/"/>
+    
+    <category term="KV Cache" scheme="https://onefly.top/tags/KV-Cache/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>端侧 AI Infra：VLM 推理优化与软硬件协同</title>
+    <link href="https://onefly.top/posts/edge-ai-infra-vlm-inference-optimization.html"/>
+    <id>https://onefly.top/posts/edge-ai-infra-vlm-inference-optimization.html</id>
+    <published>2026-09-08T01:00:00.000Z</published>
+    <updated>2026-12-25T13:19:01.209Z</updated>
+    
+    
+    <summary type="html">从机器人与自动驾驶的实时约束出发，拆解 VLM 端侧推理时延，系统梳理视觉 Token 裁剪、跨帧 KV Cache 复用、量化、异构切分、流水线并行与端云协同。</summary>
+    
+    
+    
+    <category term="AI Infra" scheme="https://onefly.top/categories/AI-Infra/"/>
+    
+    
+    <category term="AI Infra" scheme="https://onefly.top/tags/AI-Infra/"/>
+    
+    <category term="端侧推理" scheme="https://onefly.top/tags/%E7%AB%AF%E4%BE%A7%E6%8E%A8%E7%90%86/"/>
+    
+    <category term="模型量化" scheme="https://onefly.top/tags/%E6%A8%A1%E5%9E%8B%E9%87%8F%E5%8C%96/"/>
+    
+    <category term="VLM" scheme="https://onefly.top/tags/VLM/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>VLM in Robotics：端侧 AI 的工程挑战与职业机会</title>
+    <link href="https://onefly.top/posts/vlm-in-robotics-edge-ai-infra.html"/>
+    <id>https://onefly.top/posts/vlm-in-robotics-edge-ai-infra.html</id>
+    <published>2026-08-29T10:30:00.000Z</published>
+    <updated>2026-12-23T18:54:26.728Z</updated>
+    
+    
+    <summary type="html">以机器人 VLM/VLA 为例，拆解端侧 AI 从模型选择、量化、图优化到 Runtime 集成的完整链路，并给出项目路线与职业选择框架。</summary>
+    
+    
+    
+    <category term="人工智能" scheme="https://onefly.top/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/"/>
+    
+    
+    <category term="端侧AI" scheme="https://onefly.top/tags/%E7%AB%AF%E4%BE%A7AI/"/>
+    
+    <category term="机器人" scheme="https://onefly.top/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA/"/>
+    
+    <category term="模型部署" scheme="https://onefly.top/tags/%E6%A8%A1%E5%9E%8B%E9%83%A8%E7%BD%B2/"/>
+    
+    <category term="推理优化" scheme="https://onefly.top/tags/%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>Agent自进化：从DeepSeek Harness看可回滚的脚手架工程</title>
+    <link href="https://onefly.top/posts/agent-self-evolution-deepseek-harness.html"/>
+    <id>https://onefly.top/posts/agent-self-evolution-deepseek-harness.html</id>
+    <published>2026-08-20T12:00:00.000Z</published>
+    <updated>2026-12-23T18:54:26.727Z</updated>
+    
+    
+    <summary type="html">从 DeepSeek Harness 的设计思路出发，梳理 Agent 自进化的任务集、轨迹分析、插件化脚手架、上下文追加和安全回滚机制，并给出可落地的工程闭环。</summary>
+    
+    
+    
+    <category term="Agent工程" scheme="https://onefly.top/categories/Agent%E5%B7%A5%E7%A8%8B/"/>
+    
+    
+    <category term="Agent工程" scheme="https://onefly.top/tags/Agent%E5%B7%A5%E7%A8%8B/"/>
+    
+    <category term="Harness" scheme="https://onefly.top/tags/Harness/"/>
+    
+    <category term="上下文" scheme="https://onefly.top/tags/%E4%B8%8A%E4%B8%8B%E6%96%87/"/>
+    
+    <category term="AI工程" scheme="https://onefly.top/tags/AI%E5%B7%A5%E7%A8%8B/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>蚂蚁 AI Coding 笔试经验：3道题与通用 AI Harness Prompt</title>
+    <link href="https://onefly.top/posts/ant-ai-coding-interview-guide.html"/>
+    <id>https://onefly.top/posts/ant-ai-coding-interview-guide.html</id>
+    <published>2026-08-20T07:25:00.000Z</published>
+    <updated>2026-12-23T18:54:26.728Z</updated>
+    
+    
+    <summary type="html">结合公开复盘与题面截图，整理蚂蚁 AI Coding 笔试的流程、3 类高频工程题、解题策略，以及候选人可直接改写使用的通用 AI Harness Prompt。</summary>
+    
+    
+    
+    <category term="求职笔试" scheme="https://onefly.top/categories/%E6%B1%82%E8%81%8C%E7%AC%94%E8%AF%95/"/>
+    
+    
+    <category term="Agent" scheme="https://onefly.top/tags/Agent/"/>
+    
+    <category term="面试" scheme="https://onefly.top/tags/%E9%9D%A2%E8%AF%95/"/>
+    
+    <category term="AI笔试" scheme="https://onefly.top/tags/AI%E7%AC%94%E8%AF%95/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>AI Infra入门与职业发展：从推理优化到系统能力</title>
+    <link href="https://onefly.top/posts/ai-infra-career-roadmap-2026.html"/>
+    <id>https://onefly.top/posts/ai-infra-career-roadmap-2026.html</id>
+    <published>2026-08-15T10:00:00.000Z</published>
+    <updated>2026-12-23T18:54:26.727Z</updated>
+    
+    
+    <summary type="html">从 AI Infra 的技术价值、训练与推理方向，到无集群资源下的实践方法和校招项目表达，梳理 AI Infra 初学者的切入路径与长期成长框架。</summary>
+    
+    
+    
+    <category term="AI Infra" scheme="https://onefly.top/categories/AI-Infra/"/>
+    
+    
+    <category term="云原生" scheme="https://onefly.top/tags/%E4%BA%91%E5%8E%9F%E7%94%9F/"/>
+    
+    <category term="AI Infra" scheme="https://onefly.top/tags/AI-Infra/"/>
+    
+    <category term="求职" scheme="https://onefly.top/tags/%E6%B1%82%E8%81%8C/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>GMGN 30%返佣注册指南：邀请码、计算规则与领取说明</title>
+    <link href="https://onefly.top/posts/gmgn-referral-code-fee-rebate-guide.html"/>
+    <id>https://onefly.top/posts/gmgn-referral-code-fee-rebate-guide.html</id>
+    <published>2026-08-13T07:18:00.000Z</published>
+    <updated>2026-12-23T18:54:26.727Z</updated>
+    
+    
+    <summary type="html">GMGN 邀请码和30%手续费返佣如何使用？本文说明 GMGN.BEST 的推荐关系绑定、返佣计算、查询领取与钱包安全，并附英文注册指引。</summary>
+    
+    
+    
+    <category term="Web3" scheme="https://onefly.top/categories/Web3/"/>
+    
+    
+    <category term="Web3" scheme="https://onefly.top/tags/Web3/"/>
+    
+    <category term="手续费返佣" scheme="https://onefly.top/tags/%E6%89%8B%E7%BB%AD%E8%B4%B9%E8%BF%94%E4%BD%A3/"/>
+    
+    <category term="GMGN" scheme="https://onefly.top/tags/GMGN/"/>
+    
+    <category term="链上交易" scheme="https://onefly.top/tags/%E9%93%BE%E4%B8%8A%E4%BA%A4%E6%98%93/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>Agent 到底是不是正在膨胀的泡沫？</title>
+    <link href="https://onefly.top/posts/agent-bubble-production-engineering.html"/>
+    <id>https://onefly.top/posts/agent-bubble-production-engineering.html</id>
+    <published>2026-08-09T13:36:28.000Z</published>
+    <updated>2026-12-23T18:54:26.727Z</updated>
+    
+    
+    <summary type="html">Agent 的热度是否已经超过真实价值？本文从生产落地条件、工程鸿沟、岗位重组和模型能力演进出发，区分演示效果、生产系统与商业回报。</summary>
+    
+    
+    
+    <category term="人工智能" scheme="https://onefly.top/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/"/>
+    
+    
+    <category term="Agent工程" scheme="https://onefly.top/tags/Agent%E5%B7%A5%E7%A8%8B/"/>
+    
+    <category term="AI Infra" scheme="https://onefly.top/tags/AI-Infra/"/>
+    
+    <category term="智能体" scheme="https://onefly.top/tags/%E6%99%BA%E8%83%BD%E4%BD%93/"/>
+    
+    <category term="职业发展" scheme="https://onefly.top/tags/%E8%81%8C%E4%B8%9A%E5%8F%91%E5%B1%95/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>AI把代码变便宜之后，独立开发者真正要学什么</title>
+    <link href="https://onefly.top/posts/ai-era-independent-developer-product-engineering.html"/>
+    <id>https://onefly.top/posts/ai-era-independent-developer-product-engineering.html</id>
+    <published>2026-08-08T19:48:48.000Z</published>
+    <updated>2026-12-23T18:54:26.727Z</updated>
+    
+    
+    <summary type="html">从 Mole 由开源 CLI 延伸为 Mac 付费软件的经历出发，讨论 AI 时代独立开发真正稀缺的能力：问题选择、产品取舍、持续发布、用户信任与数据分析。</summary>
+    
+    
+    
+    <category term="AI工程" scheme="https://onefly.top/categories/AI%E5%B7%A5%E7%A8%8B/"/>
+    
+    
+    <category term="AI工程" scheme="https://onefly.top/tags/AI%E5%B7%A5%E7%A8%8B/"/>
+    
+    <category term="独立开发" scheme="https://onefly.top/tags/%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91/"/>
+    
+    <category term="产品方法" scheme="https://onefly.top/tags/%E4%BA%A7%E5%93%81%E6%96%B9%E6%B3%95/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>克制：AI时代最稀缺的工程能力</title>
+    <link href="https://onefly.top/posts/restraint-in-ai-agent-engineering.html"/>
+    <id>https://onefly.top/posts/restraint-in-ai-agent-engineering.html</id>
+    <published>2026-07-29T14:22:01.000Z</published>
+    <updated>2026-12-23T18:54:26.727Z</updated>
+    
+    
+    <summary type="html">从梁文锋谈组织聚焦，到多 Agent 系统的上下文治理：AI 时代真正稀缺的能力，不是做得更多，而是知道什么不做、什么不进入主线程。</summary>
+    
+    
+    
+    <category term="AI工程" scheme="https://onefly.top/categories/AI%E5%B7%A5%E7%A8%8B/"/>
+    
+    
+    <category term="方法论" scheme="https://onefly.top/tags/%E6%96%B9%E6%B3%95%E8%AE%BA/"/>
+    
+    <category term="Agent" scheme="https://onefly.top/tags/Agent/"/>
+    
+    <category term="上下文" scheme="https://onefly.top/tags/%E4%B8%8A%E4%B8%8B%E6%96%87/"/>
+    
+    <category term="AI工程" scheme="https://onefly.top/tags/AI%E5%B7%A5%E7%A8%8B/"/>
+    
+  </entry>
+  
+</feed>

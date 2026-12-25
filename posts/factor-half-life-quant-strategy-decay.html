@@ -1,0 +1,1854 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+
+<head>
+    <meta name="referrer" content="no-referrer-when-downgrade" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="baidu-site-verification" content="code-PFkiVLKA3Q" />
+    <meta name="msvalidate.01" content="F21521900A0ACFC5D4A1AEB36379B98F" />
+    <meta charset="utf-8">
+    <meta name="keywords" content="因子半衰期,量化交易,因子投资,IC衰减,因子失效,因子库管理,量化策略">
+    <meta name="description" content="因子不是永动机，它会被套利、被市场结构改变，也会因为过拟合而失效。本文系统拆解因子半衰期的成因、测量方法和因子库的新陈代谢机制。">
+    <link rel="canonical" href="https://onefly.top/posts/factor-half-life-quant-strategy-decay.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="因子的半衰期：量化策略真正的慢性失效 | 孤飞的博客">
+    <meta property="og:description" content="因子不是永动机，它会被套利、被市场结构改变，也会因为过拟合而失效。本文系统拆解因子半衰期的成因、测量方法和因子库的新陈代谢机制。">
+    <meta property="og:url" content="https://onefly.top/posts/factor-half-life-quant-strategy-decay.html">
+    <meta property="og:site_name" content="孤飞的博客">
+    <meta property="og:image" content="https://img2024.cnblogs.com/blog/2910984/202606/2910984-20260609022018372-1855847483.jpg">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="因子的半衰期：量化策略真正的慢性失效 | 孤飞的博客">
+    <meta name="twitter:description" content="因子不是永动机，它会被套利、被市场结构改变，也会因为过拟合而失效。本文系统拆解因子半衰期的成因、测量方法和因子库的新陈代谢机制。">
+    
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"因子的半衰期：量化策略真正的慢性失效","description":"因子不是永动机，它会被套利、被市场结构改变，也会因为过拟合而失效。本文系统拆解因子半衰期的成因、测量方法和因子库的新陈代谢机制。","url":"https://onefly.top/posts/factor-half-life-quant-strategy-decay.html","mainEntityOfPage":"https://onefly.top/posts/factor-half-life-quant-strategy-decay.html","datePublished":"2026-06-08T18:18:21.000Z","dateModified":"2026-12-23T18:54:26.725Z","inLanguage":"zh-CN","image":"https://img2024.cnblogs.com/blog/2910984/202606/2910984-20260609022018372-1855847483.jpg","author":{"@type":"Person","name":"Onefly","url":"https://onefly.top/about/"},"publisher":{"@type":"Person","name":"Onefly","url":"https://onefly.top/"}}</script>
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>因子的半衰期：量化策略真正的慢性失效 | 孤飞的博客</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    
+    <link rel="stylesheet" type="text/css" href="/css/matery.css?v=c3bb9d00b67c">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <link rel="stylesheet" href="/css/journal-theme.css?v=069b453ebc82">
+    
+    
+    <link rel="stylesheet" type="text/css" href="/css/sidebar.css?v=e382c6b9d774">
+    
+
+    
+    <script src="/libs/jquery/jquery.min.js"></script>
+    
+
+<meta name="generator" content="Hexo 6.3.0"><link rel="alternate" href="/atom.xml" title="孤飞的博客" type="application/atom+xml">
+
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+</head>
+
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">孤飞的博客</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    
+    <a href="/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    
+    <a href="/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    
+    <a href="/categories" class="waves-effect waves-light">
+      
+      <i class="fas fa-bookmark" style="zoom: 0.6;"></i>
+      
+      <span>分类</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    
+    <a href="/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    
+    <a href="/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    
+    <a href="https://www.cnblogs.com/ranxi169" class="waves-effect waves-light" target="_blank" rel="noopener noreferrer">
+      
+      <i class="fab fa-blogger" style="zoom: 0.6;"></i>
+      
+      <span>博客园</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    
+    <a href="https://tosky.io/" class="waves-effect waves-light" target="_blank" rel="noopener noreferrer">
+      
+      <i class="fas fa-robot" style="zoom: 0.6;"></i>
+      
+      <span>AI</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    
+    <a href="https://tosky.top/" class="waves-effect waves-light" target="_blank" rel="noopener noreferrer">
+      
+      <i class="fab fa-bitcoin" style="zoom: 0.6;"></i>
+      
+      <span>Web3</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    
+    <a href="/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">孤飞的博客</div>
+        <div class="logo-desc">
+            
+            孤飞（Onefly）的技术博客：专注 AI Agent、Agent Infra、量化交易与 Web3，分享大模型应用、云原生基础设施与加密货币量化风控的实战经验。
+            
+        </div>
+    </div>
+
+    
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li class="m-nav-item">
+	  
+		
+		<a href="/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-home"></i>
+			
+			首页
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		
+		<a href="/tags" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-tags"></i>
+			
+			标签
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		
+		<a href="/categories" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-bookmark"></i>
+			
+			分类
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		
+		<a href="/archives" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-archive"></i>
+			
+			归档
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		
+		<a href="/about" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-user-circle"></i>
+			
+			关于
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		
+		<a href="https://www.cnblogs.com/ranxi169" class="waves-effect waves-light" target="_blank" rel="noopener noreferrer">
+			
+			    <i class="fa-fw fab fa-blogger"></i>
+			
+			博客园
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		
+		<a href="https://tosky.io/" class="waves-effect waves-light" target="_blank" rel="noopener noreferrer">
+			
+			    <i class="fa-fw fas fa-robot"></i>
+			
+			AI
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		
+		<a href="https://tosky.top/" class="waves-effect waves-light" target="_blank" rel="noopener noreferrer">
+			
+			    <i class="fa-fw fab fa-bitcoin"></i>
+			
+			Web3
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		
+		<a href="/friends" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-address-book"></i>
+			
+			友情链接
+		</a>
+          
+        </li>
+        
+        
+    </ul>
+</div>
+
+
+        </div>
+
+        
+    </nav>
+
+</header>
+
+    
+
+<header class="journal-post-header">
+    <div class="journal-frame journal-post-lead">
+        <div class="journal-post-heading">
+            <a class="journal-signature" href="/">孤飞研究手记</a>
+            <h1>因子的半衰期：量化策略真正的慢性失效</h1>
+        </div>
+        
+
+<picture class="post-cover-image">
+    
+    <img src="https://img2024.cnblogs.com/blog/2910984/202606/2910984-20260609022018372-1855847483.jpg" alt="" fetchpriority="high">
+</picture>
+
+
+    </div>
+</header>
+
+
+
+
+<main class="post-container content">
+
+    
+    <style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-widget {
+        width: 100%;
+        box-sizing: border-box;
+        padding-left: 20px;
+        background-color: var(--surface);
+        border: 1px solid var(--rule);
+        border-radius: 3px;
+    }
+
+    .toc-widget .toc-title {
+        padding: 35px 0 15px 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        padding-bottom: 30px;
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: var(--link);
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+    }
+
+    #toc-content .is-active-link {
+        color: var(--link);
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+
+    #article-content {
+        width: 100%;
+        box-sizing: border-box;
+    }
+    @media screen and (min-width: 768px) {
+        #article-content {
+            padding: 5px 0px;
+        }
+    }
+    @media screen and (max-width: 767px) {
+        #article-content {
+            padding: 0 3.5vw;
+        }
+    }
+</style>
+
+<div class="page-layout page-layout--post">
+
+    <!-- 左侧广告栏（≥1700px 显示） -->
+    <div class="page-layout__sidebar">
+        <aside class="sidebar">
+    <div class="profile">
+
+        <!-- 头部：头像 + 昵称 + 二维码 -->
+        <div class="profile_avatar">
+            <img class="sidebar-avatar" loading="lazy" decoding="async"
+                 src="https://img2023.cnblogs.com/blog/2910984/202410/2910984-20241010193501717-1045925197.jpg"
+                 alt="头像">
+            <div class="name-block">
+                <h3>孤飞</h3>
+                <span class="tagline">Web3 · AI · 加密研究</span>
+            </div>
+            <div class="qr-wrap">
+                <img class="qr-img" loading="lazy" decoding="async"
+                     src="https://img2024.cnblogs.com/blog/2910984/202604/2910984-20260420175154561-726807901.png"
+                     alt="扫码加群二维码"
+                     title="扫码加入Web3新人交流群">
+                <span class="qr-label">扫码加群</span>
+            </div>
+        </div>
+
+        <!-- 加群 CTA -->
+        <a class="join-group-btn"
+           href="https://vlink.cc/tosky?s=C5vWZIpho7"
+           target="_blank">
+            💬 加入 Web3 新人交流群
+            <span class="badge-hongbao">送¥100红包</span>
+        </a>
+
+        <!-- AI 中转站 CTA -->
+        <a class="ai-relay-btn"
+           href="https://tosky.io/"
+           target="_blank" rel="noopener noreferrer">
+            ⚡ AI 中转站 · Claude/GPT
+            <span class="badge-ai">Codex·Code</span>
+        </a>
+
+        <!-- 比特币教程 CTA -->
+        <a class="btc-guide-btn"
+           href="https://onefly.top/posts/okx-bitcoin-trading-guide.html"
+           target="_blank">
+            🪙 比特币购买入门教程
+            <span class="badge-btc">新手必看</span>
+        </a>
+
+        <!-- Onefly Shop 闪卡 CTA -->
+        <a class="gpt-shop-btn"
+           href="https://shop.tosky.io/"
+           target="_blank"
+           rel="noopener noreferrer">
+            <span class="gpt-shop-icon">✦</span>
+            <span>速刷 GPT 账号购买</span>
+            <span class="badge-shop">Onefly Shop</span>
+        </a>
+
+        <hr class="sidebar-divider">
+
+        <!-- 快捷链接 -->
+        <ul class="sidebar-links">
+            <li>
+                <a href="https://tosky.top/okx" target="_blank">
+                    <span class="link-icon">🇨🇳</span>
+                    <span class="link-text">OKX 注册 · 国内 IP</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.okx.com/zh-hans/join/45175356" target="_blank">
+                    <span class="link-icon">🌐</span>
+                    <span class="link-text">OKX 注册 · 国外 IP</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://hy.huoyuan.xyz/a/b/c///" target="_blank">
+                    <span class="link-icon">🎬</span>
+                    <span class="link-text">视频会员 · 自媒体涨粉</span>
+                </a>
+            </li>
+        </ul>
+
+    </div>
+</aside>
+
+    </div>
+
+    <!-- 正文 -->
+    <div class="page-layout__main">
+        <div id="article-content">
+            <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/%E9%A3%8E%E6%8E%A7/">
+                                <span class="chip bg-color">风控</span>
+                            </a>
+                        
+                            <a href="/tags/%E9%87%8F%E5%8C%96/">
+                                <span class="chip bg-color">量化</span>
+                            </a>
+                        
+                            <a href="/tags/%E5%9B%A0%E5%AD%90/">
+                                <span class="chip bg-color">因子</span>
+                            </a>
+                        
+                            <a href="/tags/%E7%AD%96%E7%95%A5/">
+                                <span class="chip bg-color">策略</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E9%87%8F%E5%8C%96%E4%BA%A4%E6%98%93/" class="post-category">
+                                量化交易
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-06-09
+                </div>
+                
+
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    4.7k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    15 分
+                </div>
+                
+
+                
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+        <!-- 是否加载使用自带的 prismjs. -->
+        <link rel="stylesheet" href="/libs/prism/prism.css">
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <h1 id="因子的半衰期：量化策略真正的慢性失效"><a href="#因子的半衰期：量化策略真正的慢性失效" class="headerlink" title="因子的半衰期：量化策略真正的慢性失效"></a>因子的半衰期：量化策略真正的慢性失效</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202606/2910984-20260609022018372-1855847483.jpg" style="zoom:33%;" alt="因子的半衰期封面图"></p>
+<p>很多人做量化，最关心的问题是：这个因子有没有用？</p>
+<p>这个问题当然重要，但还不够。更关键的问题其实是：<strong>它还能有多久用？</strong></p>
+<p>因子不是数学定理。它更像市场生态里的某种生物：会诞生，会扩散，会拥挤，会变异，最后也会死亡。有些因子活得很久，比如低波动、质量、部分价值类信号；有些因子只活很短，比如某个小市值变种、某个价量组合、某个样本内漂亮得不真实的统计特征。</p>
+<p>这就是“因子半衰期”值得认真讨论的原因。</p>
+<p>简单说，因子的半衰期是指：<strong>一个因子的预测能力从当前水平衰减到一半，大概需要多久。</strong></p>
+<p>如果一个因子的 IC、Rank IC、分组收益、多空收益在很长时间里都稳定存在，那它的半衰期就长；如果它在早期表现很好，随后快速衰减甚至反转，那它的半衰期就短。</p>
+<p>很多策略的失败，不是因为它一开始就是错的，而是因为它曾经对过，后来过期了。</p>
+<h2 id="一、因子为什么会失效？"><a href="#一、因子为什么会失效？" class="headerlink" title="一、因子为什么会失效？"></a>一、因子为什么会失效？</h2><p>因子失效的原因很多，但核心可以归为三类：</p>
+<ul>
+<li>被市场套利掉；</li>
+<li>依赖的市场结构变了；</li>
+<li>它本来就是数据挖掘出来的幻觉。</li>
+</ul>
+<p>这三种原因对应三种不同的处理方式。被套利掉的因子，要降权或提高门槛；市场结构变了的因子，要重新审视底层逻辑；数据挖掘幻觉，则应该尽早淘汰。</p>
+<h3 id="1-被套利掉：有效性会吸引资金，也会毁掉自己"><a href="#1-被套利掉：有效性会吸引资金，也会毁掉自己" class="headerlink" title="1. 被套利掉：有效性会吸引资金，也会毁掉自己"></a>1. 被套利掉：有效性会吸引资金，也会毁掉自己</h3><p>一个因子如果真的能赚钱，它一定会吸引资金。</p>
+<p>最开始，只有少数人知道某个信号有效，交易拥挤度不高，买入后还能获得超额收益。随着越来越多的人发现它，资金会提前买入这些股票，价格提前反应，未来收益被透支，交易成本和冲击成本上升，因子的边际收益自然下降。</p>
+<p>这就是市场的自我消灭机制。</p>
+<p>所以，越简单、越容易复制、越容易大规模交易的因子，半衰期往往越短。粗糙的小市值、低估值、短期反转、某些财务指标变种，一旦被广泛使用，很快就会进入拥挤交易。</p>
+<p>反过来，半衰期较长的因子通常具备几个特征：</p>
+<ul>
+<li>逻辑不那么显然；</li>
+<li>数据获取或处理有门槛；</li>
+<li>执行成本较高；</li>
+<li>容量有限，不适合所有资金无脑复制；</li>
+<li>需要多个弱信号组合才有价值；</li>
+<li>很难被简单公式复刻。</li>
+</ul>
+<p>这也是为什么因子研究越到后面，越不像在找一个神奇公式，而更像在找市场结构中的缝隙。</p>
+<h3 id="2-市场结构变化：因子不是独立存在的"><a href="#2-市场结构变化：因子不是独立存在的" class="headerlink" title="2. 市场结构变化：因子不是独立存在的"></a>2. 市场结构变化：因子不是独立存在的</h3><p>很多因子不是天然有效，而是依赖某种制度、交易结构或投资者结构。</p>
+<p>比如 A 股过去很长时间里，小市值因子有效，一个重要背景是壳价值、流动性溢价、散户偏好和监管制度共同作用。注册制推进后，壳价值下降，小票退市风险上升，小市值因子的逻辑基础就发生了变化。</p>
+<p>这个时候，小市值因子不是“突然坏了”，而是它原来生存的生态变了。</p>
+<p>类似的结构变化还有：</p>
+<ul>
+<li>涨跌停制度变化；</li>
+<li>融券机制变化；</li>
+<li>T+0 / T+1 规则变化；</li>
+<li>量化资金占比提高；</li>
+<li>指数增强规模扩张；</li>
+<li>公募、私募、外资结构变化；</li>
+<li>高频数据和机器学习普及；</li>
+<li>交易成本和冲击成本变化。</li>
+</ul>
+<p>因子有效性不是静态属性，而是市场结构的函数。</p>
+<p>所以真正成熟的量化研究，不应该只问“这个因子过去收益怎么样”，还应该问：<strong>这个因子依赖的市场条件现在还存在吗？</strong></p>
+<h3 id="3-数据挖掘幻觉：有些因子从来没真正活过"><a href="#3-数据挖掘幻觉：有些因子从来没真正活过" class="headerlink" title="3. 数据挖掘幻觉：有些因子从来没真正活过"></a>3. 数据挖掘幻觉：有些因子从来没真正活过</h3><p>还有一类因子，看起来有半衰期，其实只是样本内过拟合。</p>
+<p>如果你在几千个候选指标里不断筛选，总能找到一些历史表现特别好的组合。它们可能在回测里 IC 很高，分组收益很漂亮，换手也能接受。但你问它为什么赚钱，它答不上来。</p>
+<p>这类因子最大的问题不是半衰期短，而是它可能根本没有真实生命力。它只是历史噪声中被挑中的幸运儿。</p>
+<p>判断这类因子，一个重要标准是：<strong>逻辑强度。</strong></p>
+<p>逻辑强的因子，即使短期表现不好，也可能只是阶段性低迷；逻辑弱的因子，一旦表现衰减，很难判断它是周期性低迷，还是彻底露馅。</p>
+<p>低波动因子为什么长期有效？一个解释是投资者偏好“彩票型资产”，容易高估高波动股票的上行空间，从而让低波动资产获得更好的风险调整后收益。这个逻辑来自人性和行为金融，短期很难消失。</p>
+<p>而一个完全靠变换、滞后、截面排序堆出来的因子，如果没有清晰机制，它的半衰期通常不值得信任。</p>
+<h2 id="二、因子半衰期怎么测？"><a href="#二、因子半衰期怎么测？" class="headerlink" title="二、因子半衰期怎么测？"></a>二、因子半衰期怎么测？</h2><p>因子半衰期不是只能靠感觉判断，它可以被观测、估计和建模。常见方法有三类：</p>
+<ul>
+<li>滚动窗口检验；</li>
+<li>IC 衰减建模；</li>
+<li>上线后的状态监控。</li>
+</ul>
+<pre class="mermaid">flowchart TD
+    A[候选因子] --&gt; B[样本内检验]
+    B --&gt; C[样本外检验]
+    C --&gt; D[滚动窗口稳定性]
+    D --&gt; E{逻辑和统计都成立?}
+    E --&gt;|是| F[小权重上线]
+    E --&gt;|否| G[放弃或回炉]
+    F --&gt; H[实时 IC / 收益 / 成本监控]
+    H --&gt; I{显著衰减?}
+    I --&gt;|否| J[维持或加权]
+    I --&gt;|是| K[降权 / 暂停 / 淘汰]</pre>
+
+<h3 id="1-滚动窗口：最直观，也最重要"><a href="#1-滚动窗口：最直观，也最重要" class="headerlink" title="1. 滚动窗口：最直观，也最重要"></a>1. 滚动窗口：最直观，也最重要</h3><p>最简单的方法是滚动窗口检验。</p>
+<p>比如用三年或五年作为一个窗口，分别计算因子在不同时间段的表现：</p>
+<ul>
+<li>Rank IC 均值；</li>
+<li>ICIR；</li>
+<li>分组收益；</li>
+<li>Long-short 收益；</li>
+<li>换手率；</li>
+<li>最大回撤；</li>
+<li>多空组合胜率；</li>
+<li>不同市场环境下的稳定性。</li>
+</ul>
+<p>如果一个因子只在早期窗口有效，越往后表现越差，说明它的半衰期可能已经接近尾声。</p>
+<p>如果一个因子在不同窗口中表现都不算惊艳，但持续为正、回撤可控、逻辑稳定，它反而可能是更好的长期因子。</p>
+<p>这一点很重要：<strong>因子研究不能只看全样本。</strong></p>
+<p>全样本回测会把过去的强表现和近期的弱表现平均掉，让你误以为因子仍然有效。但实际交易中，你面对的是未来，不是过去平均值。</p>
+<h3 id="2-IC-衰减模型：把失效参数化"><a href="#2-IC-衰减模型：把失效参数化" class="headerlink" title="2. IC 衰减模型：把失效参数化"></a>2. IC 衰减模型：把失效参数化</h3><p>更进一步，可以对因子有效性做衰减建模。</p>
+<p>假设某个因子的 IC 随时间按指数形式衰减：</p>
+<script type="math/tex; mode=display">
+IC_t = IC_0 \cdot e^{-\lambda t}</script><p>其中，$IC_0$ 是初始预测能力，$\lambda$ 是衰减速度，$t$ 是时间。对应半衰期为：</p>
+<script type="math/tex; mode=display">
+T_{1/2} = \frac{\ln 2}{\lambda}</script><p>这个模型不一定完美，但它提供了一个重要视角：因子有效性不是“有 / 没有”的二元状态，而是连续衰减的。</p>
+<p>有了衰减估计之后，可以做几件事：</p>
+<ul>
+<li>预测未来 IC；</li>
+<li>动态调整因子权重；</li>
+<li>设置因子淘汰阈值；</li>
+<li>对新因子设置观察期；</li>
+<li>比较不同因子的生命周期。</li>
+</ul>
+<p>比如某个因子的当前 IC 还有 0.04，但衰减速度很快，预测半年后只有 0.015，那它在组合里的权重就应该提前降低，而不是等到回撤后再处理。</p>
+<p>这跟设备折旧很像。你不会等机器彻底坏了才承认它老化。因子也是一样。</p>
+<h3 id="3-状态监控：因子上线后才是真正考核"><a href="#3-状态监控：因子上线后才是真正考核" class="headerlink" title="3. 状态监控：因子上线后才是真正考核"></a>3. 状态监控：因子上线后才是真正考核</h3><p>很多人做因子研究的问题是：开发时很认真，上线后很佛系。</p>
+<p>但因子上线之后，才真正进入生命周期管理阶段。至少应该持续监控这些指标：</p>
+<ul>
+<li>最近 IC 是否显著低于历史均值；</li>
+<li>ICIR 是否持续下降；</li>
+<li>分组单调性是否消失；</li>
+<li>多空收益是否反转；</li>
+<li>换手率是否异常升高；</li>
+<li>因子暴露是否集中到某些行业、市值或风格；</li>
+<li>因子与其他因子的相关性是否上升；</li>
+<li>容量是否下降；</li>
+<li>交易成本后收益是否被吃掉。</li>
+</ul>
+<p>尤其要警惕一种情况：因子表面上还有收益，但收益来源已经变了。</p>
+<p>比如原来是质量因子，后来收益主要来自小市值暴露；原来是动量因子，后来变成行业轮动暴露。此时因子名义上还活着，但灵魂已经不是原来的那个因子。</p>
+<h2 id="三、什么样的因子半衰期更长？"><a href="#三、什么样的因子半衰期更长？" class="headerlink" title="三、什么样的因子半衰期更长？"></a>三、什么样的因子半衰期更长？</h2><p>一般来说，半衰期长的因子往往有三个特点。</p>
+<h3 id="1-有稳定的人性或经济逻辑"><a href="#1-有稳定的人性或经济逻辑" class="headerlink" title="1. 有稳定的人性或经济逻辑"></a>1. 有稳定的人性或经济逻辑</h3><p>如果一个因子的根源来自长期存在的人性偏差、制度约束或风险补偿，它更可能长期有效。</p>
+<p>比如：</p>
+<ul>
+<li>低波动：投资者高估高波动资产；</li>
+<li>价值：市场短期过度悲观；</li>
+<li>质量：高质量公司长期风险更低；</li>
+<li>动量：信息扩散需要时间；</li>
+<li>盈利能力：好公司持续创造现金流；</li>
+<li>盈余修正：分析师预期调整滞后。</li>
+</ul>
+<p>这些因子不一定每年都赚钱，但它们背后有比较稳定的解释。</p>
+<p>半衰期长，不等于不会回撤。它只是说明底层机制更难消失。</p>
+<h3 id="2-不容易被大资金复制"><a href="#2-不容易被大资金复制" class="headerlink" title="2. 不容易被大资金复制"></a>2. 不容易被大资金复制</h3><p>有些因子虽然有效，但容量太小，大资金一进来就会把收益吃掉。</p>
+<p>比如某些微盘股因子、小成交额因子、短周期反转因子，本身可能很强，但交易容量有限。资金拥挤后，滑点和冲击成本会迅速上升。</p>
+<p>所以一个因子的半衰期，不仅取决于统计有效性，还取决于容量。</p>
+<p>一个很好的因子，如果只能容纳很小资金，它对大策略来说半衰期会被压得很短。</p>
+<h3 id="3-它不是单一公式，而是一类结构"><a href="#3-它不是单一公式，而是一类结构" class="headerlink" title="3. 它不是单一公式，而是一类结构"></a>3. 它不是单一公式，而是一类结构</h3><p>单个因子容易失效，一类结构更难失效。</p>
+<p>比如“低估值”里面可以有 PE、PB、EV/EBITDA、股息率、自由现金流收益率等多个表达；“质量”里面可以有 ROE、毛利率、现金流稳定性、杠杆率、盈利波动等多个表达。</p>
+<p>如果一个策略只依赖某个具体公式，它很容易被市场针对；但如果它依赖一组底层逻辑相近、表达方式不同的信号，稳定性会更强。</p>
+<p>这也是为什么成熟因子库通常按因子家族管理：价值、成长、质量、动量、反转、波动、流动性、情绪、分析师预期、另类数据。</p>
+<p>管理因子半衰期，本质上是管理这些因子家族的新陈代谢。</p>
+<h2 id="四、如何判断一个因子快死了？"><a href="#四、如何判断一个因子快死了？" class="headerlink" title="四、如何判断一个因子快死了？"></a>四、如何判断一个因子快死了？</h2><p>因子失效通常不是突然发生的，而是有信号的。</p>
+<h3 id="1-IC-均值下降"><a href="#1-IC-均值下降" class="headerlink" title="1. IC 均值下降"></a>1. IC 均值下降</h3><p>如果一个因子的长期 IC 均值是 0.04，最近一年降到 0.01，甚至接近 0，那就要警惕。</p>
+<p>单月 IC 低不重要，连续多个窗口下降才重要。</p>
+<h3 id="2-ICIR-下降"><a href="#2-ICIR-下降" class="headerlink" title="2. ICIR 下降"></a>2. ICIR 下降</h3><p>IC 均值下降是一方面，稳定性下降也很关键。</p>
+<p>如果因子一会儿正、一会儿负，波动很大，即使均值还没完全消失，它的可交易价值也会下降。</p>
+<h3 id="3-分组收益不再单调"><a href="#3-分组收益不再单调" class="headerlink" title="3. 分组收益不再单调"></a>3. 分组收益不再单调</h3><p>一个好的截面因子，通常应该表现出较清晰的分组单调性。比如最高分组收益最高，最低分组收益最低。</p>
+<p>如果分组收益开始混乱，说明因子排序能力正在变弱。</p>
+<h3 id="4-多空收益靠少数极端样本支撑"><a href="#4-多空收益靠少数极端样本支撑" class="headerlink" title="4. 多空收益靠少数极端样本支撑"></a>4. 多空收益靠少数极端样本支撑</h3><p>有些因子看起来还有收益，但仔细拆开会发现，大部分时间都没用，只靠少数几个月极端行情贡献收益。</p>
+<p>这种因子的稳定性很差，不能简单看累计曲线。</p>
+<h3 id="5-成本后收益消失"><a href="#5-成本后收益消失" class="headerlink" title="5. 成本后收益消失"></a>5. 成本后收益消失</h3><p>有些因子毛收益还在，但换手太高，扣掉手续费、滑点、冲击成本后已经没有价值。</p>
+<p>半衰期应该看可交易收益，而不是纸面收益。</p>
+<h3 id="6-因子拥挤度上升"><a href="#6-因子拥挤度上升" class="headerlink" title="6. 因子拥挤度上升"></a>6. 因子拥挤度上升</h3><p>如果越来越多资金使用相似信号，因子暴露会变拥挤。</p>
+<p>表现为：持仓重合度上升、调仓日冲击成本上升、因子反转风险变大、同类策略回撤同步性增强。</p>
+<p>拥挤交易不一定立刻杀死因子，但会显著缩短它的半衰期。</p>
+<h2 id="五、因子半衰期管理：比找到神因子更重要"><a href="#五、因子半衰期管理：比找到神因子更重要" class="headerlink" title="五、因子半衰期管理：比找到神因子更重要"></a>五、因子半衰期管理：比找到神因子更重要</h2><p>很多人幻想找到一个长期稳定赚钱的神因子。</p>
+<p>但成熟的量化系统不该建立在这种幻想上。更现实的目标是：<strong>建立一套持续生产、检验、上线、监控、淘汰因子的流程。</strong></p>
+<p>这个流程大概包括五步。</p>
+<h3 id="1-因子生产"><a href="#1-因子生产" class="headerlink" title="1. 因子生产"></a>1. 因子生产</h3><p>来源可以很多：金融逻辑、行为偏差、基本面数据、价量数据、分析师预期、新闻文本、订单流、另类数据、机器学习生成特征。</p>
+<p>关键不是因子越多越好，而是新因子要提供不同的信息来源。如果只是对同一类数据做一堆变换，本质上只是复制已有暴露。</p>
+<h3 id="2-因子检验"><a href="#2-因子检验" class="headerlink" title="2. 因子检验"></a>2. 因子检验</h3><p>一个候选因子至少要经过：</p>
+<ul>
+<li>样本内测试；</li>
+<li>样本外测试；</li>
+<li>滚动窗口测试；</li>
+<li>不同市场环境测试；</li>
+<li>行业中性、市值中性测试；</li>
+<li>成本敏感性测试；</li>
+<li>与现有因子相关性测试；</li>
+<li>极端行情压力测试。</li>
+</ul>
+<p>最重要的是：不能只看收益曲线，要看它到底提供了什么独立信息。</p>
+<h3 id="3-因子上线"><a href="#3-因子上线" class="headerlink" title="3. 因子上线"></a>3. 因子上线</h3><p>上线时不要一开始就给很高权重。</p>
+<p>更合理的方式是小权重试运行，观察实时 IC、交易成本、组合相关性。如果表现稳定，再逐步提高权重。</p>
+<p>因子上线不是毕业，而是实盘考核开始。</p>
+<h3 id="4-因子监控"><a href="#4-因子监控" class="headerlink" title="4. 因子监控"></a>4. 因子监控</h3><p>上线后要持续监控最近表现是否偏离历史、是否出现结构性失效、是否与其他因子高度重叠、是否因资金拥挤导致收益下降、是否因为市场制度变化导致逻辑失效。</p>
+<p>这里最好有自动化看板，而不是靠人肉翻回测。</p>
+<h3 id="5-因子淘汰"><a href="#5-因子淘汰" class="headerlink" title="5. 因子淘汰"></a>5. 因子淘汰</h3><p>因子淘汰很难，因为人会对自己开发的东西有感情。</p>
+<p>但策略不能讲感情。</p>
+<p>如果一个因子持续失效，而且逻辑基础也发生变化，就应该降低权重甚至移除。</p>
+<p>成熟的量化系统，一定要允许因子死亡。</p>
+<h2 id="六、几个常见误区"><a href="#六、几个常见误区" class="headerlink" title="六、几个常见误区"></a>六、几个常见误区</h2><h3 id="误区一：回测时间越长越好"><a href="#误区一：回测时间越长越好" class="headerlink" title="误区一：回测时间越长越好"></a>误区一：回测时间越长越好</h3><p>回测时间长当然有价值，但如果市场结构已经变了，太久远的数据反而会污染判断。</p>
+<p>更好的做法是：既看长周期，也看近期窗口，并区分不同市场阶段。</p>
+<h3 id="误区二：因子失效就是因子错了"><a href="#误区二：因子失效就是因子错了" class="headerlink" title="误区二：因子失效就是因子错了"></a>误区二：因子失效就是因子错了</h3><p>不一定。</p>
+<p>有些因子只是阶段性低迷。价值、低波动、质量因子都可能长期跑输，但底层逻辑未必消失。</p>
+<p>所以判断因子死亡，不能只看短期收益。要结合逻辑、市场环境、拥挤度和统计显著性。</p>
+<h3 id="误区三：机器学习因子半衰期更长"><a href="#误区三：机器学习因子半衰期更长" class="headerlink" title="误区三：机器学习因子半衰期更长"></a>误区三：机器学习因子半衰期更长</h3><p>不一定。</p>
+<p>机器学习可以发现复杂非线性关系，但也更容易过拟合。如果模型只是记住了历史噪声，它的半衰期可能比传统因子更短。</p>
+<p>ML 因子的半衰期管理反而更重要，因为它的逻辑更难解释，失效时也更难诊断。</p>
+<h3 id="误区四：因子越复杂越不容易失效"><a href="#误区四：因子越复杂越不容易失效" class="headerlink" title="误区四：因子越复杂越不容易失效"></a>误区四：因子越复杂越不容易失效</h3><p>复杂不等于稳健。</p>
+<p>有些复杂因子只是把噪声包装得更精致。真正有价值的复杂性，应该来自更好的信息结构，而不是更多参数。</p>
+<h2 id="七、真正重要的是流程，而不是某个因子"><a href="#七、真正重要的是流程，而不是某个因子" class="headerlink" title="七、真正重要的是流程，而不是某个因子"></a>七、真正重要的是流程，而不是某个因子</h2><p>一个单独因子再强，也迟早会被市场理解、拥挤、削弱。</p>
+<p>但一套因子研究流程，如果足够稳定，就可以不断产生新信号、淘汰旧信号、适应新市场。</p>
+<p>这才是量化策略的长期护城河。</p>
+<p>换句话说：</p>
+<blockquote>
+<p>因子会死，因子库要新陈代谢；策略会老，研究流程要持续进化。</p>
+</blockquote>
+<p>真正成熟的量化体系，不是相信某个因子永远有效，而是默认所有因子都会衰减，然后为这种衰减建立机制。</p>
+<p>它不会问：“有没有一个永远有效的因子？”</p>
+<p>它会问：</p>
+<ul>
+<li>当因子开始失效时，我能不能及时发现？</li>
+<li>当旧因子死掉时，我有没有新因子接上？</li>
+<li>当市场结构变化时，我的系统能不能重新适应？</li>
+</ul>
+<p>这才是因子半衰期背后真正的问题。</p>
+<h2 id="结语"><a href="#结语" class="headerlink" title="结语"></a>结语</h2><p>因子半衰期提醒我们：量化不是找到一个答案，然后永远使用它。</p>
+<p>市场会学习，资金会涌入，制度会变化，人性会重复但表达方式会变。所有基于历史数据得到的规律，都应该被持续验证。</p>
+<p>一个因子曾经赚钱，不代表它还会继续赚钱；一个策略曾经有效，不代表它值得信仰。</p>
+<p>做量化最危险的状态，不是没有因子，而是对旧因子过度自信。</p>
+<p>真正该相信的不是某个因子，而是持续验证、动态更新、风险控制、因子淘汰、新信号生产，以及对市场变化保持敏感。</p>
+<p>因子一定会衰减。策略一定会老化。<strong>但流程可以进化。</strong></p>
+<blockquote>
+<p>本文仅作量化研究与策略工程讨论，不构成任何投资建议。</p>
+</blockquote>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">Onefly</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://onefly.top/posts/factor-half-life-quant-strategy-decay.html">https://onefly.top/posts/factor-half-life-quant-strategy-decay.html</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">Onefly</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/%E9%A3%8E%E6%8E%A7/">
+                                    <span class="chip bg-color">风控</span>
+                                </a>
+                            
+                                <a href="/tags/%E9%87%8F%E5%8C%96/">
+                                    <span class="chip bg-color">量化</span>
+                                </a>
+                            
+                                <a href="/tags/%E5%9B%A0%E5%AD%90/">
+                                    <span class="chip bg-color">因子</span>
+                                </a>
+                            
+                                <a href="/tags/%E7%AD%96%E7%95%A5/">
+                                    <span class="chip bg-color">策略</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+                <style>
+    #reward {
+        margin: 40px 0;
+        text-align: center;
+    }
+
+    #reward .reward-link {
+        font-size: 1.4rem;
+        line-height: 38px;
+    }
+
+    #reward .btn-floating:hover {
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    #rewardModal {
+        width: 320px;
+        height: 350px;
+    }
+
+    #rewardModal .reward-title {
+        margin: 15px auto;
+        padding-bottom: 5px;
+    }
+
+    #rewardModal .modal-content {
+        padding: 10px;
+    }
+
+    #rewardModal .close {
+        position: absolute;
+        right: 15px;
+        top: 15px;
+        color: rgba(0, 0, 0, 0.5);
+        font-size: 1.3rem;
+        line-height: 20px;
+        cursor: pointer;
+    }
+
+    #rewardModal .close:hover {
+        color: var(--link);
+        transform: scale(1.3);
+        -moz-transform:scale(1.3);
+        -webkit-transform:scale(1.3);
+        -o-transform:scale(1.3);
+    }
+
+    #rewardModal .reward-tabs {
+        margin: 0 auto;
+        width: 210px;
+    }
+
+    .reward-tabs .tabs {
+        height: 38px;
+        margin: 10px auto;
+        padding-left: 0;
+    }
+
+    .reward-content ul {
+        padding-left: 0 !important;
+    }
+
+    .reward-tabs .tabs .tab {
+        height: 38px;
+        line-height: 38px;
+    }
+
+    .reward-tabs .tab a {
+        color: #fff;
+        background-color: #ccc;
+    }
+
+    .reward-tabs .tab a:hover {
+        background-color: #ccc;
+        color: #fff;
+    }
+
+    .reward-tabs .wechat-tab .active {
+        color: #fff !important;
+        background-color: var(--link) !important;
+    }
+
+    .reward-tabs .alipay-tab .active {
+        color: #fff !important;
+        background-color: var(--link) !important;
+    }
+
+    .reward-tabs .reward-img {
+        width: 210px;
+        height: 210px;
+    }
+</style>
+
+<div id="reward">
+    <a href="#rewardModal" class="reward-link modal-trigger btn-floating btn-medium waves-effect waves-light">赏</a>
+
+    <!-- Modal Structure -->
+    <div id="rewardModal" class="modal">
+        <div class="modal-content">
+            <a class="close modal-close"><i class="fas fa-times"></i></a>
+            <h4 class="reward-title">你的赏识是我前进的动力</h4>
+            <div class="reward-content">
+                <div class="reward-tabs">
+                    <ul class="tabs row">
+                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#alipay">支付宝</a></li>
+                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#wechat">微 信</a></li>
+                    </ul>
+                    <div id="alipay">
+                        <img src="/medias/reward/alipay.png" class="reward-img" loading="lazy" alt="支付宝打赏二维码">
+                    </div>
+                    <div id="wechat">
+                        <img src="/medias/reward/wechat.jpg" class="reward-img" loading="lazy" alt="微信打赏二维码">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $('.tabs').tabs();
+    });
+</script>
+
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+        <style>
+    .valine-card {
+        margin: 1.5rem auto;
+    }
+
+    .valine-card .card-content {
+        padding: 20px 20px 5px 20px;
+    }
+
+    #vcomments textarea {
+        box-sizing: border-box;
+        background: url("/medias/comment_bg.png") 100% 100% no-repeat;
+    }
+
+    #vcomments p {
+        margin: 2px 2px 10px;
+        font-size: 1.05rem;
+        line-height: 1.78rem;
+    }
+
+    #vcomments blockquote p {
+        text-indent: 0.2rem;
+    }
+
+    #vcomments a {
+        padding: 0 2px;
+        color: var(--link);
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    #vcomments img {
+        max-width: 100%;
+        height: auto;
+        cursor: pointer;
+    }
+
+    #vcomments ol li {
+        list-style-type: decimal;
+    }
+
+    #vcomments ol,
+    ul {
+        display: block;
+        padding-left: 2em;
+        word-spacing: 0.05rem;
+    }
+
+    #vcomments ul li,
+    ol li {
+        display: list-item;
+        line-height: 1.8rem;
+        font-size: 1rem;
+    }
+
+    #vcomments ul li {
+        list-style-type: disc;
+    }
+
+    #vcomments ul ul li {
+        list-style-type: circle;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    #vcomments table, th, td {
+        border: 0;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments h1 {
+        font-size: 1.85rem;
+        font-weight: bold;
+        line-height: 2.2rem;
+    }
+
+    #vcomments h2 {
+        font-size: 1.65rem;
+        font-weight: bold;
+        line-height: 1.9rem;
+    }
+
+    #vcomments h3 {
+        font-size: 1.45rem;
+        font-weight: bold;
+        line-height: 1.7rem;
+    }
+
+    #vcomments h4 {
+        font-size: 1.25rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    #vcomments h5 {
+        font-size: 1.1rem;
+        font-weight: bold;
+        line-height: 1.4rem;
+    }
+
+    #vcomments h6 {
+        font-size: 1rem;
+        line-height: 1.3rem;
+    }
+
+    #vcomments p {
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+
+    #vcomments hr {
+        margin: 12px 0;
+        border: 0;
+        border-top: 1px solid #ccc;
+    }
+
+    #vcomments blockquote {
+        margin: 15px 0;
+        border-left: 5px solid var(--gold);
+        padding: 1rem 0.8rem 0.3rem 0.8rem;
+        color: #666;
+        background-color: var(--wash);
+    }
+
+    #vcomments pre {
+        font-family: monospace, monospace;
+        padding: 1.2em;
+        margin: .5em 0;
+        background: #272822;
+        overflow: auto;
+        border-radius: 0.3em;
+        tab-size: 4;
+    }
+
+    #vcomments code {
+        font-family: monospace, monospace;
+        padding: 1px 3px;
+        font-size: 0.92rem;
+        color: #e96900;
+        background-color: #f8f8f8;
+        border-radius: 2px;
+    }
+
+    #vcomments pre code {
+        font-family: monospace, monospace;
+        padding: 0;
+        color: #e8eaf6;
+        background-color: #272822;
+    }
+
+    #vcomments pre[class*="language-"] {
+        padding: 1.2em;
+        margin: .5em 0;
+    }
+
+    #vcomments code[class*="language-"],
+    pre[class*="language-"] {
+        color: #e8eaf6;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+
+    #vcomments b,
+    strong {
+        font-weight: bold;
+    }
+
+    #vcomments dfn {
+        font-style: italic;
+    }
+
+    #vcomments small {
+        font-size: 85%;
+    }
+
+    #vcomments cite {
+        font-style: normal;
+    }
+
+    #vcomments mark {
+        background-color: #fcf8e3;
+        padding: .2em;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+</style>
+
+<div class="card valine-card" data-aos="fade-up">
+    <div class="comment_headling" style="font-size: 20px; font-weight: 700; position: relative; padding-left: 20px; top: 15px; padding-bottom: 5px;">
+        <i class="fas fa-comments fa-fw" aria-hidden="true"></i>
+        <span>评论</span>
+    </div>
+    <div id="vcomments" class="card-content" style="display: grid">
+        <button type="button" class="btn-flat" id="loadComments">加载评论</button>
+    </div>
+</div>
+
+<script>
+    (() => {
+        const container = document.getElementById('vcomments');
+        const button = document.getElementById('loadComments');
+        let observer;
+        async function loadComments() {
+            if (button.disabled) return;
+            if (observer) observer.disconnect();
+            button.disabled = true;
+            button.textContent = '正在加载评论…';
+            try {
+                if (!window.AV) {
+                    await $.ajax({url: '/libs/valine/av-min.js', dataType: 'script', cache: true});
+                }
+                if (!window.Valine) {
+                    await $.ajax({url: '/libs/valine/Valine.min.js', dataType: 'script', cache: true});
+                }
+                new Valine({"el":"#vcomments","appId":"pDQ5iW74wijtQhA35XBdXuZI-gzGzoHsz","appKey":"5qy6KjfBgC81tIiBFKauC39R","notify":false,"verify":true,"avatar":"hide","pageSize":10,"lang":"zh-cn","placeholder":"说点什么吧！"});
+                button.remove();
+            } catch {
+                button.disabled = false;
+                button.textContent = '重新加载评论';
+            }
+        }
+        button.addEventListener('click', loadComments);
+        if ('IntersectionObserver' in window) {
+            observer = new IntersectionObserver(entries => {
+                if (entries.some(entry => entry.isIntersecting)) loadComments();
+            }, {rootMargin: '300px'});
+            observer.observe(container);
+        }
+    })();
+</script>
+
+    
+
+    
+
+    
+
+    <article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/posts/freshbench-gaokao-math-2026.html">
+                    <div class="card-image">
+                        
+
+<picture>
+    
+    <img class="responsive-img" alt="FreshBench：我把 2026 高考数学做成了开源评测基准" loading="lazy" decoding="async"
+         src="https://img2024.cnblogs.com/blog/2910984/202606/2910984-20260619173217790-128537880.jpg">
+</picture>
+
+
+                        <span class="card-title">FreshBench：我把 2026 高考数学做成了开源评测基准</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-06-12
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/AI%E5%B7%A5%E5%85%B7/" class="post-category">
+                                    AI工具
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/Agent/">
+                        <span class="chip bg-color">Agent</span>
+                    </a>
+                    
+                    <a href="/tags/%E8%AF%84%E6%B5%8B/">
+                        <span class="chip bg-color">评测</span>
+                    </a>
+                    
+                    <a href="/tags/%E9%AB%98%E8%80%83%E6%95%B0%E5%AD%A6/">
+                        <span class="chip bg-color">高考数学</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/posts/risk-control-model-metrics.html">
+                    <div class="card-image">
+                        
+
+<picture>
+    
+    <img class="responsive-img" alt="风控模型指标：别只盯着 AUC" loading="lazy" decoding="async"
+         src="https://img2024.cnblogs.com/blog/2910984/202606/2910984-20260605003308119-845943683.jpg">
+</picture>
+
+
+                        <span class="card-title">风控模型指标：别只盯着 AUC</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-06-05
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E6%8A%80%E6%9C%AF%E6%88%90%E9%95%BF/" class="post-category">
+                                    技术成长
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E9%A3%8E%E6%8E%A7/">
+                        <span class="chip bg-color">风控</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%8C%87%E6%A0%87/">
+                        <span class="chip bg-color">指标</span>
+                    </a>
+                    
+                    <a href="/tags/AUC/">
+                        <span class="chip bg-color">AUC</span>
+                    </a>
+                    
+                    <a href="/tags/%E8%AF%AF%E4%BC%A4%E7%8E%87/">
+                        <span class="chip bg-color">误伤率</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeShrink.js"></script>
+
+
+        </div>
+    </div>
+
+    <!-- 右侧 TOC 目录（≥768px 显示） -->
+    <div class="page-layout__toc" id="toc-aside">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <button type="button" class="btn-floating btn-large bg-color" aria-label="切换文章目录" aria-controls="toc-aside">
+        <i class="fas fa-list-ul"></i>
+    </button>
+</div>
+
+
+<link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<!-- TOC 目录脚本. -->
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('.page-layout__main');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+            } else {
+                $tocAside.addClass(expandedClass).show();
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+    
+    <footer class="page-footer journal-footer">
+    
+        <style>
+    .fixed-music-button {
+        position: fixed;
+        left: 0;
+        bottom: 0;
+        z-index: 998;
+    }
+    .aplayer .aplayer-lrc p {
+        
+        display: none;
+        
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 16px !important;
+    }
+
+    .aplayer .aplayer-lrc p.aplayer-lrc-current {
+        
+        display: none;
+        
+        font-size: 15px;
+        color: #a56818;
+    }
+
+    
+    .aplayer.aplayer-fixed.aplayer-narrow .aplayer-body {
+        left: -66px !important;
+    }
+
+    .aplayer.aplayer-fixed.aplayer-narrow .aplayer-body:hover {
+        left: 0px !important;
+    }
+
+    
+</style>
+<div class="">
+    
+    <div class="row">
+        <button id="loadMusic" type="button" class="btn-small fixed-music-button">打开音乐播放器</button>
+        <template id="musicPlayer">
+        <meting-js class="col l8 offset-l2 m10 offset-m1 s12"
+                   server="netease"
+                   type="playlist"
+                   id="503838841"
+                   fixed='true'
+                   autoplay='false'
+                   theme='#a56818'
+                   loop='all'
+                   order='random'
+                   preload='none'
+                   volume='0.7'
+                   list-folded='true'
+        >
+        </meting-js>
+        </template>
+    </div>
+</div>
+
+<script>
+    (() => {
+        const button = document.getElementById('loadMusic');
+        async function openPlayer() {
+            button.disabled = true;
+            button.textContent = '正在加载播放器…';
+            try {
+                if (!document.getElementById('aplayer-style')) {
+                    const link = document.createElement('link');
+                    link.id = 'aplayer-style';
+                    link.rel = 'stylesheet';
+                    link.href = '/libs/aplayer/APlayer.min.css';
+                    document.head.append(link);
+                }
+                if (!window.APlayer) {
+                    await $.ajax({url: '/libs/aplayer/APlayer.min.js', dataType: 'script', cache: true});
+                }
+                if (!customElements.get('meting-js')) {
+                    await $.ajax({url: 'https://cdn.jsdelivr.net/npm/meting@2/dist/Meting.min.js', dataType: 'script', cache: true});
+                }
+                button.replaceWith(document.getElementById('musicPlayer').content.cloneNode(true));
+            } catch {
+                button.disabled = false;
+                button.textContent = '重新加载播放器';
+            }
+        }
+        button.addEventListener('click', openPlayer);
+        
+    })();
+</script>
+
+    
+    <div class="journal-frame journal-footer-inner">
+        <div class="copy-right">
+            &copy;
+            
+                <span id="year">2022-2026</span>
+            
+            <!-- <span id="year">2022</span> -->
+            <a href="/about" target="_blank">Onefly</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/ranxi2001" target="_blank">Matery</a>
+            
+            
+            
+            
+            
+            
+            
+        </div>
+        <div class="social-link ">
+
+
+    <a href="mailto:ranxi169@gmail.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal" data-index="/search.xml">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+<script defer src="/js/search.js?v=55670d935faa"></script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!" aria-label="回到顶部">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <button type="button" id="golden-puppy" hidden aria-label="摸摸小金毛" title="摸摸小金毛"
+        data-preview="/medias/golden-puppy/rest.webp?v=e9037fced215"
+        data-model="/medias/golden-puppy/puppy.model3.json?v=c5623d29a86d"
+        data-rig="/medias/golden-puppy/puppy.moc3?v=f97f4fa2ea22"
+        data-core="/libs/cubism/live2dcubismcore.min.js?v=25ae938cb4fe">
+    <img alt="" width="536" height="430"><canvas aria-hidden="true" hidden></canvas>
+</button>
+<script defer src="/js/golden-puppy.js?v=b987570108b8"></script>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    
+    <script src="/js/matery.js?v=e993271fb6c0"></script>
+    
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    <script src="/libs/others/clicklove.js" async="async"></script>
+    
+    
+
+    
+
+    
+
+	
+    
+
+    
+
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+    <!-- Mermaid chart support -->
+    
+    
+    <script src='https://unpkg.com/mermaid@11.4.1/dist/mermaid.min.js'></script>
+    <script>
+        if (window.mermaid) {
+            mermaid.initialize({"theme":"default","startOnLoad":true});
+        }
+    </script>
+    
+
+    <!-- MathJax support for Hexo-rendered LaTeX formulas -->
+    
+    
+    <script type="text/x-mathjax-config">
+        MathJax.Hub.Config({
+            tex2jax: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+            },
+            showProcessingMessages: false,
+            messageStyle: 'none'
+        });
+    </script>
+    <script async src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+    
+
+</body>
+
+</html>

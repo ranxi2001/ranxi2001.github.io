@@ -183,3 +183,7 @@ article .card .card-image img { border-radius: 0; object-fit: cover; }
 
 /* 摘要英文单词不断词（覆盖 matery 的 break-all） */
 .articles .summary { word-break: normal; overflow-wrap: break-word; }
+
+/* 封面去灰：matery 原样式给封面图 opacity:.7 + 深色底 #222，等于一层灰蒙板，强制还原 */
+article .card-image { background-color: transparent !important; }
+article .card .card-image img { opacity: 1 !important; }

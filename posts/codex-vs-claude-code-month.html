@@ -22,7 +22,7 @@
     <meta name="twitter:title" content="Codex vs Claude Code：双持一个月的分工实录 | 孤飞的博客">
     <meta name="twitter:description" content="同时订阅 Codex 与 Claude Code 一个月后的真实分工记录：从产品形态、推理风格、长任务工作流、代码库理解、成本与生态逐项对比，给出我的双持分工表和选择决策树。结论不是二选一，而是按任务类型分工。">
     
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Codex vs Claude Code：双持一个月的分工实录","description":"同时订阅 Codex 与 Claude Code 一个月后的真实分工记录：从产品形态、推理风格、长任务工作流、代码库理解、成本与生态逐项对比，给出我的双持分工表和选择决策树。结论不是二选一，而是按任务类型分工。","url":"https://onefly.top/posts/codex-vs-claude-code-month.html","mainEntityOfPage":"https://onefly.top/posts/codex-vs-claude-code-month.html","datePublished":"2026-12-24T15:14:00.000Z","dateModified":"2026-12-25T13:34:11.815Z","inLanguage":"zh-CN","image":"https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225213243440-50228107.jpg","author":{"@type":"Person","name":"Onefly","url":"https://onefly.top/about/"},"publisher":{"@type":"Person","name":"Onefly","url":"https://onefly.top/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Codex vs Claude Code：双持一个月的分工实录","description":"同时订阅 Codex 与 Claude Code 一个月后的真实分工记录：从产品形态、推理风格、长任务工作流、代码库理解、成本与生态逐项对比，给出我的双持分工表和选择决策树。结论不是二选一，而是按任务类型分工。","url":"https://onefly.top/posts/codex-vs-claude-code-month.html","mainEntityOfPage":"https://onefly.top/posts/codex-vs-claude-code-month.html","datePublished":"2026-12-24T15:14:00.000Z","dateModified":"2026-12-25T13:36:17.179Z","inLanguage":"zh-CN","image":"https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225213243440-50228107.jpg","author":{"@type":"Person","name":"Onefly","url":"https://onefly.top/about/"},"publisher":{"@type":"Person","name":"Onefly","url":"https://onefly.top/"}}</script>
     
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
@@ -56,9 +56,9 @@
     <script src="/libs/jquery/jquery.min.js"></script>
     
 
-<meta name="generator" content="Hexo 6.3.0"><link rel="alternate" href="/atom.xml" title="孤飞的博客" type="application/atom+xml">
-
+<meta name="generator" content="Hexo 6.3.0">
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="孤飞的博客" type="application/atom+xml">
 </head>
 
 
@@ -633,7 +633,7 @@
 
         <div class="card-content article-card-content">
             <div id="articleContent">
-                <h1 id="Codex-vs-Claude-Code：双持一个月的分工实录"><a href="#Codex-vs-Claude-Code：双持一个月的分工实录" class="headerlink" title="Codex vs Claude Code：双持一个月的分工实录"></a>Codex vs Claude Code：双持一个月的分工实录</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211823270-1455113287.jpg" style="zoom:33%;" alt="Codex vs Claude Code：双持一个月的分工实录封面图"></p>
+                <h1 id="Codex-vs-Claude-Code：双持一个月的分工实录"><a href="#Codex-vs-Claude-Code：双持一个月的分工实录" class="headerlink" title="Codex vs Claude Code：双持一个月的分工实录"></a>Codex vs Claude Code：双持一个月的分工实录</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225213243440-50228107.jpg" style="zoom:33%;" alt="Codex vs Claude Code：双持一个月的分工实录封面图"></p>
 <p>过去一个月，我同时订着 ChatGPT 和 Claude 的订阅，Codex 和 Claude Code 两个终端 Agent 每天都在用。一开始是想分个高下，用到第三周我就放弃了这个问题：<strong>它们不是替代关系，是分工关系。</strong> 同一个任务交给谁，产出质量和我的介入程度差别很大；但换一类任务，优劣立刻反过来。</p>
 <p>这篇写的是使用者视角的分工实录。如果你想看的是三款终端 Agent 在架构、安全模型和 MCP 实现上的工程对比，我在 zero2Agent 教程站里单独写过一篇：<a href="https://onefly.top/zero2Agent/learn-codex/07-codex-vs-claude-code/">《Codex vs Claude Code vs DSH：三种终端 Agent 的工程对比》</a>，那篇拆实现，这篇讲用法。</p>
 <h2 id="一、产品形态：一个偏工作台，一个偏任务池"><a href="#一、产品形态：一个偏工作台，一个偏任务池" class="headerlink" title="一、产品形态：一个偏工作台，一个偏任务池"></a>一、产品形态：一个偏工作台，一个偏任务池</h2><p>Claude Code 的重心在本地：CLI 是主形态，IDE 插件和桌面端都是围绕「我坐在仓库前面和它结对」设计的。打开终端、进目录、开始对话，它对当前代码库的在场感很强。</p>

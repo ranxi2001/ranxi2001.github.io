@@ -22,7 +22,7 @@
     <meta name="twitter:title" content="让 Claude Code 跑 DeepSeek：我开源了 claude-deepseek | 孤飞的博客">
     <meta name="twitter:description" content="Claude Code 的壳，DeepSeek 的芯：claude-deepseek 用隔离配置目录加显式 --settings，一条命令让 Claude Code 接入 DeepSeek 官方接口或任意兼容网关，绕开 settings.json 静默覆盖环境变量这个坑。">
     
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"让 Claude Code 跑 DeepSeek：我开源了 claude-deepseek","description":"Claude Code 的壳，DeepSeek 的芯：claude-deepseek 用隔离配置目录加显式 --settings，一条命令让 Claude Code 接入 DeepSeek 官方接口或任意兼容网关，绕开 settings.json 静默覆盖环境变量这个坑。","url":"https://onefly.top/posts/claude-deepseek-launch.html","mainEntityOfPage":"https://onefly.top/posts/claude-deepseek-launch.html","datePublished":"2026-12-24T15:16:00.000Z","dateModified":"2026-12-25T13:34:11.821Z","inLanguage":"zh-CN","image":"https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225213247485-1797596608.jpg","author":{"@type":"Person","name":"Onefly","url":"https://onefly.top/about/"},"publisher":{"@type":"Person","name":"Onefly","url":"https://onefly.top/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"让 Claude Code 跑 DeepSeek：我开源了 claude-deepseek","description":"Claude Code 的壳，DeepSeek 的芯：claude-deepseek 用隔离配置目录加显式 --settings，一条命令让 Claude Code 接入 DeepSeek 官方接口或任意兼容网关，绕开 settings.json 静默覆盖环境变量这个坑。","url":"https://onefly.top/posts/claude-deepseek-launch.html","mainEntityOfPage":"https://onefly.top/posts/claude-deepseek-launch.html","datePublished":"2026-12-24T15:16:00.000Z","dateModified":"2026-12-25T13:36:17.179Z","inLanguage":"zh-CN","image":"https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225213247485-1797596608.jpg","author":{"@type":"Person","name":"Onefly","url":"https://onefly.top/about/"},"publisher":{"@type":"Person","name":"Onefly","url":"https://onefly.top/"}}</script>
     
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
@@ -56,9 +56,9 @@
     <script src="/libs/jquery/jquery.min.js"></script>
     
 
-<meta name="generator" content="Hexo 6.3.0"><link rel="alternate" href="/atom.xml" title="孤飞的博客" type="application/atom+xml">
-
+<meta name="generator" content="Hexo 6.3.0">
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="孤飞的博客" type="application/atom+xml">
 </head>
 
 
@@ -625,7 +625,7 @@
 
         <div class="card-content article-card-content">
             <div id="articleContent">
-                <h1 id="让-Claude-Code-跑-DeepSeek：我开源了-claude-deepseek"><a href="#让-Claude-Code-跑-DeepSeek：我开源了-claude-deepseek" class="headerlink" title="让 Claude Code 跑 DeepSeek：我开源了 claude-deepseek"></a>让 Claude Code 跑 DeepSeek：我开源了 claude-deepseek</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211820994-996239827.jpg" style="zoom:33%;" alt="让 Claude Code 跑 DeepSeek：我开源了 claude-deepseek封面图"></p>
+                <h1 id="让-Claude-Code-跑-DeepSeek：我开源了-claude-deepseek"><a href="#让-Claude-Code-跑-DeepSeek：我开源了-claude-deepseek" class="headerlink" title="让 Claude Code 跑 DeepSeek：我开源了 claude-deepseek"></a>让 Claude Code 跑 DeepSeek：我开源了 claude-deepseek</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225213247485-1797596608.jpg" style="zoom:33%;" alt="让 Claude Code 跑 DeepSeek：我开源了 claude-deepseek封面图"></p>
 <p>Claude Code 是我现在用得最顺手的编程 Agent，但它的账单也是按 Claude 官方价格走的。DeepSeek 开放了 Anthropic 兼容接口之后，一个很自然的想法是：壳子继续用 Claude Code，把模型换成 DeepSeek，成本直接降一个量级。</p>
 <p>官方文档给了手动配置的方法，看起来就是设两个环境变量的事。我照着配了，踩了一个不算大但很隐蔽的坑，于是干脆写了个启动器把它彻底解决掉，开源在 <a href="https://github.com/ranxi2001/claude-deepseek">github.com/ranxi2001/claude-deepseek</a>。这篇文章讲清楚坑在哪、工具怎么解、以及它适合谁。</p>
 <h2 id="一、坑：settings-json-会静默覆盖环境变量"><a href="#一、坑：settings-json-会静默覆盖环境变量" class="headerlink" title="一、坑：settings.json 会静默覆盖环境变量"></a>一、坑：settings.json 会静默覆盖环境变量</h2><p>手动接入的常规做法是在 shell 里导出：</p>

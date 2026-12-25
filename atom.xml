@@ -6,7 +6,7 @@
   <link href="https://onefly.top/atom.xml" rel="self"/>
   
   <link href="https://onefly.top/"/>
-  <updated>2026-12-25T13:19:01.247Z</updated>
+  <updated>2026-12-25T13:36:17.178Z</updated>
   <id>https://onefly.top/</id>
   
   <author>
@@ -21,7 +21,7 @@
     <link href="https://onefly.top/posts/rust-craft-suite-adobe.html"/>
     <id>https://onefly.top/posts/rust-craft-suite-adobe.html</id>
     <published>2026-12-25T12:40:00.000Z</published>
-    <updated>2026-12-25T13:19:01.247Z</updated>
+    <updated>2026-12-25T13:36:17.178Z</updated>
     
     
     <summary type="html">搜「Photoshop 破解版」「Acrobat 破解版」的人，真正想要的是免费、能用、来路干净的工具。storytold 团队用纯 Rust 从零重写了一整条 Adobe 对位产品线：PhotoCraft、PdfCraft、FilmCraft……本文逐个盘点成色：哪些今天就能换，哪些还得再等等。</summary>
@@ -46,7 +46,7 @@
     <link href="https://onefly.top/posts/ai-coding-bill-review.html"/>
     <id>https://onefly.top/posts/ai-coding-bill-review.html</id>
     <published>2026-12-24T15:18:00.000Z</published>
-    <updated>2026-12-25T13:34:11.809Z</updated>
+    <updated>2026-12-25T13:36:17.178Z</updated>
     
     
     <summary type="html">一个重度 AI 编程用户的月度账单复盘：按工具和任务类型拆开成本结构，讲清模型分级、Prompt 缓存与订阅和按量的临界点，附一份可直接照着做的月度复盘模板。</summary>
@@ -71,7 +71,7 @@
     <link href="https://onefly.top/posts/claude-deepseek-launch.html"/>
     <id>https://onefly.top/posts/claude-deepseek-launch.html</id>
     <published>2026-12-24T15:16:00.000Z</published>
-    <updated>2026-12-25T13:34:11.821Z</updated>
+    <updated>2026-12-25T13:36:17.179Z</updated>
     
     
     <summary type="html">Claude Code 的壳，DeepSeek 的芯：claude-deepseek 用隔离配置目录加显式 --settings，一条命令让 Claude Code 接入 DeepSeek 官方接口或任意兼容网关，绕开 settings.json 静默覆盖环境变量这个坑。</summary>
@@ -92,7 +92,7 @@
     <link href="https://onefly.top/posts/codex-vs-claude-code-month.html"/>
     <id>https://onefly.top/posts/codex-vs-claude-code-month.html</id>
     <published>2026-12-24T15:14:00.000Z</published>
-    <updated>2026-12-25T13:34:11.815Z</updated>
+    <updated>2026-12-25T13:36:17.179Z</updated>
     
     
     <summary type="html">同时订阅 Codex 与 Claude Code 一个月后的真实分工记录：从产品形态、推理风格、长任务工作流、代码库理解、成本与生态逐项对比，给出我的双持分工表和选择决策树。结论不是二选一，而是按任务类型分工。</summary>
@@ -117,7 +117,7 @@
     <link href="https://onefly.top/posts/huawei-interview-roadmap.html"/>
     <id>https://onefly.top/posts/huawei-interview-roadmap.html</id>
     <published>2026-12-24T15:12:00.000Z</published>
-    <updated>2026-12-25T13:34:11.833Z</updated>
+    <updated>2026-12-25T13:36:17.180Z</updated>
     
     
     <summary type="html">华为面试的失分点往往不在难度，而在顺序：基础没补齐就刷难题、手撕没限时练过、机考环境没提前适应。这篇文章把备考拆成基础补齐、手撕专项、真题模拟三个阶段，给出时间配比、过关标准和按岗位拆分的差异化建议。</summary>
@@ -140,7 +140,7 @@
     <link href="https://onefly.top/posts/llm-watercheck-launch.html"/>
     <id>https://onefly.top/posts/llm-watercheck-launch.html</id>
     <published>2026-12-24T15:10:00.000Z</published>
-    <updated>2026-12-25T13:34:11.827Z</updated>
+    <updated>2026-12-25T13:36:17.179Z</updated>
     
     
     <summary type="html">用 reasoning token 密度筛查 API 中转渠道的隐形降智：答案全对也藏不住推理中位数贴地板的降档签名。附开源工具 llm-watercheck 的方法设计、匿名实测对照与适用边界。</summary>

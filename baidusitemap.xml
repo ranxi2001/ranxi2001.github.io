@@ -1,6 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://onefly.top/posts/ai-infra-06-kubernetes-for-llm-inference.html</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://onefly.top/posts/ai-infra-05-edge-vla-architecture.html</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://onefly.top/posts/ai-agent-06-production-sales-agent-design.html</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://onefly.top/posts/ai-agent-05-business-logic-notes.html</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
     <loc>https://onefly.top/posts/saily-us-number-whatsapp-registration.html</loc>
     <lastmod>2026-12-25</lastmod>
   </url>

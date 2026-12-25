@@ -17,12 +17,12 @@
     <meta property="og:description" content="「一周一课」AI Agent 06 期学习笔记：以智能销售 Agent 为例，整理生产级 Agent 的需求澄清、单 Agent 与多 Agent 选型、时延优化、工具调用异常处理、记忆分层与降级容灾方案。">
     <meta property="og:url" content="https://onefly.top/posts/ai-agent-06-production-sales-agent-design.html">
     <meta property="og:site_name" content="孤飞的博客">
-    <meta property="og:image" content="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225215802264-398981951.jpg">
+    <meta property="og:image" content="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225222656659-842369728.jpg">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="AI Agent 06 期笔记：生产级智能销售 Agent 的系统设计 | 孤飞的博客">
     <meta name="twitter:description" content="「一周一课」AI Agent 06 期学习笔记：以智能销售 Agent 为例，整理生产级 Agent 的需求澄清、单 Agent 与多 Agent 选型、时延优化、工具调用异常处理、记忆分层与降级容灾方案。">
     
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"AI Agent 06 期笔记：生产级智能销售 Agent 的系统设计","description":"「一周一课」AI Agent 06 期学习笔记：以智能销售 Agent 为例，整理生产级 Agent 的需求澄清、单 Agent 与多 Agent 选型、时延优化、工具调用异常处理、记忆分层与降级容灾方案。","url":"https://onefly.top/posts/ai-agent-06-production-sales-agent-design.html","mainEntityOfPage":"https://onefly.top/posts/ai-agent-06-production-sales-agent-design.html","datePublished":"2026-12-25T14:10:00.000Z","dateModified":"2026-12-25T13:58:51.191Z","inLanguage":"zh-CN","image":"https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225215802264-398981951.jpg","author":{"@type":"Person","name":"Onefly","url":"https://onefly.top/about/"},"publisher":{"@type":"Person","name":"Onefly","url":"https://onefly.top/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"AI Agent 06 期笔记：生产级智能销售 Agent 的系统设计","description":"「一周一课」AI Agent 06 期学习笔记：以智能销售 Agent 为例，整理生产级 Agent 的需求澄清、单 Agent 与多 Agent 选型、时延优化、工具调用异常处理、记忆分层与降级容灾方案。","url":"https://onefly.top/posts/ai-agent-06-production-sales-agent-design.html","mainEntityOfPage":"https://onefly.top/posts/ai-agent-06-production-sales-agent-design.html","datePublished":"2026-12-25T14:10:00.000Z","dateModified":"2026-12-25T14:27:18.250Z","inLanguage":"zh-CN","image":"https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225222656659-842369728.jpg","author":{"@type":"Person","name":"Onefly","url":"https://onefly.top/about/"},"publisher":{"@type":"Person","name":"Onefly","url":"https://onefly.top/"}}</script>
     
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
@@ -347,7 +347,7 @@
 
 <picture class="post-cover-image">
     
-    <img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225215802264-398981951.jpg" alt="" fetchpriority="high">
+    <img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225222656659-842369728.jpg" alt="" fetchpriority="high">
 </picture>
 
 
@@ -629,7 +629,7 @@
 
         <div class="card-content article-card-content">
             <div id="articleContent">
-                <h1 id="AI-Agent-06-期笔记：生产级智能销售-Agent-的系统设计"><a href="#AI-Agent-06-期笔记：生产级智能销售-Agent-的系统设计" class="headerlink" title="AI Agent 06 期笔记：生产级智能销售 Agent 的系统设计"></a>AI Agent 06 期笔记：生产级智能销售 Agent 的系统设计</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225215802264-398981951.jpg" style="zoom:33%;" alt="AI Agent 06 期笔记：生产级智能销售 Agent 的系统设计封面图"></p>
+                <h1 id="AI-Agent-06-期笔记：生产级智能销售-Agent-的系统设计"><a href="#AI-Agent-06-期笔记：生产级智能销售-Agent-的系统设计" class="headerlink" title="AI Agent 06 期笔记：生产级智能销售 Agent 的系统设计"></a>AI Agent 06 期笔记：生产级智能销售 Agent 的系统设计</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225222656659-842369728.jpg" style="zoom:33%;" alt="AI Agent 06 期笔记：生产级智能销售 Agent 的系统设计封面图"></p>
 <blockquote>
 <p>本文是「一周一课」AI Agent 06 期（2026 年 9 月 28 日）的学习笔记。这一期以一个生产级智能销售 Agent 为完整案例，讲系统设计、落地挑战与工程优化，内容同时覆盖了 Agent 方向面试的答题思路。整理自课程智能纪要，数据与方案均来自课程分享。</p>
 </blockquote>
@@ -1189,7 +1189,7 @@
 <picture>
     
     <img class="responsive-img" alt="AI Infra 05 期笔记：端侧 VLA 的理想架构与落地挑战" loading="lazy" decoding="async"
-         src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225215811428-1697198064.jpg">
+         src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225222706399-755590412.jpg">
 </picture>
 
 
@@ -1251,7 +1251,7 @@
 <picture>
     
     <img class="responsive-img" alt="AI Agent 05 期笔记：AI 产品的商业逻辑" loading="lazy" decoding="async"
-         src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225215757992-763099547.jpg">
+         src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225222645368-568802223.jpg">
 </picture>
 
 

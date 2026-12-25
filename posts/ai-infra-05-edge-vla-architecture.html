@@ -17,12 +17,12 @@
     <meta property="og:description" content="「一周一课」AI Infra 05 期学习笔记：拆解端侧 VLM/VLA 的选型逻辑、两段式过渡架构的缺陷、理想 VLA 的五大核心特性，以及规模化落地的三大挑战与智驾行业竞争逻辑。">
     <meta property="og:url" content="https://onefly.top/posts/ai-infra-05-edge-vla-architecture.html">
     <meta property="og:site_name" content="孤飞的博客">
-    <meta property="og:image" content="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225215811428-1697198064.jpg">
+    <meta property="og:image" content="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225222706399-755590412.jpg">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="AI Infra 05 期笔记：端侧 VLA 的理想架构与落地挑战 | 孤飞的博客">
     <meta name="twitter:description" content="「一周一课」AI Infra 05 期学习笔记：拆解端侧 VLM/VLA 的选型逻辑、两段式过渡架构的缺陷、理想 VLA 的五大核心特性，以及规模化落地的三大挑战与智驾行业竞争逻辑。">
     
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"AI Infra 05 期笔记：端侧 VLA 的理想架构与落地挑战","description":"「一周一课」AI Infra 05 期学习笔记：拆解端侧 VLM/VLA 的选型逻辑、两段式过渡架构的缺陷、理想 VLA 的五大核心特性，以及规模化落地的三大挑战与智驾行业竞争逻辑。","url":"https://onefly.top/posts/ai-infra-05-edge-vla-architecture.html","mainEntityOfPage":"https://onefly.top/posts/ai-infra-05-edge-vla-architecture.html","datePublished":"2026-12-25T14:15:00.000Z","dateModified":"2026-12-25T13:59:07.843Z","inLanguage":"zh-CN","image":"https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225215811428-1697198064.jpg","author":{"@type":"Person","name":"Onefly","url":"https://onefly.top/about/"},"publisher":{"@type":"Person","name":"Onefly","url":"https://onefly.top/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"AI Infra 05 期笔记：端侧 VLA 的理想架构与落地挑战","description":"「一周一课」AI Infra 05 期学习笔记：拆解端侧 VLM/VLA 的选型逻辑、两段式过渡架构的缺陷、理想 VLA 的五大核心特性，以及规模化落地的三大挑战与智驾行业竞争逻辑。","url":"https://onefly.top/posts/ai-infra-05-edge-vla-architecture.html","mainEntityOfPage":"https://onefly.top/posts/ai-infra-05-edge-vla-architecture.html","datePublished":"2026-12-25T14:15:00.000Z","dateModified":"2026-12-25T14:27:18.252Z","inLanguage":"zh-CN","image":"https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225222706399-755590412.jpg","author":{"@type":"Person","name":"Onefly","url":"https://onefly.top/about/"},"publisher":{"@type":"Person","name":"Onefly","url":"https://onefly.top/"}}</script>
     
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
@@ -347,7 +347,7 @@
 
 <picture class="post-cover-image">
     
-    <img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225215811428-1697198064.jpg" alt="" fetchpriority="high">
+    <img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225222706399-755590412.jpg" alt="" fetchpriority="high">
 </picture>
 
 
@@ -629,7 +629,7 @@
 
         <div class="card-content article-card-content">
             <div id="articleContent">
-                <h1 id="AI-Infra-05-期笔记：端侧-VLA-的理想架构与落地挑战"><a href="#AI-Infra-05-期笔记：端侧-VLA-的理想架构与落地挑战" class="headerlink" title="AI Infra 05 期笔记：端侧 VLA 的理想架构与落地挑战"></a>AI Infra 05 期笔记：端侧 VLA 的理想架构与落地挑战</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225215811428-1697198064.jpg" style="zoom:33%;" alt="AI Infra 05 期笔记：端侧 VLA 的理想架构与落地挑战封面图"></p>
+                <h1 id="AI-Infra-05-期笔记：端侧-VLA-的理想架构与落地挑战"><a href="#AI-Infra-05-期笔记：端侧-VLA-的理想架构与落地挑战" class="headerlink" title="AI Infra 05 期笔记：端侧 VLA 的理想架构与落地挑战"></a>AI Infra 05 期笔记：端侧 VLA 的理想架构与落地挑战</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225222706399-755590412.jpg" style="zoom:33%;" alt="AI Infra 05 期笔记：端侧 VLA 的理想架构与落地挑战封面图"></p>
 <blockquote>
 <p>本文是「一周一课」AI Infra 05 期（2026 年 9 月 26 日）的学习笔记，主题是端侧 VLM/VLA 与世界模型：为什么端侧 infra 值得做、智驾场景的模型如何选型、理想中的 VLA 架构长什么样、离规模化落地还差什么。整理自课程智能纪要，案例与指标来自课程分享。</p>
 </blockquote>
@@ -1191,7 +1191,7 @@
 <picture>
     
     <img class="responsive-img" alt="AI Infra 06 期笔记：大模型推理为什么需要 Kubernetes" loading="lazy" decoding="async"
-         src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225215814751-1135662168.jpg">
+         src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225222713417-345184039.jpg">
 </picture>
 
 
@@ -1253,7 +1253,7 @@
 <picture>
     
     <img class="responsive-img" alt="AI Agent 06 期笔记：生产级智能销售 Agent 的系统设计" loading="lazy" decoding="async"
-         src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225215802264-398981951.jpg">
+         src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225222656659-842369728.jpg">
 </picture>
 
 

@@ -17,12 +17,12 @@
     <meta property="og:description" content="从自回归推理的计算与访存特征出发，推导推理引擎、Kubernetes 资源调度和流量网关的职责，分析 KV 缓存与 PD 分离的跨层取舍，并给出面向 Go 与云原生工程的最小实验路径。">
     <meta property="og:url" content="https://onefly.top/posts/llm-inference-infra-system-design.html">
     <meta property="og:site_name" content="孤飞的博客">
-    <meta property="og:image" content="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211836696-1026730220.jpg">
+    <meta property="og:image" content="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225213307112-903045806.jpg">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="推理 Infra：从计算特征推导系统架构 | 孤飞的博客">
     <meta name="twitter:description" content="从自回归推理的计算与访存特征出发，推导推理引擎、Kubernetes 资源调度和流量网关的职责，分析 KV 缓存与 PD 分离的跨层取舍，并给出面向 Go 与云原生工程的最小实验路径。">
     
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"推理 Infra：从计算特征推导系统架构","description":"从自回归推理的计算与访存特征出发，推导推理引擎、Kubernetes 资源调度和流量网关的职责，分析 KV 缓存与 PD 分离的跨层取舍，并给出面向 Go 与云原生工程的最小实验路径。","url":"https://onefly.top/posts/llm-inference-infra-system-design.html","mainEntityOfPage":"https://onefly.top/posts/llm-inference-infra-system-design.html","datePublished":"2026-09-15T07:45:03.000Z","dateModified":"2026-12-25T13:19:01.202Z","inLanguage":"zh-CN","image":"https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211836696-1026730220.jpg","author":{"@type":"Person","name":"Onefly","url":"https://onefly.top/about/"},"publisher":{"@type":"Person","name":"Onefly","url":"https://onefly.top/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"推理 Infra：从计算特征推导系统架构","description":"从自回归推理的计算与访存特征出发，推导推理引擎、Kubernetes 资源调度和流量网关的职责，分析 KV 缓存与 PD 分离的跨层取舍，并给出面向 Go 与云原生工程的最小实验路径。","url":"https://onefly.top/posts/llm-inference-infra-system-design.html","mainEntityOfPage":"https://onefly.top/posts/llm-inference-infra-system-design.html","datePublished":"2026-09-15T07:45:03.000Z","dateModified":"2026-12-25T13:34:45.535Z","inLanguage":"zh-CN","image":"https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225213307112-903045806.jpg","author":{"@type":"Person","name":"Onefly","url":"https://onefly.top/about/"},"publisher":{"@type":"Person","name":"Onefly","url":"https://onefly.top/"}}</script>
     
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
@@ -347,7 +347,7 @@
 
 <picture class="post-cover-image">
     
-    <img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211836696-1026730220.jpg" alt="" fetchpriority="high">
+    <img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225213307112-903045806.jpg" alt="" fetchpriority="high">
 </picture>
 
 
@@ -633,7 +633,7 @@
 
         <div class="card-content article-card-content">
             <div id="articleContent">
-                <h1 id="推理-Infra：从计算特征推导系统架构"><a href="#推理-Infra：从计算特征推导系统架构" class="headerlink" title="推理 Infra：从计算特征推导系统架构"></a>推理 Infra：从计算特征推导系统架构</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211836696-1026730220.jpg" style="zoom:33%;" alt="推理 Infra：从计算特征推导系统架构封面图"></p>
+                <h1 id="推理-Infra：从计算特征推导系统架构"><a href="#推理-Infra：从计算特征推导系统架构" class="headerlink" title="推理 Infra：从计算特征推导系统架构"></a>推理 Infra：从计算特征推导系统架构</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225213307112-903045806.jpg" style="zoom:33%;" alt="推理 Infra：从计算特征推导系统架构封面图"></p>
 <p>推理系统不应从组件名开始，而应先问三个问题：一次请求怎样消耗算力和显存，哪些状态能复用，用户能等多久。<strong>架构是这些约束推出来的分工，不是产品清单。</strong></p>
 <p>本文讨论常见 decoder-only、自回归 Transformer，不把结论直接套到所有多模态或非自回归模型。</p>
 <h2 id="一、先看-prefill-和-decode"><a href="#一、先看-prefill-和-decode" class="headerlink" title="一、先看 prefill 和 decode"></a>一、先看 prefill 和 decode</h2><p>Prefill 处理输入 token。已知输入可以并行计算，长输入通常更容易利用 GPU 的矩阵计算能力，并建立生成所需的历史 KV。</p>
@@ -1244,7 +1244,7 @@
 <picture>
     
     <img class="responsive-img" alt="用 Saily 美国号码注册 WhatsApp 的实测记录" loading="lazy" decoding="async"
-         src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211833491-61262475.jpg">
+         src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225213319479-1311712541.jpg">
 </picture>
 
 
@@ -1310,7 +1310,7 @@
 <picture>
     
     <img class="responsive-img" alt="Agent 走向生产：从任务完成到证据闭环" loading="lazy" decoding="async"
-         src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211838908-410440008.jpg">
+         src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225213325250-1161310373.jpg">
 </picture>
 
 

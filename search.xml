@@ -21315,7 +21315,7 @@ FNR = \frac{FN}{TP + FN}
   <entry>
     <title>Agent 走向生产：从任务完成到证据闭环</title>
     <url>/posts/agent-production-evidence-loop.html</url>
-    <content><![CDATA[<h1 id="Agent-走向生产：从任务完成到证据闭环"><a href="#Agent-走向生产：从任务完成到证据闭环" class="headerlink" title="Agent 走向生产：从任务完成到证据闭环"></a>Agent 走向生产：从任务完成到证据闭环</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211838908-410440008.jpg" style="zoom:33%;" alt="Agent 走向生产：从任务完成到证据闭环封面图"></p>
+    <content><![CDATA[<h1 id="Agent-走向生产：从任务完成到证据闭环"><a href="#Agent-走向生产：从任务完成到证据闭环" class="headerlink" title="Agent 走向生产：从任务完成到证据闭环"></a>Agent 走向生产：从任务完成到证据闭环</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225213325250-1161310373.jpg" style="zoom:33%;" alt="Agent 走向生产：从任务完成到证据闭环封面图"></p>
 <p>一个 Agent 能调用工具、输出 JSON，只能说明流程跑通。生产系统还要回答：结果有依据吗？工具失败有没有被掩盖？修改之后，正常任务会不会反而变差？</p>
 <p><strong>可信的 Agent，需要把业务判断、错误处理和效果验证连起来。</strong> 下文用风险事件抽取说明这条路径。企业名称、故障和视频片段均为教学模拟，不代表实际项目测量。</p>
 <h2 id="一、先定义什么算完成"><a href="#一、先定义什么算完成" class="headerlink" title="一、先定义什么算完成"></a>一、先定义什么算完成</h2><p>假设原文说：“9 月 1 日，乙市某设备公司暂停生产，原因不明。”模型很容易填出时间、地点、企业和事件类型，但字段完整不等于事实正确。</p>
@@ -21401,7 +21401,7 @@ FNR = \frac{FN}{TP + FN}
   <entry>
     <title>LoopRec：戴耳机也能录下面试的 Mac 音频复盘工具</title>
     <url>/posts/looprec-mac-interview-audio-recorder.html</url>
-    <content><![CDATA[<p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211851003-770302032.jpg" style="zoom:33%;" alt="LoopRec 面试录音复盘封面图"></p>
+    <content><![CDATA[<p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225213256891-1658790003.jpg" style="zoom:33%;" alt="LoopRec 面试录音复盘封面图"></p>
 <p>很多线上面试结束后，真正让人遗憾的不是没有回答好，而是面试官的问题、自己的回答和当时的追问，很快只剩下一份不完整的记忆。</p>
 <p>如果你需要在公司、共享办公空间或宿舍参加面试，又没有一间可以外放声音的独立会议室，LoopRec 提供了一种更适合 Mac 用户的复盘方式：<strong>戴耳机参加面试，同时录制 Mac 播放的系统声音与自己的麦克风输入。</strong></p>
 <p><a href="https://apps.apple.com/app/looprec/id6804381074">在 Mac App Store 下载 LoopRec</a></p>
@@ -21499,7 +21499,7 @@ FNR = \frac{FN}{TP + FN}
   <entry>
     <title>上下文工程：Agent 长程任务的缓存、压缩与回放</title>
     <url>/posts/agent-context-engineering-cache-compaction.html</url>
-    <content><![CDATA[<h1 id="上下文工程：Agent-长程任务的缓存、压缩与回放"><a href="#上下文工程：Agent-长程任务的缓存、压缩与回放" class="headerlink" title="上下文工程：Agent 长程任务的缓存、压缩与回放"></a>上下文工程：Agent 长程任务的缓存、压缩与回放</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211856216-693313268.jpg" style="zoom:33%;" alt="上下文工程：Agent 长程任务的缓存、压缩与回放封面图"></p>
+    <content><![CDATA[<h1 id="上下文工程：Agent-长程任务的缓存、压缩与回放"><a href="#上下文工程：Agent-长程任务的缓存、压缩与回放" class="headerlink" title="上下文工程：Agent 长程任务的缓存、压缩与回放"></a>上下文工程：Agent 长程任务的缓存、压缩与回放</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225213301079-239054423.jpg" style="zoom:33%;" alt="上下文工程：Agent 长程任务的缓存、压缩与回放封面图"></p>
 <p>Agent 与大模型之间没有另一条隐藏的通信通道。模型能看到什么、记住什么、调用什么工具、如何理解上一步结果，最终都要通过上下文传递。因此，上下文不是简单地“把更多内容塞给模型”，而是在有限窗口中动态组织一组最相关、最稳定、最可回放的信息。</p>
 <p>本文以一场关于 Agent 上下文管理的技术分享为基础，重点整理四个问题：为什么 KV Cache 命中率重要，长上下文应该怎样压缩，如何避免长程任务发生偏移，以及如何用事件日志和回放机制支撑一个可维护的 Harness。</p>
 <h2 id="一、上下文工程不等于-Prompt-Engineering"><a href="#一、上下文工程不等于-Prompt-Engineering" class="headerlink" title="一、上下文工程不等于 Prompt Engineering"></a>一、上下文工程不等于 Prompt Engineering</h2><p>Prompt Engineering 更关注单次输入输出：如何写一条系统指令、加入哪些 Few-shot 示例，让模型在一次请求中完成目标。</p>
@@ -21629,7 +21629,7 @@ FNR = \frac{FN}{TP + FN}
   <entry>
     <title>推理 Infra：从计算特征推导系统架构</title>
     <url>/posts/llm-inference-infra-system-design.html</url>
-    <content><![CDATA[<h1 id="推理-Infra：从计算特征推导系统架构"><a href="#推理-Infra：从计算特征推导系统架构" class="headerlink" title="推理 Infra：从计算特征推导系统架构"></a>推理 Infra：从计算特征推导系统架构</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211836696-1026730220.jpg" style="zoom:33%;" alt="推理 Infra：从计算特征推导系统架构封面图"></p>
+    <content><![CDATA[<h1 id="推理-Infra：从计算特征推导系统架构"><a href="#推理-Infra：从计算特征推导系统架构" class="headerlink" title="推理 Infra：从计算特征推导系统架构"></a>推理 Infra：从计算特征推导系统架构</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225213307112-903045806.jpg" style="zoom:33%;" alt="推理 Infra：从计算特征推导系统架构封面图"></p>
 <p>推理系统不应从组件名开始，而应先问三个问题：一次请求怎样消耗算力和显存，哪些状态能复用，用户能等多久。<strong>架构是这些约束推出来的分工，不是产品清单。</strong></p>
 <p>本文讨论常见 decoder-only、自回归 Transformer，不把结论直接套到所有多模态或非自回归模型。</p>
 <h2 id="一、先看-prefill-和-decode"><a href="#一、先看-prefill-和-decode" class="headerlink" title="一、先看 prefill 和 decode"></a>一、先看 prefill 和 decode</h2><p>Prefill 处理输入 token。已知输入可以并行计算，长输入通常更容易利用 GPU 的矩阵计算能力，并建立生成所需的历史 KV。</p>
@@ -21717,7 +21717,7 @@ FNR = \frac{FN}{TP + FN}
   <entry>
     <title>端侧 AI Infra：VLM 推理优化与软硬件协同</title>
     <url>/posts/edge-ai-infra-vlm-inference-optimization.html</url>
-    <content><![CDATA[<h1 id="端侧-AI-Infra：VLM-推理优化与软硬件协同"><a href="#端侧-AI-Infra：VLM-推理优化与软硬件协同" class="headerlink" title="端侧 AI Infra：VLM 推理优化与软硬件协同"></a>端侧 AI Infra：VLM 推理优化与软硬件协同</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211853317-879009094.jpg" style="zoom:33%;" alt="端侧 AI Infra：VLM 推理优化与软硬件协同封面图"></p>
+    <content><![CDATA[<h1 id="端侧-AI-Infra：VLM-推理优化与软硬件协同"><a href="#端侧-AI-Infra：VLM-推理优化与软硬件协同" class="headerlink" title="端侧 AI Infra：VLM 推理优化与软硬件协同"></a>端侧 AI Infra：VLM 推理优化与软硬件协同</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225213310159-256913300.jpg" style="zoom:33%;" alt="端侧 AI Infra：VLM 推理优化与软硬件协同封面图"></p>
 <p>在机器人、自动驾驶和无人机系统中，多模态模型的价值不只取决于回答是否准确，还取决于它能否在规定时间内稳定地产生动作。一个模型即使离线评测很好，如果首 Token 延迟过高、设备持续运行后降频，或者一次异常会沿着规划链路扩散，仍然很难成为可用的产品能力。</p>
 <p>端侧 AI Infra 的核心工作，就是把模型、运行时、芯片、数据搬运和业务安全约束放到同一个系统里分析。本文以一次面向端侧推理的技术分享为基础，整理一套可迁移的分析框架；其中的时间和收益数字是典型示例，不能直接视为所有硬件和模型的固定结论。</p>
 <h2 id="一、先定义目标：端到端时延，而不是单点速度"><a href="#一、先定义目标：端到端时延，而不是单点速度" class="headerlink" title="一、先定义目标：端到端时延，而不是单点速度"></a>一、先定义目标：端到端时延，而不是单点速度</h2><p>机器人控制通常以固定频率接收和处理输入。假设系统需要以 10 Hz 工作，那么从图像采集、预处理、模型推理到动作下发的端到端时间就需要控制在约 100 毫秒以内。更高频的控制回路还会提出更严格的要求。</p>

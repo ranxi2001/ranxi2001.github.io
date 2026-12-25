@@ -17,12 +17,12 @@
     <meta property="og:description" content="上下文是 Agent 与大模型之间的核心桥梁。本文从 KV Cache 命中率出发，整理上下文装配、压缩、长程任务稳定性、事件日志与回放机制的工程方法。">
     <meta property="og:url" content="https://onefly.top/posts/agent-context-engineering-cache-compaction.html">
     <meta property="og:site_name" content="孤飞的博客">
-    <meta property="og:image" content="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211856216-693313268.jpg">
+    <meta property="og:image" content="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225213301079-239054423.jpg">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="上下文工程：Agent 长程任务的缓存、压缩与回放 | 孤飞的博客">
     <meta name="twitter:description" content="上下文是 Agent 与大模型之间的核心桥梁。本文从 KV Cache 命中率出发，整理上下文装配、压缩、长程任务稳定性、事件日志与回放机制的工程方法。">
     
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"上下文工程：Agent 长程任务的缓存、压缩与回放","description":"上下文是 Agent 与大模型之间的核心桥梁。本文从 KV Cache 命中率出发，整理上下文装配、压缩、长程任务稳定性、事件日志与回放机制的工程方法。","url":"https://onefly.top/posts/agent-context-engineering-cache-compaction.html","mainEntityOfPage":"https://onefly.top/posts/agent-context-engineering-cache-compaction.html","datePublished":"2026-09-08T01:00:00.000Z","dateModified":"2026-12-25T13:19:01.194Z","inLanguage":"zh-CN","image":"https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211856216-693313268.jpg","author":{"@type":"Person","name":"Onefly","url":"https://onefly.top/about/"},"publisher":{"@type":"Person","name":"Onefly","url":"https://onefly.top/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"上下文工程：Agent 长程任务的缓存、压缩与回放","description":"上下文是 Agent 与大模型之间的核心桥梁。本文从 KV Cache 命中率出发，整理上下文装配、压缩、长程任务稳定性、事件日志与回放机制的工程方法。","url":"https://onefly.top/posts/agent-context-engineering-cache-compaction.html","mainEntityOfPage":"https://onefly.top/posts/agent-context-engineering-cache-compaction.html","datePublished":"2026-09-08T01:00:00.000Z","dateModified":"2026-12-25T13:34:45.535Z","inLanguage":"zh-CN","image":"https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225213301079-239054423.jpg","author":{"@type":"Person","name":"Onefly","url":"https://onefly.top/about/"},"publisher":{"@type":"Person","name":"Onefly","url":"https://onefly.top/"}}</script>
     
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
@@ -347,7 +347,7 @@
 
 <picture class="post-cover-image">
     
-    <img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211856216-693313268.jpg" alt="" fetchpriority="high">
+    <img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225213301079-239054423.jpg" alt="" fetchpriority="high">
 </picture>
 
 
@@ -633,7 +633,7 @@
 
         <div class="card-content article-card-content">
             <div id="articleContent">
-                <h1 id="上下文工程：Agent-长程任务的缓存、压缩与回放"><a href="#上下文工程：Agent-长程任务的缓存、压缩与回放" class="headerlink" title="上下文工程：Agent 长程任务的缓存、压缩与回放"></a>上下文工程：Agent 长程任务的缓存、压缩与回放</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211856216-693313268.jpg" style="zoom:33%;" alt="上下文工程：Agent 长程任务的缓存、压缩与回放封面图"></p>
+                <h1 id="上下文工程：Agent-长程任务的缓存、压缩与回放"><a href="#上下文工程：Agent-长程任务的缓存、压缩与回放" class="headerlink" title="上下文工程：Agent 长程任务的缓存、压缩与回放"></a>上下文工程：Agent 长程任务的缓存、压缩与回放</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225213301079-239054423.jpg" style="zoom:33%;" alt="上下文工程：Agent 长程任务的缓存、压缩与回放封面图"></p>
 <p>Agent 与大模型之间没有另一条隐藏的通信通道。模型能看到什么、记住什么、调用什么工具、如何理解上一步结果，最终都要通过上下文传递。因此，上下文不是简单地“把更多内容塞给模型”，而是在有限窗口中动态组织一组最相关、最稳定、最可回放的信息。</p>
 <p>本文以一场关于 Agent 上下文管理的技术分享为基础，重点整理四个问题：为什么 KV Cache 命中率重要，长上下文应该怎样压缩，如何避免长程任务发生偏移，以及如何用事件日志和回放机制支撑一个可维护的 Harness。</p>
 <h2 id="一、上下文工程不等于-Prompt-Engineering"><a href="#一、上下文工程不等于-Prompt-Engineering" class="headerlink" title="一、上下文工程不等于 Prompt Engineering"></a>一、上下文工程不等于 Prompt Engineering</h2><p>Prompt Engineering 更关注单次输入输出：如何写一条系统指令、加入哪些 Few-shot 示例，让模型在一次请求中完成目标。</p>
@@ -1286,7 +1286,7 @@
 <picture>
     
     <img class="responsive-img" alt="LoopRec：戴耳机也能录下面试的 Mac 音频复盘工具" loading="lazy" decoding="async"
-         src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211851003-770302032.jpg">
+         src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225213256891-1658790003.jpg">
 </picture>
 
 
@@ -1352,7 +1352,7 @@
 <picture>
     
     <img class="responsive-img" alt="端侧 AI Infra：VLM 推理优化与软硬件协同" loading="lazy" decoding="async"
-         src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211853317-879009094.jpg">
+         src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225213310159-256913300.jpg">
 </picture>
 
 

@@ -17,12 +17,12 @@
     <meta property="og:description" content="Claude Code 的壳，DeepSeek 的芯：claude-deepseek 用隔离配置目录加显式 --settings，一条命令让 Claude Code 接入 DeepSeek 官方接口或任意兼容网关，绕开 settings.json 静默覆盖环境变量这个坑。">
     <meta property="og:url" content="https://onefly.top/posts/claude-deepseek-launch.html">
     <meta property="og:site_name" content="孤飞的博客">
-    <meta property="og:image" content="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211820994-996239827.jpg">
+    <meta property="og:image" content="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225231052812-299427122.png">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="让 Claude Code 跑 DeepSeek：我开源了 claude-deepseek | 孤飞的博客">
     <meta name="twitter:description" content="Claude Code 的壳，DeepSeek 的芯：claude-deepseek 用隔离配置目录加显式 --settings，一条命令让 Claude Code 接入 DeepSeek 官方接口或任意兼容网关，绕开 settings.json 静默覆盖环境变量这个坑。">
     
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"让 Claude Code 跑 DeepSeek：我开源了 claude-deepseek","description":"Claude Code 的壳，DeepSeek 的芯：claude-deepseek 用隔离配置目录加显式 --settings，一条命令让 Claude Code 接入 DeepSeek 官方接口或任意兼容网关，绕开 settings.json 静默覆盖环境变量这个坑。","url":"https://onefly.top/posts/claude-deepseek-launch.html","mainEntityOfPage":"https://onefly.top/posts/claude-deepseek-launch.html","datePublished":"2026-12-24T15:16:00.000Z","dateModified":"2026-12-25T13:51:40.880Z","inLanguage":"zh-CN","image":"https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211820994-996239827.jpg","author":{"@type":"Person","name":"Onefly","url":"https://onefly.top/about/"},"publisher":{"@type":"Person","name":"Onefly","url":"https://onefly.top/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"让 Claude Code 跑 DeepSeek：我开源了 claude-deepseek","description":"Claude Code 的壳，DeepSeek 的芯：claude-deepseek 用隔离配置目录加显式 --settings，一条命令让 Claude Code 接入 DeepSeek 官方接口或任意兼容网关，绕开 settings.json 静默覆盖环境变量这个坑。","url":"https://onefly.top/posts/claude-deepseek-launch.html","mainEntityOfPage":"https://onefly.top/posts/claude-deepseek-launch.html","datePublished":"2026-12-24T15:16:00.000Z","dateModified":"2026-12-25T15:12:01.786Z","inLanguage":"zh-CN","image":"https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225231052812-299427122.png","author":{"@type":"Person","name":"Onefly","url":"https://onefly.top/about/"},"publisher":{"@type":"Person","name":"Onefly","url":"https://onefly.top/"}}</script>
     
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
@@ -347,7 +347,7 @@
 
 <picture class="post-cover-image">
     
-    <img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211820994-996239827.jpg" alt="" fetchpriority="high">
+    <img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225231052812-299427122.png" alt="" fetchpriority="high">
 </picture>
 
 
@@ -625,7 +625,7 @@
 
         <div class="card-content article-card-content">
             <div id="articleContent">
-                <h1 id="让-Claude-Code-跑-DeepSeek：我开源了-claude-deepseek"><a href="#让-Claude-Code-跑-DeepSeek：我开源了-claude-deepseek" class="headerlink" title="让 Claude Code 跑 DeepSeek：我开源了 claude-deepseek"></a>让 Claude Code 跑 DeepSeek：我开源了 claude-deepseek</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211820994-996239827.jpg" style="zoom:33%;" alt="让 Claude Code 跑 DeepSeek：我开源了 claude-deepseek封面图"></p>
+                <h1 id="让-Claude-Code-跑-DeepSeek：我开源了-claude-deepseek"><a href="#让-Claude-Code-跑-DeepSeek：我开源了-claude-deepseek" class="headerlink" title="让 Claude Code 跑 DeepSeek：我开源了 claude-deepseek"></a>让 Claude Code 跑 DeepSeek：我开源了 claude-deepseek</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225231052812-299427122.png" style="zoom:33%;" alt="让 Claude Code 跑 DeepSeek：我开源了 claude-deepseek封面图"></p>
 <p>Claude Code 是我现在用得最顺手的编程 Agent，但它的账单也是按 Claude 官方价格走的。DeepSeek 开放了 Anthropic 兼容接口之后，一个很自然的想法是：壳子继续用 Claude Code，把模型换成 DeepSeek，成本直接降一个量级。</p>
 <p>官方文档给了手动配置的方法，看起来就是设两个环境变量的事。我照着配了，踩了一个不算大但很隐蔽的坑，于是干脆写了个启动器把它彻底解决掉，开源在 <a href="https://github.com/ranxi2001/claude-deepseek">github.com/ranxi2001/claude-deepseek</a>。这篇文章讲清楚坑在哪、工具怎么解、以及它适合谁。</p>
 <h2 id="一、坑：settings-json-会静默覆盖环境变量"><a href="#一、坑：settings-json-会静默覆盖环境变量" class="headerlink" title="一、坑：settings.json 会静默覆盖环境变量"></a>一、坑：settings.json 会静默覆盖环境变量</h2><p>手动接入的常规做法是在 shell 里导出：</p>
@@ -1236,7 +1236,7 @@ API key for this endpoint: （输入该网关的 Key）<span aria-hidden="true" 
 <picture>
     
     <img class="responsive-img" alt="AI 编程账单复盘：钱都花在哪了" loading="lazy" decoding="async"
-         src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211806435-1054361809.jpg">
+         src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225231037102-2098060804.png">
 </picture>
 
 
@@ -1302,7 +1302,7 @@ API key for this endpoint: （输入该网关的 Key）<span aria-hidden="true" 
 <picture>
     
     <img class="responsive-img" alt="Codex vs Claude Code：双持一个月的分工实录" loading="lazy" decoding="async"
-         src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211823270-1455113287.jpg">
+         src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225231045113-1162284691.png">
 </picture>
 
 

@@ -17,12 +17,12 @@
     <meta property="og:description" content="用 reasoning token 密度筛查 API 中转渠道的隐形降智：答案全对也藏不住推理中位数贴地板的降档签名。附开源工具 llm-watercheck 的方法设计、匿名实测对照与适用边界。">
     <meta property="og:url" content="https://onefly.top/posts/llm-watercheck-launch.html">
     <meta property="og:site_name" content="孤飞的博客">
-    <meta property="og:image" content="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211828599-1671054929.jpg">
+    <meta property="og:image" content="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225231100945-365384984.png">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="LLM 掺水检测：我开源了 llm-watercheck | 孤飞的博客">
     <meta name="twitter:description" content="用 reasoning token 密度筛查 API 中转渠道的隐形降智：答案全对也藏不住推理中位数贴地板的降档签名。附开源工具 llm-watercheck 的方法设计、匿名实测对照与适用边界。">
     
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"LLM 掺水检测：我开源了 llm-watercheck","description":"用 reasoning token 密度筛查 API 中转渠道的隐形降智：答案全对也藏不住推理中位数贴地板的降档签名。附开源工具 llm-watercheck 的方法设计、匿名实测对照与适用边界。","url":"https://onefly.top/posts/llm-watercheck-launch.html","mainEntityOfPage":"https://onefly.top/posts/llm-watercheck-launch.html","datePublished":"2026-12-24T15:10:00.000Z","dateModified":"2026-12-25T13:51:40.882Z","inLanguage":"zh-CN","image":"https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211828599-1671054929.jpg","author":{"@type":"Person","name":"Onefly","url":"https://onefly.top/about/"},"publisher":{"@type":"Person","name":"Onefly","url":"https://onefly.top/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"LLM 掺水检测：我开源了 llm-watercheck","description":"用 reasoning token 密度筛查 API 中转渠道的隐形降智：答案全对也藏不住推理中位数贴地板的降档签名。附开源工具 llm-watercheck 的方法设计、匿名实测对照与适用边界。","url":"https://onefly.top/posts/llm-watercheck-launch.html","mainEntityOfPage":"https://onefly.top/posts/llm-watercheck-launch.html","datePublished":"2026-12-24T15:10:00.000Z","dateModified":"2026-12-25T15:12:01.789Z","inLanguage":"zh-CN","image":"https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225231100945-365384984.png","author":{"@type":"Person","name":"Onefly","url":"https://onefly.top/about/"},"publisher":{"@type":"Person","name":"Onefly","url":"https://onefly.top/"}}</script>
     
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
@@ -347,7 +347,7 @@
 
 <picture class="post-cover-image">
     
-    <img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211828599-1671054929.jpg" alt="" fetchpriority="high">
+    <img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225231100945-365384984.png" alt="" fetchpriority="high">
 </picture>
 
 
@@ -629,7 +629,7 @@
 
         <div class="card-content article-card-content">
             <div id="articleContent">
-                <h1 id="LLM-掺水检测：我开源了-llm-watercheck"><a href="#LLM-掺水检测：我开源了-llm-watercheck" class="headerlink" title="LLM 掺水检测：我开源了 llm-watercheck"></a>LLM 掺水检测：我开源了 llm-watercheck</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211828599-1671054929.jpg" style="zoom:33%;" alt="LLM 掺水检测：我开源了 llm-watercheck封面图"></p>
+                <h1 id="LLM-掺水检测：我开源了-llm-watercheck"><a href="#LLM-掺水检测：我开源了-llm-watercheck" class="headerlink" title="LLM 掺水检测：我开源了 llm-watercheck"></a>LLM 掺水检测：我开源了 llm-watercheck</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225231100945-365384984.png" style="zoom:33%;" alt="LLM 掺水检测：我开源了 llm-watercheck封面图"></p>
 <p>项目地址：<a href="https://github.com/ranxi2001/llm-watercheck">https://github.com/ranxi2001/llm-watercheck</a> （MIT）</p>
 <h2 id="中转市场的信息不对称"><a href="#中转市场的信息不对称" class="headerlink" title="中转市场的信息不对称"></a>中转市场的信息不对称</h2><p>这两年用第三方 API 中转的人越来越多。卖家挂着「官key」「满血版」的牌子转售前沿推理模型，买家拿到 key 之后，除了把业务接上去跑，其实没有太多手段验证自己买到的到底是不是那个模型。</p>
 <p>动手脚的方式并不复杂：你传的 <code>reasoning_effort</code> 在服务端被压低，传什么都没用；请求被路由到更便宜的、推理受限的池子；或者你的 prompt 里被塞进一段模板，白白多出几千 input token。共同点是：<strong>业务照跑，答案照出，账单照扣</strong>，只有推理过程被悄悄削掉了一截。</p>
@@ -1374,7 +1374,7 @@ python3 watercheck.py <span class="token punctuation">\</span>
 <picture>
     
     <img class="responsive-img" alt="用 Saily 美国号码注册 WhatsApp 的实测记录" loading="lazy" decoding="async"
-         src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211833491-61262475.jpg">
+         src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225231141074-183739824.png">
 </picture>
 
 

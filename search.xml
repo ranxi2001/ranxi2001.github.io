@@ -21315,7 +21315,7 @@ FNR = \frac{FN}{TP + FN}
   <entry>
     <title>Agent 走向生产：从任务完成到证据闭环</title>
     <url>/posts/agent-production-evidence-loop.html</url>
-    <content><![CDATA[<h1 id="Agent-走向生产：从任务完成到证据闭环"><a href="#Agent-走向生产：从任务完成到证据闭环" class="headerlink" title="Agent 走向生产：从任务完成到证据闭环"></a>Agent 走向生产：从任务完成到证据闭环</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211838908-410440008.jpg" style="zoom:33%;" alt="Agent 走向生产：从任务完成到证据闭环封面图"></p>
+    <content><![CDATA[<h1 id="Agent-走向生产：从任务完成到证据闭环"><a href="#Agent-走向生产：从任务完成到证据闭环" class="headerlink" title="Agent 走向生产：从任务完成到证据闭环"></a>Agent 走向生产：从任务完成到证据闭环</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225231149059-1913629308.png" style="zoom:33%;" alt="Agent 走向生产：从任务完成到证据闭环封面图"></p>
 <p>一个 Agent 能调用工具、输出 JSON，只能说明流程跑通。生产系统还要回答：结果有依据吗？工具失败有没有被掩盖？修改之后，正常任务会不会反而变差？</p>
 <p><strong>可信的 Agent，需要把业务判断、错误处理和效果验证连起来。</strong> 下文用风险事件抽取说明这条路径。企业名称、故障和视频片段均为教学模拟，不代表实际项目测量。</p>
 <h2 id="一、先定义什么算完成"><a href="#一、先定义什么算完成" class="headerlink" title="一、先定义什么算完成"></a>一、先定义什么算完成</h2><p>假设原文说：“9 月 1 日，乙市某设备公司暂停生产，原因不明。”模型很容易填出时间、地点、企业和事件类型，但字段完整不等于事实正确。</p>
@@ -21401,7 +21401,7 @@ FNR = \frac{FN}{TP + FN}
   <entry>
     <title>LoopRec：戴耳机也能录下面试的 Mac 音频复盘工具</title>
     <url>/posts/looprec-mac-interview-audio-recorder.html</url>
-    <content><![CDATA[<p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211851003-770302032.jpg" style="zoom:33%;" alt="LoopRec 面试录音复盘封面图"></p>
+    <content><![CDATA[<p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225231108775-867396069.png" style="zoom:33%;" alt="LoopRec 面试录音复盘封面图"></p>
 <p>很多线上面试结束后，真正让人遗憾的不是没有回答好，而是面试官的问题、自己的回答和当时的追问，很快只剩下一份不完整的记忆。</p>
 <p>如果你需要在公司、共享办公空间或宿舍参加面试，又没有一间可以外放声音的独立会议室，LoopRec 提供了一种更适合 Mac 用户的复盘方式：<strong>戴耳机参加面试，同时录制 Mac 播放的系统声音与自己的麦克风输入。</strong></p>
 <p><a href="https://apps.apple.com/app/looprec/id6804381074">在 Mac App Store 下载 LoopRec</a></p>
@@ -21499,7 +21499,7 @@ FNR = \frac{FN}{TP + FN}
   <entry>
     <title>上下文工程：Agent 长程任务的缓存、压缩与回放</title>
     <url>/posts/agent-context-engineering-cache-compaction.html</url>
-    <content><![CDATA[<h1 id="上下文工程：Agent-长程任务的缓存、压缩与回放"><a href="#上下文工程：Agent-长程任务的缓存、压缩与回放" class="headerlink" title="上下文工程：Agent 长程任务的缓存、压缩与回放"></a>上下文工程：Agent 长程任务的缓存、压缩与回放</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211856216-693313268.jpg" style="zoom:33%;" alt="上下文工程：Agent 长程任务的缓存、压缩与回放封面图"></p>
+    <content><![CDATA[<h1 id="上下文工程：Agent-长程任务的缓存、压缩与回放"><a href="#上下文工程：Agent-长程任务的缓存、压缩与回放" class="headerlink" title="上下文工程：Agent 长程任务的缓存、压缩与回放"></a>上下文工程：Agent 长程任务的缓存、压缩与回放</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225231114690-1493579121.png" style="zoom:33%;" alt="上下文工程：Agent 长程任务的缓存、压缩与回放封面图"></p>
 <p>Agent 与大模型之间没有另一条隐藏的通信通道。模型能看到什么、记住什么、调用什么工具、如何理解上一步结果，最终都要通过上下文传递。因此，上下文不是简单地“把更多内容塞给模型”，而是在有限窗口中动态组织一组最相关、最稳定、最可回放的信息。</p>
 <p>本文以一场关于 Agent 上下文管理的技术分享为基础，重点整理四个问题：为什么 KV Cache 命中率重要，长上下文应该怎样压缩，如何避免长程任务发生偏移，以及如何用事件日志和回放机制支撑一个可维护的 Harness。</p>
 <h2 id="一、上下文工程不等于-Prompt-Engineering"><a href="#一、上下文工程不等于-Prompt-Engineering" class="headerlink" title="一、上下文工程不等于 Prompt Engineering"></a>一、上下文工程不等于 Prompt Engineering</h2><p>Prompt Engineering 更关注单次输入输出：如何写一条系统指令、加入哪些 Few-shot 示例，让模型在一次请求中完成目标。</p>
@@ -21629,7 +21629,7 @@ FNR = \frac{FN}{TP + FN}
   <entry>
     <title>推理 Infra：从计算特征推导系统架构</title>
     <url>/posts/llm-inference-infra-system-design.html</url>
-    <content><![CDATA[<h1 id="推理-Infra：从计算特征推导系统架构"><a href="#推理-Infra：从计算特征推导系统架构" class="headerlink" title="推理 Infra：从计算特征推导系统架构"></a>推理 Infra：从计算特征推导系统架构</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211836696-1026730220.jpg" style="zoom:33%;" alt="推理 Infra：从计算特征推导系统架构封面图"></p>
+    <content><![CDATA[<h1 id="推理-Infra：从计算特征推导系统架构"><a href="#推理-Infra：从计算特征推导系统架构" class="headerlink" title="推理 Infra：从计算特征推导系统架构"></a>推理 Infra：从计算特征推导系统架构</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225231121589-907042648.png" style="zoom:33%;" alt="推理 Infra：从计算特征推导系统架构封面图"></p>
 <p>推理系统不应从组件名开始，而应先问三个问题：一次请求怎样消耗算力和显存，哪些状态能复用，用户能等多久。<strong>架构是这些约束推出来的分工，不是产品清单。</strong></p>
 <p>本文讨论常见 decoder-only、自回归 Transformer，不把结论直接套到所有多模态或非自回归模型。</p>
 <h2 id="一、先看-prefill-和-decode"><a href="#一、先看-prefill-和-decode" class="headerlink" title="一、先看 prefill 和 decode"></a>一、先看 prefill 和 decode</h2><p>Prefill 处理输入 token。已知输入可以并行计算，长输入通常更容易利用 GPU 的矩阵计算能力，并建立生成所需的历史 KV。</p>
@@ -21717,7 +21717,7 @@ FNR = \frac{FN}{TP + FN}
   <entry>
     <title>端侧 AI Infra：VLM 推理优化与软硬件协同</title>
     <url>/posts/edge-ai-infra-vlm-inference-optimization.html</url>
-    <content><![CDATA[<h1 id="端侧-AI-Infra：VLM-推理优化与软硬件协同"><a href="#端侧-AI-Infra：VLM-推理优化与软硬件协同" class="headerlink" title="端侧 AI Infra：VLM 推理优化与软硬件协同"></a>端侧 AI Infra：VLM 推理优化与软硬件协同</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211853317-879009094.jpg" style="zoom:33%;" alt="端侧 AI Infra：VLM 推理优化与软硬件协同封面图"></p>
+    <content><![CDATA[<h1 id="端侧-AI-Infra：VLM-推理优化与软硬件协同"><a href="#端侧-AI-Infra：VLM-推理优化与软硬件协同" class="headerlink" title="端侧 AI Infra：VLM 推理优化与软硬件协同"></a>端侧 AI Infra：VLM 推理优化与软硬件协同</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225231128157-1052031110.png" style="zoom:33%;" alt="端侧 AI Infra：VLM 推理优化与软硬件协同封面图"></p>
 <p>在机器人、自动驾驶和无人机系统中，多模态模型的价值不只取决于回答是否准确，还取决于它能否在规定时间内稳定地产生动作。一个模型即使离线评测很好，如果首 Token 延迟过高、设备持续运行后降频，或者一次异常会沿着规划链路扩散，仍然很难成为可用的产品能力。</p>
 <p>端侧 AI Infra 的核心工作，就是把模型、运行时、芯片、数据搬运和业务安全约束放到同一个系统里分析。本文以一次面向端侧推理的技术分享为基础，整理一套可迁移的分析框架；其中的时间和收益数字是典型示例，不能直接视为所有硬件和模型的固定结论。</p>
 <h2 id="一、先定义目标：端到端时延，而不是单点速度"><a href="#一、先定义目标：端到端时延，而不是单点速度" class="headerlink" title="一、先定义目标：端到端时延，而不是单点速度"></a>一、先定义目标：端到端时延，而不是单点速度</h2><p>机器人控制通常以固定频率接收和处理输入。假设系统需要以 10 Hz 工作，那么从图像采集、预处理、模型推理到动作下发的端到端时间就需要控制在约 100 毫秒以内。更高频的控制回路还会提出更严格的要求。</p>
@@ -22072,7 +22072,7 @@ FNR = \frac{FN}{TP + FN}
   <entry>
     <title>AI 编程账单复盘：钱都花在哪了</title>
     <url>/posts/ai-coding-bill-review.html</url>
-    <content><![CDATA[<h1 id="AI-编程账单复盘：钱都花在哪了"><a href="#AI-编程账单复盘：钱都花在哪了" class="headerlink" title="AI 编程账单复盘：钱都花在哪了"></a>AI 编程账单复盘：钱都花在哪了</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211806435-1054361809.jpg" style="zoom:33%;" alt="AI 编程账单复盘：钱都花在哪了封面图"></p>
+    <content><![CDATA[<h1 id="AI-编程账单复盘：钱都花在哪了"><a href="#AI-编程账单复盘：钱都花在哪了" class="headerlink" title="AI 编程账单复盘：钱都花在哪了"></a>AI 编程账单复盘：钱都花在哪了</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225231037102-2098060804.png" style="zoom:33%;" alt="AI 编程账单复盘：钱都花在哪了封面图"></p>
 <p>过去一个月，我把自己在 AI 编程上的支出完整拉了一遍：两个编程助手的订阅、几条 API 按量线路、零散的实验调用，全算上，总量级在每月数千元人民币。单看总数没什么意义，真正让我意外的，是把账单按结构拆开之后的样子——钱花得最多的地方，恰恰不是产出最多的地方。</p>
 <p>这篇不晒具体账单（每个人用量差异太大，精确数字没有参考价值），只讲结构和量级：钱按什么比例花在哪些通道、哪些任务上，以及我据此改掉的几件事。文中的占比都是我这个月的结构示意，读者对自己的账单做同样的拆分，结论大概率类似。</p>
 <h2 id="一、先拆结构：两个维度看账单"><a href="#一、先拆结构：两个维度看账单" class="headerlink" title="一、先拆结构：两个维度看账单"></a>一、先拆结构：两个维度看账单</h2><p>我把一个月的支出按两个维度各拆了一次。</p>
@@ -22220,7 +22220,7 @@ FNR = \frac{FN}{TP + FN}
   <entry>
     <title>Codex vs Claude Code：双持一个月的分工实录</title>
     <url>/posts/codex-vs-claude-code-month.html</url>
-    <content><![CDATA[<h1 id="Codex-vs-Claude-Code：双持一个月的分工实录"><a href="#Codex-vs-Claude-Code：双持一个月的分工实录" class="headerlink" title="Codex vs Claude Code：双持一个月的分工实录"></a>Codex vs Claude Code：双持一个月的分工实录</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211823270-1455113287.jpg" style="zoom:33%;" alt="Codex vs Claude Code：双持一个月的分工实录封面图"></p>
+    <content><![CDATA[<h1 id="Codex-vs-Claude-Code：双持一个月的分工实录"><a href="#Codex-vs-Claude-Code：双持一个月的分工实录" class="headerlink" title="Codex vs Claude Code：双持一个月的分工实录"></a>Codex vs Claude Code：双持一个月的分工实录</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225231045113-1162284691.png" style="zoom:33%;" alt="Codex vs Claude Code：双持一个月的分工实录封面图"></p>
 <p>过去一个月，我同时订着 ChatGPT 和 Claude 的订阅，Codex 和 Claude Code 两个终端 Agent 每天都在用。一开始是想分个高下，用到第三周我就放弃了这个问题：<strong>它们不是替代关系，是分工关系。</strong> 同一个任务交给谁，产出质量和我的介入程度差别很大；但换一类任务，优劣立刻反过来。</p>
 <p>这篇写的是使用者视角的分工实录。如果你想看的是三款终端 Agent 在架构、安全模型和 MCP 实现上的工程对比，我在 zero2Agent 教程站里单独写过一篇：<a href="https://onefly.top/zero2Agent/learn-codex/07-codex-vs-claude-code/">《Codex vs Claude Code vs DSH：三种终端 Agent 的工程对比》</a>，那篇拆实现，这篇讲用法。</p>
 <h2 id="一、产品形态：一个偏工作台，一个偏任务池"><a href="#一、产品形态：一个偏工作台，一个偏任务池" class="headerlink" title="一、产品形态：一个偏工作台，一个偏任务池"></a>一、产品形态：一个偏工作台，一个偏任务池</h2><p>Claude Code 的重心在本地：CLI 是主形态，IDE 插件和桌面端都是围绕「我坐在仓库前面和它结对」设计的。打开终端、进目录、开始对话，它对当前代码库的在场感很强。</p>
@@ -22330,7 +22330,7 @@ FNR = \frac{FN}{TP + FN}
   <entry>
     <title>LLM 掺水检测：我开源了 llm-watercheck</title>
     <url>/posts/llm-watercheck-launch.html</url>
-    <content><![CDATA[<h1 id="LLM-掺水检测：我开源了-llm-watercheck"><a href="#LLM-掺水检测：我开源了-llm-watercheck" class="headerlink" title="LLM 掺水检测：我开源了 llm-watercheck"></a>LLM 掺水检测：我开源了 llm-watercheck</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211828599-1671054929.jpg" style="zoom:33%;" alt="LLM 掺水检测：我开源了 llm-watercheck封面图"></p>
+    <content><![CDATA[<h1 id="LLM-掺水检测：我开源了-llm-watercheck"><a href="#LLM-掺水检测：我开源了-llm-watercheck" class="headerlink" title="LLM 掺水检测：我开源了 llm-watercheck"></a>LLM 掺水检测：我开源了 llm-watercheck</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225231100945-365384984.png" style="zoom:33%;" alt="LLM 掺水检测：我开源了 llm-watercheck封面图"></p>
 <p>项目地址：<a href="https://github.com/ranxi2001/llm-watercheck">https://github.com/ranxi2001/llm-watercheck</a> （MIT）</p>
 <h2 id="中转市场的信息不对称"><a href="#中转市场的信息不对称" class="headerlink" title="中转市场的信息不对称"></a>中转市场的信息不对称</h2><p>这两年用第三方 API 中转的人越来越多。卖家挂着「官key」「满血版」的牌子转售前沿推理模型，买家拿到 key 之后，除了把业务接上去跑，其实没有太多手段验证自己买到的到底是不是那个模型。</p>
 <p>动手脚的方式并不复杂：你传的 <code>reasoning_effort</code> 在服务端被压低，传什么都没用；请求被路由到更便宜的、推理受限的池子；或者你的 prompt 里被塞进一段模板，白白多出几千 input token。共同点是：<strong>业务照跑，答案照出，账单照扣</strong>，只有推理过程被悄悄削掉了一截。</p>
@@ -22582,7 +22582,7 @@ python3 watercheck.py <span class="token punctuation">\</span>
   <entry>
     <title>让 Claude Code 跑 DeepSeek：我开源了 claude-deepseek</title>
     <url>/posts/claude-deepseek-launch.html</url>
-    <content><![CDATA[<h1 id="让-Claude-Code-跑-DeepSeek：我开源了-claude-deepseek"><a href="#让-Claude-Code-跑-DeepSeek：我开源了-claude-deepseek" class="headerlink" title="让 Claude Code 跑 DeepSeek：我开源了 claude-deepseek"></a>让 Claude Code 跑 DeepSeek：我开源了 claude-deepseek</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211820994-996239827.jpg" style="zoom:33%;" alt="让 Claude Code 跑 DeepSeek：我开源了 claude-deepseek封面图"></p>
+    <content><![CDATA[<h1 id="让-Claude-Code-跑-DeepSeek：我开源了-claude-deepseek"><a href="#让-Claude-Code-跑-DeepSeek：我开源了-claude-deepseek" class="headerlink" title="让 Claude Code 跑 DeepSeek：我开源了 claude-deepseek"></a>让 Claude Code 跑 DeepSeek：我开源了 claude-deepseek</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225231052812-299427122.png" style="zoom:33%;" alt="让 Claude Code 跑 DeepSeek：我开源了 claude-deepseek封面图"></p>
 <p>Claude Code 是我现在用得最顺手的编程 Agent，但它的账单也是按 Claude 官方价格走的。DeepSeek 开放了 Anthropic 兼容接口之后，一个很自然的想法是：壳子继续用 Claude Code，把模型换成 DeepSeek，成本直接降一个量级。</p>
 <p>官方文档给了手动配置的方法，看起来就是设两个环境变量的事。我照着配了，踩了一个不算大但很隐蔽的坑，于是干脆写了个启动器把它彻底解决掉，开源在 <a href="https://github.com/ranxi2001/claude-deepseek">github.com/ranxi2001/claude-deepseek</a>。这篇文章讲清楚坑在哪、工具怎么解、以及它适合谁。</p>
 <h2 id="一、坑：settings-json-会静默覆盖环境变量"><a href="#一、坑：settings-json-会静默覆盖环境变量" class="headerlink" title="一、坑：settings.json 会静默覆盖环境变量"></a>一、坑：settings.json 会静默覆盖环境变量</h2><p>手动接入的常规做法是在 shell 里导出：</p>
@@ -22676,7 +22676,7 @@ API key for this endpoint: （输入该网关的 Key）<span aria-hidden="true" 
   <entry>
     <title>再也不用找 Adobe 破解版了：Rust 开源全家桶 Craft 系列盘点</title>
     <url>/posts/rust-craft-suite-adobe.html</url>
-    <content><![CDATA[<h1 id="再也不用找-Adobe-破解版了：Rust-开源全家桶-Craft-系列盘点"><a href="#再也不用找-Adobe-破解版了：Rust-开源全家桶-Craft-系列盘点" class="headerlink" title="再也不用找 Adobe 破解版了：Rust 开源全家桶 Craft 系列盘点"></a>再也不用找 Adobe 破解版了：Rust 开源全家桶 Craft 系列盘点</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211801292-1234785217.jpg" style="zoom:33%;" alt="再也不用找 Adobe 破解版了：Rust 开源全家桶 Craft 系列盘点封面图"></p>
+    <content><![CDATA[<h1 id="再也不用找-Adobe-破解版了：Rust-开源全家桶-Craft-系列盘点"><a href="#再也不用找-Adobe-破解版了：Rust-开源全家桶-Craft-系列盘点" class="headerlink" title="再也不用找 Adobe 破解版了：Rust 开源全家桶 Craft 系列盘点"></a>再也不用找 Adobe 破解版了：Rust 开源全家桶 Craft 系列盘点</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225231157128-1444082117.png" style="zoom:33%;" alt="再也不用找 Adobe 破解版了：Rust 开源全家桶 Craft 系列盘点封面图"></p>
 <p>每年 Adobe 订阅续费的时候，总有人去搜「Photoshop 破解版」「Acrobat 破解版」。我站里那篇 <a href="https://onefly.top/posts/25920.html">Acrobat 激活教程</a> 常年挂在搜索长尾上，来的基本是同一类需求：全家桶一年几千块，个人用户只用得上其中两三个软件的轻量功能，为整套订阅买单不划算。</p>
 <p>破解版的问题也很现实：安装包来路不明，捆绑和木马防不胜防；版本停在旧版，新功能和新格式跟不上；哪天被封了，还得重新满世界找资源。所以真正的问题从来不是「去哪下破解版」，而是「有没有免费、能用、来路干净的替代品」。</p>
 <p>过去这个问题的答案是 GIMP、darktable 这一批老牌开源软件——能用，但总差一口气。今年情况变了：GitHub 上出现了一整套用 Rust 从零重写的对位产品，名字整齐得像商量好的——<strong>Craft 系列</strong>。</p>

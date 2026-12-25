@@ -113,7 +113,7 @@
     <link href="https://onefly.top/posts/rust-craft-suite-adobe.html"/>
     <id>https://onefly.top/posts/rust-craft-suite-adobe.html</id>
     <published>2026-12-25T12:40:00.000Z</published>
-    <updated>2026-12-25T13:51:40.860Z</updated>
+    <updated>2026-12-25T15:12:01.875Z</updated>
     
     
     <summary type="html">搜「Photoshop 破解版」「Acrobat 破解版」的人，真正想要的是免费、能用、来路干净的工具。storytold 团队用纯 Rust 从零重写了一整条 Adobe 对位产品线：PhotoCraft、PdfCraft、FilmCraft……本文逐个盘点成色：哪些今天就能换，哪些还得再等等。</summary>
@@ -138,7 +138,7 @@
     <link href="https://onefly.top/posts/ai-coding-bill-review.html"/>
     <id>https://onefly.top/posts/ai-coding-bill-review.html</id>
     <published>2026-12-24T15:18:00.000Z</published>
-    <updated>2026-12-25T13:51:40.869Z</updated>
+    <updated>2026-12-25T15:12:01.780Z</updated>
     
     
     <summary type="html">一个重度 AI 编程用户的月度账单复盘：按工具和任务类型拆开成本结构，讲清模型分级、Prompt 缓存与订阅和按量的临界点，附一份可直接照着做的月度复盘模板。</summary>
@@ -163,7 +163,7 @@
     <link href="https://onefly.top/posts/claude-deepseek-launch.html"/>
     <id>https://onefly.top/posts/claude-deepseek-launch.html</id>
     <published>2026-12-24T15:16:00.000Z</published>
-    <updated>2026-12-25T13:51:40.880Z</updated>
+    <updated>2026-12-25T15:12:01.786Z</updated>
     
     
     <summary type="html">Claude Code 的壳，DeepSeek 的芯：claude-deepseek 用隔离配置目录加显式 --settings，一条命令让 Claude Code 接入 DeepSeek 官方接口或任意兼容网关，绕开 settings.json 静默覆盖环境变量这个坑。</summary>
@@ -184,7 +184,7 @@
     <link href="https://onefly.top/posts/codex-vs-claude-code-month.html"/>
     <id>https://onefly.top/posts/codex-vs-claude-code-month.html</id>
     <published>2026-12-24T15:14:00.000Z</published>
-    <updated>2026-12-25T13:51:40.878Z</updated>
+    <updated>2026-12-25T15:12:01.782Z</updated>
     
     
     <summary type="html">同时订阅 Codex 与 Claude Code 一个月后的真实分工记录：从产品形态、推理风格、长任务工作流、代码库理解、成本与生态逐项对比，给出我的双持分工表和选择决策树。结论不是二选一，而是按任务类型分工。</summary>
@@ -232,7 +232,7 @@
     <link href="https://onefly.top/posts/llm-watercheck-launch.html"/>
     <id>https://onefly.top/posts/llm-watercheck-launch.html</id>
     <published>2026-12-24T15:10:00.000Z</published>
-    <updated>2026-12-25T13:51:40.882Z</updated>
+    <updated>2026-12-25T15:12:01.789Z</updated>
     
     
     <summary type="html">用 reasoning token 密度筛查 API 中转渠道的隐形降智：答案全对也藏不住推理中位数贴地板的降档签名。附开源工具 llm-watercheck 的方法设计、匿名实测对照与适用边界。</summary>
@@ -255,7 +255,7 @@
     <link href="https://onefly.top/posts/saily-us-number-whatsapp-registration.html"/>
     <id>https://onefly.top/posts/saily-us-number-whatsapp-registration.html</id>
     <published>2026-12-22T17:12:00.000Z</published>
-    <updated>2026-12-25T13:51:40.897Z</updated>
+    <updated>2026-12-25T15:12:01.805Z</updated>
     
     
     <summary type="html">用 Saily 美国号码在国行 iPhone 上成功注册 WhatsApp 的一次实测。附购买与激活截图，核对首年价格、次年续费、中国证件要求和境外 eSIM 的安装条件。</summary>
@@ -280,7 +280,7 @@
     <link href="https://onefly.top/posts/llm-inference-infra-system-design.html"/>
     <id>https://onefly.top/posts/llm-inference-infra-system-design.html</id>
     <published>2026-09-15T07:45:03.000Z</published>
-    <updated>2026-12-25T13:51:40.895Z</updated>
+    <updated>2026-12-25T15:12:01.798Z</updated>
     
     
     <summary type="html">从自回归推理的计算与访存特征出发，推导推理引擎、Kubernetes 资源调度和流量网关的职责，分析 KV 缓存与 PD 分离的跨层取舍，并给出面向 Go 与云原生工程的最小实验路径。</summary>
@@ -305,7 +305,7 @@
     <link href="https://onefly.top/posts/agent-production-evidence-loop.html"/>
     <id>https://onefly.top/posts/agent-production-evidence-loop.html</id>
     <published>2026-09-15T07:45:01.000Z</published>
-    <updated>2026-12-25T13:51:40.889Z</updated>
+    <updated>2026-12-25T15:12:01.869Z</updated>
     
     
     <summary type="html">以风险事件抽取为例，分析 Agent 从任务完成走向生产可信的工程路径，覆盖业务语义、上下文隔离、错误恢复、幂等提交，以及 Test、Trace、Eval 与持续评估组成的证据闭环。</summary>
@@ -330,7 +330,7 @@
     <link href="https://onefly.top/posts/looprec-mac-interview-audio-recorder.html"/>
     <id>https://onefly.top/posts/looprec-mac-interview-audio-recorder.html</id>
     <published>2026-09-08T04:36:00.000Z</published>
-    <updated>2026-12-25T13:51:40.891Z</updated>
+    <updated>2026-12-25T15:12:01.795Z</updated>
     
     
     <summary type="html">LoopRec 是一款原生 macOS 15+ 音频录制工具，可同时录制 Mac 系统声音与麦克风。戴耳机参加面试或线上会议时，将双方声音保存为本地 M4A，方便复盘与导入飞书妙记；免费版每次 40 分钟，现已全球上架 Mac App Store。</summary>
@@ -355,7 +355,7 @@
     <link href="https://onefly.top/posts/agent-context-engineering-cache-compaction.html"/>
     <id>https://onefly.top/posts/agent-context-engineering-cache-compaction.html</id>
     <published>2026-09-08T01:00:00.000Z</published>
-    <updated>2026-12-25T13:51:40.893Z</updated>
+    <updated>2026-12-25T15:12:01.797Z</updated>
     
     
     <summary type="html">上下文是 Agent 与大模型之间的核心桥梁。本文从 KV Cache 命中率出发，整理上下文装配、压缩、长程任务稳定性、事件日志与回放机制的工程方法。</summary>
@@ -380,7 +380,7 @@
     <link href="https://onefly.top/posts/edge-ai-infra-vlm-inference-optimization.html"/>
     <id>https://onefly.top/posts/edge-ai-infra-vlm-inference-optimization.html</id>
     <published>2026-09-08T01:00:00.000Z</published>
-    <updated>2026-12-25T13:51:40.896Z</updated>
+    <updated>2026-12-25T15:12:01.803Z</updated>
     
     
     <summary type="html">从机器人与自动驾驶的实时约束出发，拆解 VLM 端侧推理时延，系统梳理视觉 Token 裁剪、跨帧 KV Cache 复用、量化、异构切分、流水线并行与端云协同。</summary>

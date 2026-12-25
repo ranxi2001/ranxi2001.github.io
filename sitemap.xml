@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
-    <loc>https://onefly.top/posts/ai-infra-06-kubernetes-for-llm-inference.html</loc>
+    <loc>https://onefly.top/posts/rust-craft-suite-adobe.html</loc>
     
     <lastmod>2026-12-25</lastmod>
     
@@ -11,25 +11,7 @@
   </url>
   
   <url>
-    <loc>https://onefly.top/posts/ai-infra-05-edge-vla-architecture.html</loc>
-    
-    <lastmod>2026-12-25</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://onefly.top/posts/ai-agent-06-production-sales-agent-design.html</loc>
-    
-    <lastmod>2026-12-25</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://onefly.top/posts/ai-agent-05-business-logic-notes.html</loc>
+    <loc>https://onefly.top/posts/agent-production-evidence-loop.html</loc>
     
     <lastmod>2026-12-25</lastmod>
     
@@ -83,24 +65,6 @@
   </url>
   
   <url>
-    <loc>https://onefly.top/posts/agent-production-evidence-loop.html</loc>
-    
-    <lastmod>2026-12-25</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://onefly.top/posts/huawei-interview-roadmap.html</loc>
-    
-    <lastmod>2026-12-25</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://onefly.top/posts/llm-watercheck-launch.html</loc>
     
     <lastmod>2026-12-25</lastmod>
@@ -137,7 +101,43 @@
   </url>
   
   <url>
-    <loc>https://onefly.top/posts/rust-craft-suite-adobe.html</loc>
+    <loc>https://onefly.top/posts/ai-infra-06-kubernetes-for-llm-inference.html</loc>
+    
+    <lastmod>2026-12-25</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://onefly.top/posts/ai-infra-05-edge-vla-architecture.html</loc>
+    
+    <lastmod>2026-12-25</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://onefly.top/posts/ai-agent-06-production-sales-agent-design.html</loc>
+    
+    <lastmod>2026-12-25</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://onefly.top/posts/ai-agent-05-business-logic-notes.html</loc>
+    
+    <lastmod>2026-12-25</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://onefly.top/posts/huawei-interview-roadmap.html</loc>
     
     <lastmod>2026-12-25</lastmod>
     

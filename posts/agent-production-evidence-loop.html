@@ -17,12 +17,12 @@
     <meta property="og:description" content="以风险事件抽取为例，分析 Agent 从任务完成走向生产可信的工程路径，覆盖业务语义、上下文隔离、错误恢复、幂等提交，以及 Test、Trace、Eval 与持续评估组成的证据闭环。">
     <meta property="og:url" content="https://onefly.top/posts/agent-production-evidence-loop.html">
     <meta property="og:site_name" content="孤飞的博客">
-    <meta property="og:image" content="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211838908-410440008.jpg">
+    <meta property="og:image" content="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225231149059-1913629308.png">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Agent 走向生产：从任务完成到证据闭环 | 孤飞的博客">
     <meta name="twitter:description" content="以风险事件抽取为例，分析 Agent 从任务完成走向生产可信的工程路径，覆盖业务语义、上下文隔离、错误恢复、幂等提交，以及 Test、Trace、Eval 与持续评估组成的证据闭环。">
     
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Agent 走向生产：从任务完成到证据闭环","description":"以风险事件抽取为例，分析 Agent 从任务完成走向生产可信的工程路径，覆盖业务语义、上下文隔离、错误恢复、幂等提交，以及 Test、Trace、Eval 与持续评估组成的证据闭环。","url":"https://onefly.top/posts/agent-production-evidence-loop.html","mainEntityOfPage":"https://onefly.top/posts/agent-production-evidence-loop.html","datePublished":"2026-09-15T07:45:01.000Z","dateModified":"2026-12-25T13:51:40.889Z","inLanguage":"zh-CN","image":"https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211838908-410440008.jpg","author":{"@type":"Person","name":"Onefly","url":"https://onefly.top/about/"},"publisher":{"@type":"Person","name":"Onefly","url":"https://onefly.top/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Agent 走向生产：从任务完成到证据闭环","description":"以风险事件抽取为例，分析 Agent 从任务完成走向生产可信的工程路径，覆盖业务语义、上下文隔离、错误恢复、幂等提交，以及 Test、Trace、Eval 与持续评估组成的证据闭环。","url":"https://onefly.top/posts/agent-production-evidence-loop.html","mainEntityOfPage":"https://onefly.top/posts/agent-production-evidence-loop.html","datePublished":"2026-09-15T07:45:01.000Z","dateModified":"2026-12-25T15:12:01.869Z","inLanguage":"zh-CN","image":"https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225231149059-1913629308.png","author":{"@type":"Person","name":"Onefly","url":"https://onefly.top/about/"},"publisher":{"@type":"Person","name":"Onefly","url":"https://onefly.top/"}}</script>
     
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
@@ -347,7 +347,7 @@
 
 <picture class="post-cover-image">
     
-    <img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211838908-410440008.jpg" alt="" fetchpriority="high">
+    <img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225231149059-1913629308.png" alt="" fetchpriority="high">
 </picture>
 
 
@@ -633,7 +633,7 @@
 
         <div class="card-content article-card-content">
             <div id="articleContent">
-                <h1 id="Agent-走向生产：从任务完成到证据闭环"><a href="#Agent-走向生产：从任务完成到证据闭环" class="headerlink" title="Agent 走向生产：从任务完成到证据闭环"></a>Agent 走向生产：从任务完成到证据闭环</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211838908-410440008.jpg" style="zoom:33%;" alt="Agent 走向生产：从任务完成到证据闭环封面图"></p>
+                <h1 id="Agent-走向生产：从任务完成到证据闭环"><a href="#Agent-走向生产：从任务完成到证据闭环" class="headerlink" title="Agent 走向生产：从任务完成到证据闭环"></a>Agent 走向生产：从任务完成到证据闭环</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225231149059-1913629308.png" style="zoom:33%;" alt="Agent 走向生产：从任务完成到证据闭环封面图"></p>
 <p>一个 Agent 能调用工具、输出 JSON，只能说明流程跑通。生产系统还要回答：结果有依据吗？工具失败有没有被掩盖？修改之后，正常任务会不会反而变差？</p>
 <p><strong>可信的 Agent，需要把业务判断、错误处理和效果验证连起来。</strong> 下文用风险事件抽取说明这条路径。企业名称、故障和视频片段均为教学模拟，不代表实际项目测量。</p>
 <h2 id="一、先定义什么算完成"><a href="#一、先定义什么算完成" class="headerlink" title="一、先定义什么算完成"></a>一、先定义什么算完成</h2><p>假设原文说：“9 月 1 日，乙市某设备公司暂停生产，原因不明。”模型很容易填出时间、地点、企业和事件类型，但字段完整不等于事实正确。</p>
@@ -1242,7 +1242,7 @@
 <picture>
     
     <img class="responsive-img" alt="推理 Infra：从计算特征推导系统架构" loading="lazy" decoding="async"
-         src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211836696-1026730220.jpg">
+         src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225231121589-907042648.png">
 </picture>
 
 
@@ -1308,7 +1308,7 @@
 <picture>
     
     <img class="responsive-img" alt="LoopRec：戴耳机也能录下面试的 Mac 音频复盘工具" loading="lazy" decoding="async"
-         src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225211851003-770302032.jpg">
+         src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225231108775-867396069.png">
 </picture>
 
 

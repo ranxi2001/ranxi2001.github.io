@@ -180,3 +180,6 @@ article .card .card-image img { border-radius: 0; object-fit: cover; }
 .articles .summary.block-with-text::after {
     content: none;
 }
+
+/* 摘要英文单词不断词（覆盖 matery 的 break-all） */
+.articles .summary { word-break: normal; overflow-wrap: break-word; }

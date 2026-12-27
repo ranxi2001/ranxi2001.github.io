@@ -23225,4 +23225,47 @@ msg<span class="token punctuation">[</span><span class="token string">'Subject'<
         <tag>SMTP</tag>
       </tags>
   </entry>
+  <entry>
+    <title>你的 LLM 中转站，掺水了吗？满分也可能是降智｜watercheck.dev 上线</title>
+    <url>/posts/watercheck-dev-launch.html</url>
+    <content><![CDATA[<h1 id="你的-LLM-中转站，掺水了吗？满分也可能是降智｜watercheck-dev-上线"><a href="#你的-LLM-中转站，掺水了吗？满分也可能是降智｜watercheck-dev-上线" class="headerlink" title="你的 LLM 中转站，掺水了吗？满分也可能是降智｜watercheck.dev 上线"></a>你的 LLM 中转站，掺水了吗？满分也可能是降智｜watercheck.dev 上线</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261227235317482-1830336838.png" style="zoom:33%;" alt="中转站，掺水了吗？封面图"></p>
+<h2 id="满分，也可能是降智"><a href="#满分，也可能是降智" class="headerlink" title="满分，也可能是降智"></a>满分，也可能是降智</h2><p>先看一组数。某中转 A：糖果题 8/8、难题 10/10，跑分全对，挑不出错。</p>
+<p>但它的推理 token 中位数只有 <strong>14</strong>——同一批题在健康线路上的中位数是 <strong>61</strong>。单次耗时 3–5 秒，快得不像在认真推理。</p>
+<p>这就是现在最常见的掺水形态：<strong>答案做对，思考偷工</strong>。题目简单时满分和降智看起来一模一样，等你把生产里的长上下文、难任务喂进去，差距才现形。只看跑分选线，等于闭着眼睛买。</p>
+<p>我把这件事做成了一个站：<strong>watercheck.dev</strong>。这期视频是它的完整介绍——掺水的几种形态、每种怎么测、实测画面都在里面：</p>
+<div style="position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;">
+<iframe src="https://player.bilibili.com/player.html?bvid=BV11C27zfEdY&amp;page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" style="position:absolute;top:0;left:0;width:100%;height:100%;"></iframe>
+</div>
+
+<p>视频在 B 站观看：《你的 LLM 中转站，掺水了吗？满分也可能是降智｜watercheck》<br><a href="https://www.bilibili.com/video/BV11C27zfEdY/">https://www.bilibili.com/video/BV11C27zfEdY/</a></p>
+<h2 id="在线检测：三件事"><a href="#在线检测：三件事" class="headerlink" title="在线检测：三件事"></a>在线检测：三件事</h2><p>打开 <a href="https://watercheck.dev/check/">https://watercheck.dev/check/</a> ，填入你要测的接口地址、Key 和模型名，勾选模块就能跑。Key 只在内存里用，<strong>不落盘、不写日志</strong>；检测逻辑与开源仓库同源，探针代码可审计。三项检测：</p>
+<p><strong>① 输入 token 膨胀——你付的钱，有多少买了空气</strong></p>
+<p>发送一组已知 token 数的探针文本，把接口报数对真实计数做线性拟合：斜率 ≈1、截距大，是<strong>固定注入</strong>（每次请求多塞一截模板）；斜率 &gt;1，是<strong>比例放大</strong>（按比例多报）。站内已发表的匿名实测里，两种都抓到过现行：同一请求报数 578、干净基线约 188，多出的约 390 个 token 是固定塞的；另一条线路的英文长文本样本报数是真实值的约 ×2.42。短请求往往精确，所以随手测两句看不出来——必须用已知计数的长短组合探针拟合。</p>
+<p><strong>② 推理 token 密度——看分布，不看分数</strong></p>
+<p>就是开头那个故事的测法：同一批题，看 reasoning token 的分布而不是对错。健康线路中位数在 60 上下，掺水线路贴地板到 14 左右。但先说清：密度只能下「健康 / 疑似」的结论，不能单独实锤——不同平台的计数口径不同，单一指标不冤枉人。</p>
+<p><strong>③ Claude thinking 签名验真——篡改回传才是实锤</strong></p>
+<p>Claude 的 thinking 块带签名。静态解析签名信封只能做筛查（格式对，不代表是真的）；决定性证据是<strong>篡改回传</strong>：把签名改掉一个字符、换成乱码、截断，再连同原样对照一起发回去——真上游必须拒绝被篡改的，照单全收的就是假签。这一项给的是真 / 假的硬结论。</p>
+<p>三种平台协议都支持：OpenAI 兼容、Anthropic 原生、Gemini 原生，切换平台卡即可。</p>
+<h2 id="市场行情：价格偏差本身就是信号"><a href="#市场行情：价格偏差本身就是信号" class="headerlink" title="市场行情：价格偏差本身就是信号"></a>市场行情：价格偏差本身就是信号</h2><p><a href="https://watercheck.dev/market/">https://watercheck.dev/market/</a> 汇总 X 公开帖里的上游供给报价（官 Key、Azure、Vertex、Antigravity、Bedrock 等品类），每条标注来源帖和日期。</p>
+<p>用法只有一个：<strong>同类货、同一侧比价</strong>。同一品类的收货价能差出几倍，极端便宜的那一档，掺水概率天然更高——价格异常不是结论，是让你多测一轮的理由。出货端的号池中转价和 Key 本体收购价是两种产品形态，不跨侧硬比。</p>
+<h2 id="方法论博客与开源工具"><a href="#方法论博客与开源工具" class="headerlink" title="方法论博客与开源工具"></a>方法论博客与开源工具</h2><p>检测方法全部写成了文章，放在 <a href="https://watercheck.dev/blog/">https://watercheck.dev/blog/</a> ：</p>
+<ul>
+<li>《LLM API 掺水检测总论：五种方法，从弱到强》——为什么糖果题、指纹题这类弱证据正在失效</li>
+<li>《怎么鉴别你买的「Ada」是不是真的》——同名模型验真，要在对的档位测</li>
+<li>《Claude thinking 签名验真：从解析信封到篡改回传》</li>
+<li>《输入 token 膨胀：你付的钱，有多少买了空气》——固定注入与比例放大的完整战报</li>
+</ul>
+<p>命令行工具开源在 <a href="https://github.com/ranxi2001/llm-watercheck">https://github.com/ranxi2001/llm-watercheck</a> （MIT）：<code>watercheck.py</code> 测推理密度，<code>tokencheck.py</code> 测输入计费膨胀，<code>sigparse.py</code> 做签名取证；在线版用的是同一套逻辑，不想交 Key 出去就本地跑。</p>
+<h2 id="先测，再付钱"><a href="#先测，再付钱" class="headerlink" title="先测，再付钱"></a>先测，再付钱</h2><p>中转站的钱是按 token 一笔笔扣的，掺水也是按 token 一点点掺的。跑分满分不构成信任，分布、拟合和签名才构成证据。</p>
+<p>下次续费之前，先测一轮：<a href="https://watercheck.dev/check/">https://watercheck.dev/check/</a></p>
+]]></content>
+      <categories>
+        <category>AI工程</category>
+      </categories>
+      <tags>
+        <tag>开源工具</tag>
+        <tag>推理模型</tag>
+        <tag>掺水检测</tag>
+      </tags>
+  </entry>
 </search>

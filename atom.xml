@@ -6,7 +6,7 @@
   <link href="https://onefly.top/atom.xml" rel="self"/>
   
   <link href="https://onefly.top/"/>
-  <updated>2026-12-25T14:39:12.864Z</updated>
+  <updated>2026-12-27T15:15:59.824Z</updated>
   <id>https://onefly.top/</id>
   
   <author>
@@ -15,6 +15,31 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>最推荐的域名邮箱方案：免费的腾讯企业邮箱接入全教程（SMTP 与 API 双方案）</title>
+    <link href="https://onefly.top/posts/wecom-domain-email-guide.html"/>
+    <id>https://onefly.top/posts/wecom-domain-email-guide.html</id>
+    <published>2026-12-27T23:15:00.000Z</published>
+    <updated>2026-12-27T15:15:59.824Z</updated>
+    
+    
+    <summary type="html">自建邮局被 Gmail 以 PTR 缺失拒信后的完整迁移实录：最推荐的域名邮箱方案是迁到免费的腾讯企业邮箱——开通与 DNS、补 SPF、成员邮箱 SMTP 直连与应用邮箱 API 桥接双方案全教程，附 7 个官方文档不会写的坑。</summary>
+    
+    
+    
+    <category term="实用工具" scheme="https://onefly.top/categories/%E5%AE%9E%E7%94%A8%E5%B7%A5%E5%85%B7/"/>
+    
+    
+    <category term="实用教程" scheme="https://onefly.top/tags/%E5%AE%9E%E7%94%A8%E6%95%99%E7%A8%8B/"/>
+    
+    <category term="企业邮箱" scheme="https://onefly.top/tags/%E4%BC%81%E4%B8%9A%E9%82%AE%E7%AE%B1/"/>
+    
+    <category term="域名邮箱" scheme="https://onefly.top/tags/%E5%9F%9F%E5%90%8D%E9%82%AE%E7%AE%B1/"/>
+    
+    <category term="SMTP" scheme="https://onefly.top/tags/SMTP/"/>
+    
+  </entry>
   
   <entry>
     <title>AI Infra 06 期笔记：大模型推理为什么需要 Kubernetes</title>
@@ -470,29 +495,6 @@
     <category term="面试" scheme="https://onefly.top/tags/%E9%9D%A2%E8%AF%95/"/>
     
     <category term="AI笔试" scheme="https://onefly.top/tags/AI%E7%AC%94%E8%AF%95/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>AI Infra入门与职业发展：从推理优化到系统能力</title>
-    <link href="https://onefly.top/posts/ai-infra-career-roadmap-2026.html"/>
-    <id>https://onefly.top/posts/ai-infra-career-roadmap-2026.html</id>
-    <published>2026-08-15T10:00:00.000Z</published>
-    <updated>2026-12-23T18:54:26.727Z</updated>
-    
-    
-    <summary type="html">从 AI Infra 的技术价值、训练与推理方向，到无集群资源下的实践方法和校招项目表达，梳理 AI Infra 初学者的切入路径与长期成长框架。</summary>
-    
-    
-    
-    <category term="AI Infra" scheme="https://onefly.top/categories/AI-Infra/"/>
-    
-    
-    <category term="云原生" scheme="https://onefly.top/tags/%E4%BA%91%E5%8E%9F%E7%94%9F/"/>
-    
-    <category term="AI Infra" scheme="https://onefly.top/tags/AI-Infra/"/>
-    
-    <category term="求职" scheme="https://onefly.top/tags/%E6%B1%82%E8%81%8C/"/>
     
   </entry>
   

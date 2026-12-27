@@ -23022,4 +23022,207 @@ API key for this endpoint: （输入该网关的 Key）<span aria-hidden="true" 
         <tag>自动驾驶</tag>
       </tags>
   </entry>
+  <entry>
+    <title>最推荐的域名邮箱方案：免费的腾讯企业邮箱接入全教程（SMTP 与 API 双方案）</title>
+    <url>/posts/wecom-domain-email-guide.html</url>
+    <content><![CDATA[<h1 id="最推荐的域名邮箱方案：免费的腾讯企业邮箱接入全教程（SMTP-与-API-双方案）"><a href="#最推荐的域名邮箱方案：免费的腾讯企业邮箱接入全教程（SMTP-与-API-双方案）" class="headerlink" title="最推荐的域名邮箱方案：免费的腾讯企业邮箱接入全教程（SMTP 与 API 双方案）"></a>最推荐的域名邮箱方案：免费的腾讯企业邮箱接入全教程（SMTP 与 API 双方案）</h1><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261227231552588-10811383.png" style="zoom:33%;" alt="最推荐的域名邮箱方案封面图"></p>
+<h2 id="自建邮局死在-PTR-上"><a href="#自建邮局死在-PTR-上" class="headerlink" title="自建邮局死在 PTR 上"></a>自建邮局死在 PTR 上</h2><p>网站和应用要发注册验证码、通知邮件，我一度用自己的域名自建邮局：Postfix 搭起来，SPF、DKIM、DMARC 三件套全配齐。某天开始有用户反馈 Gmail 收不到验证码，查退信原文：</p>
+<pre class="line-numbers language-none"><code class="language-none">550-5.7.25 The IP address sending this message does not have a PTR record setup,
+or the corresponding forward DNS entry does not match the sending IP<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<p>翻译一下：Gmail 要求发信 IP 有 PTR（反向解析），且正反向要对得上。我的发信 IP 没有 PTR。更麻烦的是，这个 IP 段的反向解析区不在我自己的账号下——它在机房（云厂商）的账号里，自己改不了，只能提工单慢慢等。发信的命脉攥在别人手里，这就是迁走的直接原因。</p>
+<p>于是把域名邮箱整体迁到腾讯企业邮箱（企业微信邮箱，免费档够用）：收信和成员邮箱交给它，程序发信（验证码、通知）也走它，先后走通了两条路：<strong>成员邮箱 + SMTP 直连</strong>（最常用、最稳）和<strong>应用邮箱 + API 桥接</strong>（桥接是过渡形态）。流程本身不难，难的是官方文档不会告诉你的那些衔接坑——这篇把全程、双方案和 7 个坑一次写清。</p>
+<h2 id="第一步：开通企业邮箱并绑定域名"><a href="#第一步：开通企业邮箱并绑定域名" class="headerlink" title="第一步：开通企业邮箱并绑定域名"></a>第一步：开通企业邮箱并绑定域名</h2><p>注册企业微信后，在管理后台开通企业邮箱，添加自己的域名，后台会给一份解析指引，核心就三条记录（换成你的域名同理）：</p>
+<ol>
+<li><strong>删除原有的 MX 记录</strong>（和新 MX 冲突，必须先清）；</li>
+<li>加一条 <strong>CNAME</strong> 验证记录（主机记录形如 <code>qqmailxxxxxxxx</code>，指向 <code>mail.qq.com</code>），证明域名归属；</li>
+<li>加两条 <strong>MX</strong>：<code>mxbiz1.qq.com</code>（优先级 5）、<code>mxbiz2.qq.com</code>（优先级 10）。</li>
+</ol>
+<h3 id="坑-1：MX-一切换，原邮箱当场断收"><a href="#坑-1：MX-一切换，原邮箱当场断收" class="headerlink" title="坑 1：MX 一切换，原邮箱当场断收"></a>坑 1：MX 一切换，原邮箱当场断收</h3><p>MX 改完生效的那一刻起，所有发到你域名的信都进腾讯了，原来自建邮局里的邮箱<strong>立刻收不到新信</strong>。所以切换前先盘一遍：哪些地址在收重要邮件（客服、财务、DMARC 报告的 rua 地址如果指向本域，也会跟着改道）。正确姿势是先把这些重要邮箱在企业微信侧建好，再切 MX。</p>
+<p>成员邮箱建好后有个初始密码，成员要先去 <code>https://exmail.qq.com/active</code> 激活，激活后初始密码作废、改走企业微信扫码登录。这一步别漏通知使用者，不然对方拿着初始密码登不进去会来问你。</p>
+<h2 id="第二步：补-SPF（不补，外部发信会被判伪造）"><a href="#第二步：补-SPF（不补，外部发信会被判伪造）" class="headerlink" title="第二步：补 SPF（不补，外部发信会被判伪造）"></a>第二步：补 SPF（不补，外部发信会被判伪造）</h2><h3 id="坑-2：SPF-里没有腾讯，发出去的信-SPF-校验不过"><a href="#坑-2：SPF-里没有腾讯，发出去的信-SPF-校验不过" class="headerlink" title="坑 2：SPF 里没有腾讯，发出去的信 SPF 校验不过"></a>坑 2：SPF 里没有腾讯，发出去的信 SPF 校验不过</h3><p>原来的 SPF 只授权了自建服务器的 IP：</p>
+<pre class="line-numbers language-none"><code class="language-none">v=spf1 ip4:&lt;你的服务器IP&gt; -all<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>迁到企业微信后，发信方变成了腾讯的服务器，不在这个名单里，收件方一查 SPF 就不匹配，轻则进垃圾箱、重则拒收。要补上腾讯的 include，最终形态：</p>
+<pre class="line-numbers language-none"><code class="language-none">v=spf1 ip4:&lt;你的服务器IP&gt; include:spf.mail.qq.com -all<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>自建发信如果彻底不用了，<code>ip4:</code> 那段可以删；还保留就留着。<strong>这条是迁移清单里最容易漏的一项</strong>，因为后台指引不会主动提醒你改已有的 SPF。</p>
+<h2 id="方案一（推荐）：成员邮箱-SMTP-直连"><a href="#方案一（推荐）：成员邮箱-SMTP-直连" class="headerlink" title="方案一（推荐）：成员邮箱 + SMTP 直连"></a>方案一（推荐）：成员邮箱 + SMTP 直连</h2><p>这是腾讯企业邮箱最常用、最稳定的程序发信方式：拿一个<strong>成员邮箱</strong>当发件账号，任何支持 SMTP 的系统（网站、脚本、自动化工具）填上参数就能发。</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SMTP 服务器</td>
+<td><code>smtp.exmail.qq.com</code></td>
+</tr>
+<tr>
+<td>端口</td>
+<td><code>465</code>（SSL，推荐）或 <code>587</code></td>
+</tr>
+<tr>
+<td>用户名</td>
+<td>完整邮箱地址，如 <code>notify@example.com</code></td>
+</tr>
+<tr>
+<td>密码</td>
+<td>邮箱密码，或<strong>客户端专用密码</strong>（开启安全登录后必须用专用密码）</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>前置动作：登录该邮箱的网页版，在设置里确认已开启 SMTP 服务；如果开了「安全登录」，去生成一个<strong>客户端专用密码</strong>，程序里填专用密码而不是登录密码。海外服务器连不上时可以试 <code>hwsmtp.exmail.qq.com</code>。</p>
+<p>Python 示例（其他语言同理，换成对应的 SMTP 库即可）：</p>
+<pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> smtplib
+<span class="token keyword">from</span> email<span class="token punctuation">.</span>mime<span class="token punctuation">.</span>text <span class="token keyword">import</span> MIMEText
+
+msg <span class="token operator">=</span> MIMEText<span class="token punctuation">(</span><span class="token string">'&lt;p&gt;您的验证码是 123456&lt;/p&gt;'</span><span class="token punctuation">,</span> <span class="token string">'html'</span><span class="token punctuation">,</span> <span class="token string">'utf-8'</span><span class="token punctuation">)</span>
+msg<span class="token punctuation">[</span><span class="token string">'From'</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token string">'notify@example.com'</span>
+msg<span class="token punctuation">[</span><span class="token string">'To'</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token string">'user@example.com'</span>
+msg<span class="token punctuation">[</span><span class="token string">'Subject'</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token string">'验证码'</span>
+
+<span class="token keyword">with</span> smtplib<span class="token punctuation">.</span>SMTP_SSL<span class="token punctuation">(</span><span class="token string">'smtp.exmail.qq.com'</span><span class="token punctuation">,</span> <span class="token number">465</span><span class="token punctuation">,</span> timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">)</span> <span class="token keyword">as</span> s<span class="token punctuation">:</span>
+    s<span class="token punctuation">.</span>login<span class="token punctuation">(</span><span class="token string">'notify@example.com'</span><span class="token punctuation">,</span> <span class="token string">'客户端专用密码'</span><span class="token punctuation">)</span>
+    s<span class="token punctuation">.</span>sendmail<span class="token punctuation">(</span><span class="token string">'notify@example.com'</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token string">'user@example.com'</span><span class="token punctuation">]</span><span class="token punctuation">,</span> msg<span class="token punctuation">.</span>as_string<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>网站系统的邮件设置同理：把原来的 SMTP 主机/端口/账号换成上面这套即可，业务代码不用动。<strong>新接入直接选这个方案</strong>，下面方案二的坑基本都是绕路时踩的。</p>
+<h3 id="坑-3：想留给成员邮箱的地址，可能已经被应用邮箱占了"><a href="#坑-3：想留给成员邮箱的地址，可能已经被应用邮箱占了" class="headerlink" title="坑 3：想留给成员邮箱的地址，可能已经被应用邮箱占了"></a>坑 3：想留给成员邮箱的地址，可能已经被应用邮箱占了</h3><p>SMTP 方案要求发件地址是一个能登录的<strong>成员邮箱</strong>。但企业内邮箱地址全局唯一：如果某个地址先被<strong>应用邮箱</strong>（下一节的主角）拿走了，成员邮箱就建不出来。教训：<strong>动手之前先规划地址分配</strong>——哪个地址给成员邮箱走 SMTP、哪个给应用发信，提前分好，别等撞名了再腾挪（腾挪有多疼，看坑 7）。</p>
+<h2 id="方案二：应用邮箱-API-桥接"><a href="#方案二：应用邮箱-API-桥接" class="headerlink" title="方案二：应用邮箱 + API 桥接"></a>方案二：应用邮箱 + API 桥接</h2><p>企业微信还有一条 API 发信路线：给<strong>自建应用</strong>开通邮件权限后，系统分配一个<strong>应用邮箱</strong>，调 <code>compose_send</code> 接口以应用身份发信。它的好处是发信身份与个人账号解耦、天然适合程序化调用；代价是配置链长、坑多，而且<strong>绝大多数现成系统只认 SMTP、不认这个接口</strong>——所以最后还要加一层桥（见后文）。</p>
+<h3 id="1-建应用，拿-CorpID-和-Secret"><a href="#1-建应用，拿-CorpID-和-Secret" class="headerlink" title="1. 建应用，拿 CorpID 和 Secret"></a>1. 建应用，拿 CorpID 和 Secret</h3><p>在管理后台「应用管理」里建一个自建应用（或用已有的），记下 <strong>AgentId</strong>；企业 ID（CorpID）在「我的企业 → 企业信息」里。</p>
+<h3 id="坑-4：Secret-在网页上看不到，只能发到手机上看"><a href="#坑-4：Secret-在网页上看不到，只能发到手机上看" class="headerlink" title="坑 4：Secret 在网页上看不到，只能发到手机上看"></a>坑 4：Secret 在网页上看不到，只能发到手机上看</h3><p>应用的 Secret 在控制台里点「查看」，不会直接显示，而是<strong>发送到管理员的企业微信</strong>，在手机端打开看。这带来一个很实际的风险：手动抄写时看错一位（<code>o</code> 和 <code>0</code>、<code>l</code> 和 <code>I</code>），拿去调 <code>gettoken</code> 就是一句 <code>40001 invalid credential</code>，还很难想到是抄错了。<strong>务必用页面上的「复制」按钮原样粘贴</strong>，不要对着屏幕敲。</p>
+<h3 id="2-配企业可信-IP——它有个前置死结"><a href="#2-配企业可信-IP——它有个前置死结" class="headerlink" title="2. 配企业可信 IP——它有个前置死结"></a>2. 配企业可信 IP——它有个前置死结</h3><p>邮件 API 要求调用方 IP 在应用的「企业可信 IP」白名单里。但点进去会发现输入框是<strong>锁着的</strong>，提示要先满足以下任一条件：</p>
+<ul>
+<li>配置<strong>可信域名</strong>并完成主体验证（下载验证文件、等审核，慢且不稳）；</li>
+<li>配置<strong>接收消息服务器 URL</strong>（即回调服务器）。</li>
+</ul>
+<p>我选了第二条，原因很简单：回调端点自己可控，十分钟能上线。做法是在自己的服务器上起一个小服务，按官方协议实现回调验证：</p>
+<ul>
+<li>URL 必须公网可达、HTTPS；</li>
+<li>收到企微的 GET 验证请求后，校验 <code>msg_signature</code>（对 token、timestamp、nonce、密文做字典序拼接后 SHA1），再用 <strong>EncodingAESKey</strong> 做 AES-256-CBC 解密，还原出 <code>echostr</code> 原样返回，验证才算通过；</li>
+<li>Token 和 EncodingAESKey 在控制台「接收消息服务器配置」里填，与服务端保持一致；</li>
+<li>注意回调来自腾讯的服务器，这个端点<strong>不要套地域类的访问限制</strong>。</li>
+</ul>
+<p>保存配置时企微会<strong>实时</strong>请求你的端点，通了才让存。所以顺序是：先把端点搭好并自测通过，再回控制台点保存。用一个假的验证请求在本地把加解密全程跑通后才去保存，一次过。</p>
+<p>回调存好后，可信 IP 输入框解锁，把实际调 API 的服务器公网 IP 填进去。</p>
+<h3 id="3-把应用加进「可调用接口的应用」"><a href="#3-把应用加进「可调用接口的应用」" class="headerlink" title="3. 把应用加进「可调用接口的应用」"></a>3. 把应用加进「可调用接口的应用」</h3><p>光有应用还不够。去 <strong>协作 → 邮件</strong>，在「API」旁边的设置里把你的应用加进<strong>「可调用接口的应用」</strong>列表。文档里对发信接口的权限说明写的就是这一句：必须用已配置到该列表中的应用的 Secret 换的 token 来调用。顺序上注意：如果应用还没配可信 IP 就往里加，后台会弹警告拦你——先做完第 2 步再来。</p>
+<h3 id="4-换-token-并发信"><a href="#4-换-token-并发信" class="headerlink" title="4. 换 token 并发信"></a>4. 换 token 并发信</h3><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">curl</span> <span class="token string">"https://qyapi.weixin.qq.com/cgi-bin/gettoken?corpid=&lt;CorpID&gt;&amp;corpsecret=&lt;Secret&gt;"</span>
+<span class="token comment"># {"errcode":0,"errmsg":"ok","access_token":"...","expires_in":7200}</span>
+
+<span class="token function">curl</span> <span class="token parameter variable">-X</span> POST <span class="token string">"https://qyapi.weixin.qq.com/cgi-bin/exmail/app/compose_send?access_token=&lt;TOKEN&gt;"</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">-H</span> <span class="token string">'Content-Type: application/json'</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">-d</span> <span class="token string">'{
+    "to": {"emails": ["someone@example.com"]},
+    "subject": "【测试】企业微信邮件 API 已打通",
+    "content": "这是一封通过企业微信邮件 API 发出的测试邮件。",
+    "content_type": "text"
+  }'</span>
+<span class="token comment"># {"errcode":0,"errmsg":"ok"}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>token 有效期 7200 秒，记得缓存复用、别每次发信都换。调用必须从可信 IP 白名单里的机器发出。</p>
+<h2 id="应用邮箱：发信身份在这里"><a href="#应用邮箱：发信身份在这里" class="headerlink" title="应用邮箱：发信身份在这里"></a>应用邮箱：发信身份在这里</h2><h3 id="坑-5：应用邮箱是独立的一套，控制台里找不到它"><a href="#坑-5：应用邮箱是独立的一套，控制台里找不到它" class="headerlink" title="坑 5：应用邮箱是独立的一套，控制台里找不到它"></a>坑 5：应用邮箱是独立的一套，控制台里找不到它</h3><p>应用拿到邮件权限时，系统自动给它分配一个应用邮箱，<strong>默认前缀是应用名称的拼音</strong>。比如应用叫「邮件服务」，分到的就是 <code>youjianfuwu@example.com</code>（可以改，后面说）。发信只能以应用邮箱为发件人，<strong>用不了成员邮箱的地址</strong>，两者是完全独立的两套账号。</p>
+<p>更别扭的是：管理后台里<strong>没有任何页面</strong>能查看或修改应用邮箱，只能调接口：</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># 查询应用邮箱（含别名）</span>
+<span class="token function">curl</span> <span class="token parameter variable">-X</span> POST <span class="token string">"https://qyapi.weixin.qq.com/cgi-bin/exmail/app/get_email_alias?access_token=&lt;TOKEN&gt;"</span> <span class="token parameter variable">-d</span> <span class="token string">'{}'</span>
+<span class="token comment"># {"errcode":0,"email":"mails@example.com","alias_list":["..."]}</span>
+
+<span class="token comment"># 更新应用邮箱（旧地址自动降为别名，保留收信）</span>
+<span class="token function">curl</span> <span class="token parameter variable">-X</span> POST <span class="token string">"https://qyapi.weixin.qq.com/cgi-bin/exmail/app/update_email_alias?access_token=&lt;TOKEN&gt;"</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">-d</span> <span class="token string">'{"new_email":"mails@example.com"}'</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<h3 id="坑-6：改名撞上-40092——地址被一个「别名」占着"><a href="#坑-6：改名撞上-40092——地址被一个「别名」占着" class="headerlink" title="坑 6：改名撞上 40092——地址被一个「别名」占着"></a>坑 6：改名撞上 40092——地址被一个「别名」占着</h3><p>想把应用邮箱改成一个心仪地址时，接口可能回：</p>
+<pre class="line-numbers language-none"><code class="language-none">40092 Already exists the same email address.<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>第一反应是成员邮箱占着——但那个成员已经改名切走了。再查一圈才发现：目标地址不是任何人的主邮箱，而是某个成员的<strong>邮箱别名</strong>。这是企业微信的一个隐性行为：<strong>成员改名/改邮箱时，旧地址会被自动保留为别名</strong>，别名同样占用地址、全企业唯一。</p>
+<p>解法：管理后台 <strong>协作 → 邮件 → 邮箱管理 → 邮箱别名</strong>，把这条别名清掉，再调更新接口，一次成功。</p>
+<h3 id="坑-7：应用邮箱改名，别名只增不减"><a href="#坑-7：应用邮箱改名，别名只增不减" class="headerlink" title="坑 7：应用邮箱改名，别名只增不减"></a>坑 7：应用邮箱改名，别名只增不减</h3><p>反过来，应用邮箱自己改名时，旧地址<strong>同样会降为别名，而且会累积</strong>：改两次名，别名列表里就躺了两个旧地址。更麻烦的是应用邮箱的别名不像成员别名那样容易在控制台里清理。结果就是坑 3 里说的：想要的地址被应用占着（先是主地址、后是别名），成员邮箱建不出来，SMTP 方案一时落不了地——这正是先上桥接过渡的原因。<strong>结论还是那句：地址先规划，别来回改名。</strong></p>
+<h2 id="桥接层：让只认-SMTP-的系统用上-API-发信"><a href="#桥接层：让只认-SMTP-的系统用上-API-发信" class="headerlink" title="桥接层：让只认 SMTP 的系统用上 API 发信"></a>桥接层：让只认 SMTP 的系统用上 API 发信</h2><p>如果你的系统只支持 SMTP 配置、不支持这个 API，解决办法是在发信服务器本机起一个极小的桥：</p>
+<ul>
+<li>监听本机回环地址的一个端口，实现最小 SMTP 协议（EHLO/AUTH/MAIL/RCPT/DATA，AUTH 任意通过，反正只绑回环）；</li>
+<li>收到信后解析出收件人、标题、正文（HTML 优先），调 <code>compose_send</code> 发出，token 在桥内缓存；</li>
+<li>API 调用失败时<strong>自动回落</strong>到本机原邮局（sendmail）投递，保证不硬丢信；</li>
+<li>系统侧的邮件设置只改三项：SMTP 主机指向 <code>127.0.0.1</code>、端口改桥的端口、关闭 TLS（回环明文）。</li>
+</ul>
+<p>上线后实测：一封桥测邮件顺利进了 Gmail 收件箱——困扰多日的 PTR 拒信就此绕开。桥的代码只有两百多行，胜在可控；等地址问题彻底理顺，切回方案一的 SMTP 直连，桥再撤掉。</p>
+<p>补一句收信侧：应用邮箱的收信可以通过 <code>get_mail_list</code> 拉收件箱列表、或用前面搭的回调端点接「应用邮箱收信事件」；成员邮箱的收信走企业微信/邮箱客户端，不要和应用邮箱混为一谈。</p>
+<h2 id="双方案对比"><a href="#双方案对比" class="headerlink" title="双方案对比"></a>双方案对比</h2><p><img src="https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261227231556330-893803478.png" style="zoom:50%;" alt="域名邮箱发信双方案路径示意图：SMTP 直连与 SMTP 桥接 API 双路径"></p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th></th>
+<th>方案一：成员邮箱 + SMTP</th>
+<th>方案二：应用邮箱 + API（桥接）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>发件身份</td>
+<td>成员邮箱（如 <code>notify@</code>）</td>
+<td>应用邮箱（如 <code>mails@</code>）</td>
+</tr>
+<tr>
+<td>系统兼容性</td>
+<td>任何支持 SMTP 的系统直接填</td>
+<td>系统只认 SMTP 时需要自建桥</td>
+</tr>
+<tr>
+<td>配置量</td>
+<td>开 SMTP + 专用密码，十分钟</td>
+<td>应用/可信 IP/回调/授权/桥，一套组合拳</td>
+</tr>
+<tr>
+<td>地址约束</td>
+<td>需要一个能登录的成员邮箱</td>
+<td>地址被应用占用后，成员邮箱建不了（坑 3/7）</td>
+</tr>
+<tr>
+<td>适合场景</td>
+<td>绝大多数站点发信</td>
+<td>已有企业微信应用体系、需要程序化发信与收信事件</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="接口速查（方案二）"><a href="#接口速查（方案二）" class="headerlink" title="接口速查（方案二）"></a>接口速查（方案二）</h2><div class="table-container">
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>接口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>获取 access_token</td>
+<td><code>GET /cgi-bin/gettoken?corpid=&amp;corpsecret=</code></td>
+</tr>
+<tr>
+<td>查询应用邮箱</td>
+<td><code>POST /cgi-bin/exmail/app/get_email_alias</code></td>
+</tr>
+<tr>
+<td>更新应用邮箱</td>
+<td><code>POST /cgi-bin/exmail/app/update_email_alias</code>（参数 <code>new_email</code>）</td>
+</tr>
+<tr>
+<td>发送普通邮件</td>
+<td><code>POST /cgi-bin/exmail/app/compose_send</code></td>
+</tr>
+<tr>
+<td>拉应用收件箱</td>
+<td><code>POST /cgi-bin/exmail/app/get_mail_list</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><p>整个迁移真正花时间的不是配置本身，而是这些文档里不会写的衔接：PTR 不在自己手里、MX 切换即断收、SPF 要手动补 include、Secret 只能手机上抄、可信 IP 被回调配置卡住、应用邮箱只能调接口改、改名还会被自动保留的别名挡住。把这 7 个坑提前知道，再按「新接入优先 SMTP、存量系统可用桥接过渡」的顺序走，半天以内能落地。</p>
+]]></content>
+      <categories>
+        <category>实用工具</category>
+      </categories>
+      <tags>
+        <tag>实用教程</tag>
+        <tag>企业邮箱</tag>
+        <tag>域名邮箱</tag>
+        <tag>SMTP</tag>
+      </tags>
+  </entry>
 </search>

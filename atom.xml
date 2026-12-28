@@ -6,7 +6,7 @@
   <link href="https://onefly.top/atom.xml" rel="self"/>
   
   <link href="https://onefly.top/"/>
-  <updated>2026-12-27T15:53:49.817Z</updated>
+  <updated>2026-12-28T14:22:48.755Z</updated>
   <id>https://onefly.top/</id>
   
   <author>
@@ -15,6 +15,31 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>Bybit Card 申请教程：0 开卡费、0 年费，消费返现最高 10%</title>
+    <link href="https://onefly.top/posts/bybit-card-application-guide.html"/>
+    <id>https://onefly.top/posts/bybit-card-application-guide.html</id>
+    <published>2026-12-28T14:24:00.000Z</published>
+    <updated>2026-12-28T14:22:48.755Z</updated>
+    
+    
+    <summary type="html">Bybit Card（U 卡）申请全流程整理：0 开卡费、0 年费，直接扣 USDT 等加密货币余额消费，返现 2%–10%、每月最高返 600 USDT。含注册、KYC、发卡地址填写、充值与绑卡步骤，邀请码 ONEFLY 可解锁 10 USDT 体验金。</summary>
+    
+    
+    
+    <category term="金融工具" scheme="https://onefly.top/categories/%E9%87%91%E8%9E%8D%E5%B7%A5%E5%85%B7/"/>
+    
+    
+    <category term="加密货币" scheme="https://onefly.top/tags/%E5%8A%A0%E5%AF%86%E8%B4%A7%E5%B8%81/"/>
+    
+    <category term="Bybit" scheme="https://onefly.top/tags/Bybit/"/>
+    
+    <category term="U卡" scheme="https://onefly.top/tags/U%E5%8D%A1/"/>
+    
+    <category term="返现" scheme="https://onefly.top/tags/%E8%BF%94%E7%8E%B0/"/>
+    
+  </entry>
   
   <entry>
     <title>你的 LLM 中转站，掺水了吗？满分也可能是降智｜watercheck.dev 上线</title>
@@ -54,13 +79,13 @@
     <category term="实用工具" scheme="https://onefly.top/categories/%E5%AE%9E%E7%94%A8%E5%B7%A5%E5%85%B7/"/>
     
     
-    <category term="实用教程" scheme="https://onefly.top/tags/%E5%AE%9E%E7%94%A8%E6%95%99%E7%A8%8B/"/>
-    
     <category term="企业邮箱" scheme="https://onefly.top/tags/%E4%BC%81%E4%B8%9A%E9%82%AE%E7%AE%B1/"/>
     
     <category term="域名邮箱" scheme="https://onefly.top/tags/%E5%9F%9F%E5%90%8D%E9%82%AE%E7%AE%B1/"/>
     
     <category term="SMTP" scheme="https://onefly.top/tags/SMTP/"/>
+    
+    <category term="实用教程" scheme="https://onefly.top/tags/%E5%AE%9E%E7%94%A8%E6%95%99%E7%A8%8B/"/>
     
   </entry>
   
@@ -161,7 +186,7 @@
     <link href="https://onefly.top/posts/rust-craft-suite-adobe.html"/>
     <id>https://onefly.top/posts/rust-craft-suite-adobe.html</id>
     <published>2026-12-25T12:40:00.000Z</published>
-    <updated>2026-12-25T15:12:01.875Z</updated>
+    <updated>2026-12-28T14:21:23.189Z</updated>
     
     
     <summary type="html">搜「Photoshop 破解版」「Acrobat 破解版」的人，真正想要的是免费、能用、来路干净的工具。storytold 团队用纯 Rust 从零重写了一整条 Adobe 对位产品线：PhotoCraft、PdfCraft、FilmCraft……本文逐个盘点成色：哪些今天就能换，哪些还得再等等。</summary>
@@ -470,31 +495,6 @@
     <category term="模型部署" scheme="https://onefly.top/tags/%E6%A8%A1%E5%9E%8B%E9%83%A8%E7%BD%B2/"/>
     
     <category term="推理优化" scheme="https://onefly.top/tags/%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>Agent自进化：从DeepSeek Harness看可回滚的脚手架工程</title>
-    <link href="https://onefly.top/posts/agent-self-evolution-deepseek-harness.html"/>
-    <id>https://onefly.top/posts/agent-self-evolution-deepseek-harness.html</id>
-    <published>2026-08-20T12:00:00.000Z</published>
-    <updated>2026-12-23T18:54:26.727Z</updated>
-    
-    
-    <summary type="html">从 DeepSeek Harness 的设计思路出发，梳理 Agent 自进化的任务集、轨迹分析、插件化脚手架、上下文追加和安全回滚机制，并给出可落地的工程闭环。</summary>
-    
-    
-    
-    <category term="Agent工程" scheme="https://onefly.top/categories/Agent%E5%B7%A5%E7%A8%8B/"/>
-    
-    
-    <category term="Agent工程" scheme="https://onefly.top/tags/Agent%E5%B7%A5%E7%A8%8B/"/>
-    
-    <category term="Harness" scheme="https://onefly.top/tags/Harness/"/>
-    
-    <category term="上下文" scheme="https://onefly.top/tags/%E4%B8%8A%E4%B8%8B%E6%96%87/"/>
-    
-    <category term="AI工程" scheme="https://onefly.top/tags/AI%E5%B7%A5%E7%A8%8B/"/>
     
   </entry>
   

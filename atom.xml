@@ -157,31 +157,6 @@
   </entry>
   
   <entry>
-    <title>再也不用找 Adobe 破解版了：Rust 开源全家桶 Craft 系列盘点</title>
-    <link href="https://onefly.top/posts/rust-craft-suite-adobe.html"/>
-    <id>https://onefly.top/posts/rust-craft-suite-adobe.html</id>
-    <published>2026-12-25T12:40:00.000Z</published>
-    <updated>2026-12-25T15:12:01.875Z</updated>
-    
-    
-    <summary type="html">搜「Photoshop 破解版」「Acrobat 破解版」的人，真正想要的是免费、能用、来路干净的工具。storytold 团队用纯 Rust 从零重写了一整条 Adobe 对位产品线：PhotoCraft、PdfCraft、FilmCraft……本文逐个盘点成色：哪些今天就能换，哪些还得再等等。</summary>
-    
-    
-    
-    <category term="开源工具" scheme="https://onefly.top/categories/%E5%BC%80%E6%BA%90%E5%B7%A5%E5%85%B7/"/>
-    
-    
-    <category term="开源软件" scheme="https://onefly.top/tags/%E5%BC%80%E6%BA%90%E8%BD%AF%E4%BB%B6/"/>
-    
-    <category term="Adobe替代" scheme="https://onefly.top/tags/Adobe%E6%9B%BF%E4%BB%A3/"/>
-    
-    <category term="免费工具" scheme="https://onefly.top/tags/%E5%85%8D%E8%B4%B9%E5%B7%A5%E5%85%B7/"/>
-    
-    <category term="Rust" scheme="https://onefly.top/tags/Rust/"/>
-    
-  </entry>
-  
-  <entry>
     <title>AI 编程账单复盘：钱都花在哪了</title>
     <link href="https://onefly.top/posts/ai-coding-bill-review.html"/>
     <id>https://onefly.top/posts/ai-coding-bill-review.html</id>
@@ -495,6 +470,29 @@
     <category term="上下文" scheme="https://onefly.top/tags/%E4%B8%8A%E4%B8%8B%E6%96%87/"/>
     
     <category term="AI工程" scheme="https://onefly.top/tags/AI%E5%B7%A5%E7%A8%8B/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>蚂蚁 AI Coding 笔试经验：3道题与通用 AI Harness Prompt</title>
+    <link href="https://onefly.top/posts/ant-ai-coding-interview-guide.html"/>
+    <id>https://onefly.top/posts/ant-ai-coding-interview-guide.html</id>
+    <published>2026-08-20T07:25:00.000Z</published>
+    <updated>2026-12-23T18:54:26.728Z</updated>
+    
+    
+    <summary type="html">结合公开复盘与题面截图，整理蚂蚁 AI Coding 笔试的流程、3 类高频工程题、解题策略，以及候选人可直接改写使用的通用 AI Harness Prompt。</summary>
+    
+    
+    
+    <category term="求职笔试" scheme="https://onefly.top/categories/%E6%B1%82%E8%81%8C%E7%AC%94%E8%AF%95/"/>
+    
+    
+    <category term="Agent" scheme="https://onefly.top/tags/Agent/"/>
+    
+    <category term="面试" scheme="https://onefly.top/tags/%E9%9D%A2%E8%AF%95/"/>
+    
+    <category term="AI笔试" scheme="https://onefly.top/tags/AI%E7%AC%94%E8%AF%95/"/>
     
   </entry>
   

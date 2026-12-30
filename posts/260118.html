@@ -12,6 +12,7 @@
     <meta charset="utf-8">
     <meta name="keywords" content="Claude Code, AI Agent, Skills, Subagents, Claude SDK, Web API, MCP协议, AI自动化, Agent开发, 技术架构">
     <meta name="description" content="深度解析 Claude Code 的 Skills、Agents、Subagents 体系架构，详解如何将 Claude Code 中的 skills 解耦到 Web API 环境，实现自动化和开放使用。从架构理解到实施方案，一文掌握 AI Agent 开发的核心原理。">
+    <meta name="dateUpdate" content="2026-12-24">
     <link rel="canonical" href="https://onefly.top/posts/260118.html">
     <meta property="og:type" content="article">
     <meta property="og:title" content="从 Claude Code 到 Web API：解构 AI Agent 的 Skills 体系（2026最新深度解析） | 孤飞的博客">
@@ -24,6 +25,7 @@
     <meta name="twitter:description" content="深度解析 Claude Code 的 Skills、Agents、Subagents 体系架构，详解如何将 Claude Code 中的 skills 解耦到 Web API 环境，实现自动化和开放使用。从架构理解到实施方案，一文掌握 AI Agent 开发的核心原理。">
     
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"从 Claude Code 到 Web API：解构 AI Agent 的 Skills 体系（2026最新深度解析）","description":"深度解析 Claude Code 的 Skills、Agents、Subagents 体系架构，详解如何将 Claude Code 中的 skills 解耦到 Web API 环境，实现自动化和开放使用。从架构理解到实施方案，一文掌握 AI Agent 开发的核心原理。","url":"https://onefly.top/posts/260118.html","mainEntityOfPage":"https://onefly.top/posts/260118.html","datePublished":"2026-01-18T06:15:00.000Z","dateModified":"2026-12-23T18:54:26.720Z","inLanguage":"zh-CN","image":"https://img2024.cnblogs.com/blog/2910984/202602/2910984-20260210001033780-885497162.jpg","author":{"@type":"Person","name":"Onefly","url":"https://onefly.top/about/"},"publisher":{"@type":"Person","name":"Onefly","url":"https://onefly.top/"}}</script>
+    
     
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
@@ -626,8 +628,8 @@
 </ul>
 <h3 id="第三步：改造你的-Skills"><a href="#第三步：改造你的-Skills" class="headerlink" title="第三步：改造你的 Skills"></a>第三步：改造你的 Skills</h3><p><strong>原来的 skill 文件（Markdown）</strong>：</p>
 <pre class="line-numbers language-markdown" data-language="markdown"><code class="language-markdown"><span class="token front-matter-block"><span class="token punctuation">---</span>
-<span class="token front-matter yaml language-yaml">name: article-writer
-description: 帮助用户写文章</span>
+<span class="token front-matter yaml language-yaml"><span class="token key atrule">name</span><span class="token punctuation">:</span> article<span class="token punctuation">-</span>writer
+<span class="token key atrule">description</span><span class="token punctuation">:</span> 帮助用户写文章</span>
 <span class="token punctuation">---</span></span>
 
 <span class="token title important"><span class="token punctuation">#</span> 写文章流程</span>

@@ -12,6 +12,7 @@
     <meta charset="utf-8">
     <meta name="keywords" content="LLM推理, AI Infra, Kubernetes, KV缓存, Prefix Cache, PD分离, TTFT, Goodput">
     <meta name="description" content="从自回归推理的计算与访存特征出发，推导推理引擎、Kubernetes 资源调度和流量网关的职责，分析 KV 缓存与 PD 分离的跨层取舍，并给出面向 Go 与云原生工程的最小实验路径。">
+    <meta name="dateUpdate" content="2026-12-25">
     <link rel="canonical" href="https://onefly.top/posts/llm-inference-infra-system-design.html">
     <meta property="og:type" content="article">
     <meta property="og:title" content="推理 Infra：从计算特征推导系统架构 | 孤飞的博客">
@@ -24,6 +25,7 @@
     <meta name="twitter:description" content="从自回归推理的计算与访存特征出发，推导推理引擎、Kubernetes 资源调度和流量网关的职责，分析 KV 缓存与 PD 分离的跨层取舍，并给出面向 Go 与云原生工程的最小实验路径。">
     
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"推理 Infra：从计算特征推导系统架构","description":"从自回归推理的计算与访存特征出发，推导推理引擎、Kubernetes 资源调度和流量网关的职责，分析 KV 缓存与 PD 分离的跨层取舍，并给出面向 Go 与云原生工程的最小实验路径。","url":"https://onefly.top/posts/llm-inference-infra-system-design.html","mainEntityOfPage":"https://onefly.top/posts/llm-inference-infra-system-design.html","datePublished":"2026-09-15T07:45:03.000Z","dateModified":"2026-12-25T15:12:01.798Z","inLanguage":"zh-CN","image":"https://img2024.cnblogs.com/blog/2910984/202612/2910984-20261225231121589-907042648.png","author":{"@type":"Person","name":"Onefly","url":"https://onefly.top/about/"},"publisher":{"@type":"Person","name":"Onefly","url":"https://onefly.top/"}}</script>
+    
     
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">

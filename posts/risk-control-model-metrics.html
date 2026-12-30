@@ -12,6 +12,7 @@
     <meta charset="utf-8">
     <meta name="keywords" content="风控模型指标, Precision, Recall, FPR, FNR, ROC-AUC, PR-AUC, KS, Precision@TopK, 低误伤召回, 机器学习指标">
     <meta name="description" content="一篇写给算法同学和风控面试准备者的模型指标复习：用 TP/FP/TN/FN 理解 Precision、Recall、FPR、FNR、ROC-AUC、PR-AUC、KS 与 Precision@TopK，重点掌握“低误伤率下的黑样本召回”。">
+    <meta name="dateUpdate" content="2026-12-24">
     <link rel="canonical" href="https://onefly.top/posts/risk-control-model-metrics.html">
     <meta property="og:type" content="article">
     <meta property="og:title" content="风控模型指标：别只盯着 AUC | 孤飞的博客">
@@ -24,6 +25,7 @@
     <meta name="twitter:description" content="一篇写给算法同学和风控面试准备者的模型指标复习：用 TP/FP/TN/FN 理解 Precision、Recall、FPR、FNR、ROC-AUC、PR-AUC、KS 与 Precision@TopK，重点掌握“低误伤率下的黑样本召回”。">
     
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"风控模型指标：别只盯着 AUC","description":"一篇写给算法同学和风控面试准备者的模型指标复习：用 TP/FP/TN/FN 理解 Precision、Recall、FPR、FNR、ROC-AUC、PR-AUC、KS 与 Precision@TopK，重点掌握“低误伤率下的黑样本召回”。","url":"https://onefly.top/posts/risk-control-model-metrics.html","mainEntityOfPage":"https://onefly.top/posts/risk-control-model-metrics.html","datePublished":"2026-06-04T16:30:24.000Z","dateModified":"2026-12-23T18:54:26.726Z","inLanguage":"zh-CN","image":"https://img2024.cnblogs.com/blog/2910984/202606/2910984-20260605003308119-845943683.jpg","author":{"@type":"Person","name":"Onefly","url":"https://onefly.top/about/"},"publisher":{"@type":"Person","name":"Onefly","url":"https://onefly.top/"}}</script>
+    
     
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
@@ -1127,10 +1129,6 @@ FNR = \frac{FN}{TP + FN}
                 
                 <div class="card-action article-tags">
                     
-                    <a href="/tags/%E9%A3%8E%E6%8E%A7/">
-                        <span class="chip bg-color">风控</span>
-                    </a>
-                    
                     <a href="/tags/%E9%87%8F%E5%8C%96/">
                         <span class="chip bg-color">量化</span>
                     </a>
@@ -1141,6 +1139,10 @@ FNR = \frac{FN}{TP + FN}
                     
                     <a href="/tags/%E7%AD%96%E7%95%A5/">
                         <span class="chip bg-color">策略</span>
+                    </a>
+                    
+                    <a href="/tags/%E9%A3%8E%E6%8E%A7/">
+                        <span class="chip bg-color">风控</span>
                     </a>
                     
                 </div>
